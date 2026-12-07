@@ -217,6 +217,7 @@ img { max-width: 100%; height: auto; display: block; }
 .c-fishing { --c: var(--cyan); }
 .c-swing { --c: var(--mint); }
 .c-taiyaki { --c: #f0533e; }
+.c-taiyaki2 { --c: #2f9e62; }
 .c-tool { --c: var(--yellow); }
 .c-blog { --c: var(--pink); }
 
