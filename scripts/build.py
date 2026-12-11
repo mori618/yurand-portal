@@ -30,7 +30,7 @@ GAMES = [
     # puzzle-rogue は効果音のパスが "/sounds/..." の絶対パスなので、サブフォルダで動くよう置き換える
     # （ゲーム側の src/constants/sounds.js を相対パスに直したら patch は不要）
     {"id": "puzzle-rogue", "repo": "https://github.com/mori618/puzzle-rogue.git", "type": "vite",
-     "patch": {"glob": "assets/*.js", "replace": [['"/sounds/', '"./sounds/'], ["'/sounds/", "'./sounds/"], ["`/sounds/", "`./sounds/"]]}},
+     "patch": {"glob": "assets/*.js", "replace": [['"/sounds/', '"./sounds/'], ["'/sounds/", "'./sounds/"], ["`/sounds/", "`./sounds/"]]}, "branch": "claude/minigame-frame-smooth"},  # 一時: プレビュー用（枠のギザギザ）
     {"id": "ggdemon", "repo": "https://github.com/mori618/ggdemon.git", "type": "vite"},
     {"id": "fishing", "repo": "https://github.com/mori618/fishing.git", "type": "static"},
     {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
@@ -383,7 +383,7 @@ def build_games():
         repo_dir = WORK / g["id"]
         if repo_dir.exists():
             shutil.rmtree(repo_dir)
-        run(["git", "clone", "--depth", "1", g["repo"], str(repo_dir)])
+        run(["git", "clone", "--depth", "1"] + (["--branch", g["branch"]] if g.get("branch") else []) + [g["repo"], str(repo_dir)])
         dest = DIST / "games" / g["id"] / "play"
         # dir があれば、リポジトリの中のそのフォルダをゲームとして使う
         src_dir = repo_dir / g["dir"] if g.get("dir") else repo_dir
