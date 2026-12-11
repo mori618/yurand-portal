@@ -20,6 +20,22 @@
     <p>Puzzle Rogue は、「パズルで稼ぐ」と「ショップで強くなる」をくり返して進むゲームです。1つの区切りを<strong>サイクル</strong>と呼び、各サイクルには<strong>目標コンボ数</strong>が設定されています。決められたターン数のうちに合計コンボ数が目標に届けばクリアで、ショップに進めます。</p>
     <p>目標コンボ数はサイクルが進むほど大きくなり、サイクル6、11、16、21、25 で大きく跳ね上がります。最初は8コンボで足りますが、終盤は数億、最後のサイクル25では約42億が必要です。手で組めるコンボ数には限りがあるので、終盤を越えるには、ショップで手に入れるトークンを組み合わせてコンボ数を何倍にも増やす必要があります。ここがこのゲームのいちばんの考えどころです。</p>
 
+    <h2>ゲーム画面</h2>
+    <div class="shots">
+        <figure>
+            <img src="/assets/img/shots/puzzle-rogue/board.webp" width="420" height="755" loading="lazy" decoding="async" alt="Puzzle Rogueのパズル画面。6列5段の盤面に炎・雨・風・雷・月・ハートのドロップが並び、上に目標コンボ数「0/8」が表示されている">
+            <figcaption>パズル画面。制限時間のうちにドロップを動かしてコンボを稼ぎ、上の目標コンボ数をめざします。</figcaption>
+        </figure>
+        <figure>
+            <img src="/assets/img/shots/puzzle-rogue/shop.webp" width="420" height="834" loading="lazy" decoding="async" alt="Puzzle Rogueのショップ画面。「炎の束」「月の力」などのパッシブトークンとアクティブスキルが、星の値段つきで並んでいる">
+            <figcaption>ショップ画面。サイクルをクリアして手に入れた星で、トークンやスキルを買って強くなります。</figcaption>
+        </figure>
+        <figure>
+            <img src="/assets/img/shots/puzzle-rogue/deck.webp" width="420" height="756" loading="lazy" decoding="async" alt="Puzzle Rogueのデッキ選択画面。「安全」「堅実」「挑戦」の3つのデッキが並んでいる">
+            <figcaption>ゲームの始めに、安全・堅実・挑戦の3つのデッキから1つを選びます。</figcaption>
+        </figure>
+    </div>
+
     <h2 id="rules">基本ルール</h2>
     <h3>盤面とドロップ</h3>
     <p>盤面は5行×6列です。ドロップは炎・雨・風・雷・月・ハートの6種類あり、同じ種類を縦か横に3つ以上そろえると消えます。消えたあとに上から新しいドロップが落ちてきて、さらにそろうと追加で消えます（いわゆる落ちコン）。</p>

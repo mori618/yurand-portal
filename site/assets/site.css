@@ -366,6 +366,17 @@ img { max-width: 100%; height: auto; display: block; }
 .copyright { color: #9d96b8; font-size: 12px; padding: 12px 0 24px; margin: 0 auto; }
 
 /* ---------------------------------------------------------
+   ゲーム画面のスクリーンショット（紹介ページ）
+   --------------------------------------------------------- */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 18px 0 8px; align-items: start; }
+.shots figure { margin: 0; }
+.shots img {
+    width: 100%; border: var(--line) solid var(--ink); border-radius: 14px;
+    box-shadow: var(--shadow-s); background: var(--ink);
+}
+.shots figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
+
+/* ---------------------------------------------------------
    レスポンシブ・動きを減らす設定
    --------------------------------------------------------- */
 @media (max-width: 820px) {
@@ -381,6 +392,11 @@ img { max-width: 100%; height: auto; display: block; }
     .prose h2 { font-size: 19px; padding-left: 50px; }
     .btn { font-size: 16px; padding: 11px 24px; }
     .footer-nav { grid-template-columns: 1fr; }
+    .shots {
+        grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%;
+        overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 6px 12px 0;
+    }
+    .shots figure { scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
