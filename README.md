@@ -23,7 +23,7 @@ python3 scripts/build.py             # ゲームも取得してビルド
 python3 scripts/build.py --no-games  # ページだけ（確認用）
 ```
 
-ゲームは各リポジトリ（puzzle-rogue / ggdemon / fishing / swing-jump）を取得し、
+ゲームは各リポジトリ（puzzle-rogue / ggdemon / fishing / swing-jump、たい焼きスロット1・2は claude リポジトリの各フォルダ）を取得し、
 `/games/<id>/play/` に配置する。追加するときは `scripts/build.py` の `GAMES` と
 `site/pages/games/` に紹介ページを足す。
 
