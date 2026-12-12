@@ -37,6 +37,7 @@ GAMES = [
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
     {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
     {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
+    {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
 ]
 STATIC_EXCLUDE = {
     ".git", ".github", "node_modules", "tests", "tools", "game_data_csv",
