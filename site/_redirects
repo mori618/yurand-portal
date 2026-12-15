@@ -10,3 +10,9 @@
 /nickname/terms.html   /terms/          301
 /nickname/blog/*       /                301
 /nickname/portfolio/*  /games/          301
+
+# まだ遊べないゲームの記事は下書きに戻したので、ゲームを公開するまでブログ一覧へ転送（2026-12-15）
+/blog/unabara-rogue/              /blog/  302
+/blog/taiyaki-fishing-prototype/  /blog/  302
+/blog/taiyaki-island-rebuild/     /blog/  302
+/blog/minigame-risk-return/       /blog/  302
