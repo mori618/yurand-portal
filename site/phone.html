@@ -13,4 +13,11 @@ f.style.width = (q.get('w') || 375) + 'px';
 f.style.height = (q.get('h') || 812) + 'px';
 const g = q.get('g') || '/games/puzzle-rogue/play/';
 if (g.startsWith('/games/')) f.src = g;
+// &hide=セレクタ … 確認のため、上にかぶさった画面だけを隠す（ゲームの中身は変えない）
+const hide = q.get('hide');
+if (hide) f.addEventListener('load', () => {
+  const st = f.contentDocument.createElement('style');
+  st.textContent = hide + '{display:none!important}';
+  f.contentDocument.head.appendChild(st);
+});
 </script></body></html>
