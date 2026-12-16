@@ -422,8 +422,8 @@ function buildNormal(seg,startD,endD){
   for(let d=startD;d<endD;){
     // 直前の障害物から、反応できるだけの間をあける
     if(prev){const v=speedAt((seg.startDist||0)+d);
-      let need=v*0.75;
-      if(prev.type==='low'||prev.type==='gap'||prev.type==='step'||prev.type==='bridge')need+=v*0.55; // 着地まで
+      let need=v*(0.75-0.15*densAt(seg.startDist+d)); // 反応できる時間（走るほど少し短く、0.6秒まで）
+      if(prev.type==='low'||prev.type==='gap'||prev.type==='step'||prev.type==='bridge')need+=v*(0.55-0.1*densAt(seg.startDist+d)); // 着地まで
       if(prev.type==='wall'||prev.type==='lanehole'||prev.type==='rail')need+=v*0.15;
       d=Math.max(d,prev.end+need);if(d>=endD)break;}
     const t=Math.random();let cur;
@@ -453,7 +453,7 @@ function buildNormal(seg,startD,endD){
     // ジャンプしないと取れないあんこ
     if(Math.random()<.15){const dd=d+5,l=rl();if(!segBlocked(seg,dd,l)&&!segBlocked(seg,dd+2,l))airAnko(seg,dd+1,l,false);}
     else if(Math.random()<.7){ankoLine(seg,d+3,rl(),4);}
-    d=prev.end+gapRnd(st0());
+    d=prev.end+gapRnd(seg.startDist+prev.end);
   }
   if(!seg.first&&Math.random()<.4){
     for(let t=0;t<10;t++){const dd=rnd(startD+5,endD),l=rl();
@@ -588,8 +588,10 @@ function buildSide(seg){
 }
 function speedAt(dist){return Math.min(21,10+dist/110);}
 function st0(){return (typeof st!=='undefined'&&st)?st.dist:0;}
-function gapRnd(dist){const k=Math.min(1,dist/1500);const r=Math.random();
-  if(r<.25)return rnd(7,9);if(r<.8)return rnd(10,15);return rnd(17,24)+k*4;}
+// 障害物の密度: 1000mから少しずつ詰まり、4000mで上限（間が約6割、反応できる時間は0.6秒まで）
+function densAt(dist){return Math.max(0,Math.min(1,(dist-1000)/3000));}
+function gapRnd(dist){const k=densAt(dist),f=1-0.4*k;const r=Math.random();
+  if(r<.25)return rnd(7,9)*f;if(r<.8-0.1*k)return rnd(10,15)*f;return rnd(17,24)*f;}
 function airAnko(seg,d,l,arc){const hs=arc?[1.1,1.6,1.85,1.6,1.1]:[1.8,1.8,1.8];const step=arc?1.4:1.3;const off=arc?-2.8:-1.3;
   hs.forEach((h,i)=>{const dd=d+off+i*step;ankoAt(seg,dd,l,h);});}
 function airAnkoArc(seg,d,l,base=0){[1.3,1.8,1.3].forEach((h,i)=>ankoAt(seg,d-1.4+i*1.4,l,base+h));}
