@@ -51,7 +51,7 @@ canvas{display:block;width:100%;height:100%}
 #fevfx.on .ban{animation:fxin .45s cubic-bezier(.2,1.6,.4,1) both,fxout .35s ease-in 1.5s forwards}
 #fevfx.on .sub{animation:fxin .45s .15s cubic-bezier(.2,1.6,.4,1) both,fxout .35s ease-in 1.5s forwards}
 #fevfx.end .rays{display:none}
-#fevfx.end .ban{background:#fff6e4;color:#7a4518;text-shadow:none}
+#fevfx.end .ban{background:#fff6e4;color:#7a4518;text-shadow:none;font-size:clamp(24px,8vw,44px)} /* 文字が多いので小さめ（幅320でも収まる） */
 #fevfx.end.on .ban{animation:fxdrop .5s cubic-bezier(.2,1.4,.4,1) both,fxout .35s ease-in 1.5s forwards}
 @keyframes fxfade{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
 @keyframes fxspin{to{transform:rotate(360deg)}}
