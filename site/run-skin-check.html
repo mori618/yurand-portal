@@ -833,11 +833,11 @@ reset();step(0);resize();requestAnimationFrame(loop);
 // スキン: あつめたあんこの合計で解放。色をぬりかえて作る
 const SKINS=[
   {id:'base',name:'ふつう',need:0},
-  {id:'matcha',name:'抹茶',need:300,f:(h,s,l)=>[100,s*0.62,l*0.92]},
+  {id:'matcha',name:'抹茶',need:300,f:(h,s,l)=>[88,s*0.5,l*0.85]},
   {id:'sakura',name:'さくら',need:1000,f:(h,s,l)=>[345,s*0.7,Math.min(0.9,l*1.12+0.06)]},
   {id:'choco',name:'チョコ',need:2500,f:(h,s,l)=>[22,s*0.6,l*0.55]},
   {id:'shiro',name:'しろ',need:5000,f:(h,s,l)=>[38,0.22,Math.min(0.95,0.55+l*0.42)]},
-  {id:'kin',name:'金',need:10000,f:(h,s,l)=>[48,1,Math.min(0.85,l*1.05)],shine:1},
+  {id:'kin',name:'金',need:10000,f:(h,s,l)=>[43,0.9,0.28+l*0.42],shine:1},
 ];
 const LS_TOTAL='taiyakiRunAnkoTotal',LS_SKIN='taiyakiRunSkin';
 let ankoTotal=0,skinId='base';try{ankoTotal=+localStorage.getItem(LS_TOTAL)||0;skinId=localStorage.getItem(LS_SKIN)||'base';}catch(e){}
@@ -855,7 +855,7 @@ async function recolor(src,sk){
   const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;
   for(let i=0;i<a.length;i+=4){if(a[i+3]<8)continue;const[h,s,l]=rgb2hsl(a[i],a[i+1],a[i+2]);
     if(h<12||h>65||s<0.3||l<0.22)continue; // 輪郭や目はそのまま。黄色〜オレンジの生地だけぬりかえる
-    let[nh,ns,nl]=sk.f(h,s,l);if(sk.shine)nl=Math.min(0.9,nl+((i/4%c.width)/c.width-0.5)*-0.12);
+    let[nh,ns,nl]=sk.f(h,s,l);if(sk.shine){const px=i/4%c.width,py=Math.floor(i/4/c.width),q=(px+py)%(c.width*0.3);if(q<c.width*0.06)nl=Math.min(0.92,nl+0.25);}
     const[r,g,b]=hsl2rgb(nh,ns,nl);a[i]=r;a[i+1]=g;a[i+2]=b;}
   x.putImageData(d,0,0);return skinCache[key]=c.toDataURL();}
 async function applySkin(id){
