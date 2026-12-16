@@ -93,12 +93,13 @@ canvas{display:block;width:100%;height:100%}
     <div class="sub">あつめたあんこ　ごうけい <span id="ftotal">0</span>こ</div>
     <div id="newskin" class="newskin hide"></div>
     <div><button class="btn" id="retry">もういちど</button></div>
+    <div><button class="tbtn" id="overLook">見た目をかえる</button></div>
   </div></div>
 </div></div>
 
 <script>if(/[?&]test/.test(location.search)){const show=m=>{let d=document.getElementById("errbox");if(!d){d=document.createElement("div");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#c00;font:12px monospace;white-space:pre-wrap;max-height:40%;overflow:auto";(document.body||document.documentElement).appendChild(d);}d.textContent+=m+"\n";};window.addEventListener("error",e=>show("ERR "+e.message+" @"+e.lineno+":"+e.colno+(e.error&&e.error.stack?"\n"+e.error.stack.slice(0,300):"")));try{const c=document.createElement("canvas");show("webgl:"+!!(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){show("webgl check failed");}window.addEventListener("unhandledrejection",e=>show("REJ "+(e.reason&&e.reason.message||e.reason)));}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
-<script>/* 確認用: WebGLのないブラウザでも画面のHTMLを見るため描画だけ止める */THREE.WebGLRenderer=function(){return {setPixelRatio(){},setSize(){},render(){},setClearColor(){},shadowMap:{},domElement:document.createElement("canvas")}};</script>
+<script>/* 確認用: WebGLのないブラウザでも画面のHTMLを見るため描画だけ止める */THREE.WebGLRenderer=function(){return {setPixelRatio(){},setSize(){},render(){},setClearColor(){},shadowMap:{},domElement:document.createElement("canvas")}};addEventListener("load",()=>{if(location.search.includes("showover")){document.getElementById("title").classList.add("hide");document.getElementById("over").classList.remove("hide");}});</script>
 <script>
 (()=>{
 const LANE=1.5, ROADW=LANE*3+1.2;
@@ -868,8 +869,11 @@ async function drawSkinList(){
 function addTotal(n){const before=ankoTotal;ankoTotal+=n;try{if(!QS.has('lookview'))localStorage.setItem(LS_TOTAL,ankoTotal);}catch(e){}
   $('ftotal').textContent=ankoTotal;const got=SKINS.filter(k=>k.need>before&&k.need<=ankoTotal);
   const ns=$('newskin');if(got.length){ns.textContent='新しい見た目「'+got.map(k=>k.name).join('」「')+'」がつかえるようになった';ns.classList.remove('hide');}else ns.classList.add('hide');}
-$('skinBtn').onclick=()=>{$('title').classList.add('hide');$('skins').classList.remove('hide');drawSkinList();};
-$('skinBack').onclick=()=>{$('skins').classList.add('hide');$('title').classList.remove('hide');};
+let lookFrom='title';
+function openLook(from){lookFrom=from;$(from).classList.add('hide');$('skins').classList.remove('hide');drawSkinList();}
+$('skinBtn').onclick=()=>openLook('title');
+$('overLook').onclick=()=>openLook('over');
+$('skinBack').onclick=()=>{$('skins').classList.add('hide');$(lookFrom).classList.remove('hide');};
 if(skinId!=='base')applySkin(skinId);
 $('fn').textContent=FEVER_NEED;
 const bgmBtn=$('bgm');const showBgm=()=>{bgmBtn.textContent='BGM '+(Bgm.on?'オン':'オフ');};showBgm();
