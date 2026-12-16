@@ -114,8 +114,7 @@ canvas{display:block;width:100%;height:100%}
 </div></div>
 
 <script>if(/[?&]test/.test(location.search)){const show=m=>{let d=document.getElementById("errbox");if(!d){d=document.createElement("div");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#c00;font:12px monospace;white-space:pre-wrap;max-height:40%;overflow:auto";(document.body||document.documentElement).appendChild(d);}d.textContent+=m+"\n";};window.addEventListener("error",e=>show("ERR "+e.message+" @"+e.lineno+":"+e.colno+(e.error&&e.error.stack?"\n"+e.error.stack.slice(0,300):"")));try{const c=document.createElement("canvas");show("webgl:"+!!(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){show("webgl check failed");}window.addEventListener("unhandledrejection",e=>show("REJ "+(e.reason&&e.reason.message||e.reason)));}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
-<script>/* 確認用: WebGLのないブラウザでも画面のHTMLを見るため描画だけ止める */THREE.WebGLRenderer=function(){return {setPixelRatio(){},setSize(){},render(){},setClearColor(){},shadowMap:{},domElement:document.createElement("canvas")}};addEventListener("load",()=>setTimeout(()=>{if(location.search.includes("showover")){document.getElementById("title").classList.add("hide");document.getElementById("over").classList.remove("hide");}},1500));</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script><script>/* 確認用: WebGLのないブラウザでも画面のHTMLを見るため描画だけ止める */THREE.WebGLRenderer=function(){return {setPixelRatio(){},setSize(){},render(){},setClearColor(){},shadowMap:{},domElement:document.createElement("canvas")}};addEventListener("load",()=>setTimeout(()=>{if(location.search.includes("showover")){document.getElementById("title").classList.add("hide");document.getElementById("over").classList.remove("hide");}},1500));</script>
 <script>addEventListener("load",()=>setTimeout(()=>{const q=new URLSearchParams(location.search).get("fevfx");if(!q)return;document.getElementById("title").classList.add("hide");const E=q==="end",f=document.getElementById("fevfx");document.getElementById("fevBan").textContent=E?"フィーバー おわり":"フィーバー";document.getElementById("fevSub").textContent=E?"あんこ 118こ ゲット":"あんこを とりほうだい";f.className=(E?"end ":"")+"on";setTimeout(()=>document.getAnimations().forEach(x=>{x.pause();x.currentTime=700;}),700);},1600));</script>
 <script>
 (()=>{
@@ -755,7 +754,7 @@ function step(dt){
       if(nx){
         const before=segPos(st.seg,st.d,st.laneX,0);
         if(st.seg.tee){for(const b of st.seg.branches)if(b!==nx)world.remove(b.group);st.seg.branches=null;st.seg.tee=false;st.seg.next=nx;segs.push(nx);}
-        st.d-=st.seg.len;st.seg=nx;st.queued=0;st.off=before.sub(segPos(st.seg,st.d,st.laneX,0));snd('turn');flash('ナイス',true);emit(TEX.star,player.position.clone().add(new THREE.Vector3(0,1,0)),5,{size:.35,spread:3,up:2,life:.5});
+        st.d-=st.seg.len;st.seg=nx;st.queued=0;st.off=before.sub(segPos(st.seg,st.d,st.laneX,0));snd('turn');emit(TEX.star,player.position.clone().add(new THREE.Vector3(0,1,0)),5,{size:.35,spread:3,up:2,life:.5});
         // 古い道を消して先を作る
         while(segs.length&&segs[0]!==st.seg&&segs[1]!==st.seg){world.remove(segs[0].group);segs.shift();}
         fill();
