@@ -536,7 +536,8 @@ const ZONES={
     const d0=d;let h=0;
     for(let k=1;k<=SKY_H;k++){const v=speedAt(seg.startDist+d),g=Math.max(1.6,v*0.1);
       if(k===1)d+=g;
-      if(k<SKY_H){const L=v*0.5+rnd(2,4); // 1段上の床への1回のジャンプ（約0.5秒）より長くして、着地してすぐ次を跳ばなくていいようにaddDeck(seg,d,d+L,[-1,0,1],k,0,0,true);
+      if(k<SKY_H){const L=v*0.5+rnd(2,4); // 1段上の床への1回のジャンプ（約0.5秒）より長くして、着地してすぐ次を跳ばなくていいように
+        addDeck(seg,d,d+L,[-1,0,1],k,0,0,true);
         const l=rl();for(let a=0;a<3;a++)ankoAt(seg,d+1.5+a*1.4,l,k+0.6);
         airAnkoArc(seg,d+L+g/2,l,k);d+=L+g;}
       h=k;}
@@ -870,14 +871,15 @@ function step(dt){
       st.trailT=(st.trailT||0)-dt;if(st.trailT<=0){st.trailT=0.05;emit(TEX.star,player.position.clone().add(new THREE.Vector3(0,0.6,0)),1,{size:.25,spread:1,up:.5,life:.4,g:0});}}
     $('pw').classList.toggle('hide',!(st.power>0));$('pwbar').style.width=(st.power/7*100)+'%';
     updateHUD();
-  }else if(st.falling){
-    st.y-=dt*6;st.d+=st.speed*dt*0.5;
+  }else if(st.falling&&st.y+(st.seg.base||0)>-1.5){ // 海の下まで落ちたら止める（止めないと前へ進みつづける）
+    st.y-=dt*6;st.d+=st.speed*dt*0.5;st.fallT=(st.fallT||0)+dt;
   }
   // 配置
   const p=segPos(st.seg,st.d,st.laneX,st.y);
   if(st.off){p.add(st.off);st.off.multiplyScalar(Math.max(0,1-dt*10));}
   if(st.knock){st.knock=Math.max(0,st.knock-dt*2);p.y+=Math.sin((1-st.knock)*Math.PI)*0.8;}
   player.position.copy(p);
+  player.visible=!(st.falling&&st.y+(st.seg.base||0)<=-1.5);
   const target=headingAngle(st.seg.dir);
   let diff=target-st.camYaw;while(diff>Math.PI)diff-=2*Math.PI;while(diff<-Math.PI)diff+=2*Math.PI;
   st.camYaw+=diff*Math.min(1,dt*8);
@@ -888,7 +890,7 @@ function step(dt){
   spr.scale.set(1.5*(sl?1.15:1),1.5*st.sy,1);
   spr.position.y=0.62*st.sy+(st.grounded&&st.alive?Math.abs(Math.sin(st.t*14))*0.08:0);
   const spinA=st.spin?-st.spin*Math.PI*2*(1-Math.pow(1-st.spinT/0.38,2)):0;
-  pMat.rotation=(st.lane-st.laneX)*0.5+(!st.grounded&&!st.spin?0.2:0)+spinA+(st.wob>0?Math.sin(st.wob*50)*0.2:0)+(st.falling?st.t*6:0)+(!st.alive&&!st.falling?(1-(st.knock||0))*1.6:0);
+  pMat.rotation=(st.lane-st.laneX)*0.5+(!st.grounded&&!st.spin?0.2:0)+spinA+(st.wob>0?Math.sin(st.wob*50)*0.2:0)+(st.falling?(st.fallT||0)*6:0)+(!st.alive&&!st.falling?(1-(st.knock||0))*1.6:0);
   {const sh=player.userData.sh,on=st.power>0;const useS=on&&(st.power>1.5||Math.floor(st.power*8)%2===0);sh.visible=false;
    if(pMat.map!==(useS?pTexS:pTex)){pMat.map=useS?pTexS:pTex;pMat.needsUpdate=true;}
    const ox=-0.08*spr.scale.x/1.5,oy=0.12*spr.scale.y/1.5,r=pMat.rotation,c=Math.cos(r),sn=Math.sin(r);
