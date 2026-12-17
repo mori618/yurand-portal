@@ -230,9 +230,13 @@ function topPlane(w,s0,len,mat,rx){const tg=new THREE.PlaneGeometry(w,len);const
   for(let i=0;i<uv.count;i++){uv.setY(i,(s0+uv.getY(i)*len)/TILE_L);if(rx)uv.setX(i,uv.getX(i)*rx);}
   const m=new THREE.Mesh(tg,mat);m.rotation.x=-Math.PI/2;return m;}
 // 縄: d方向にのびる縄（はしの線）と、横にわたる縄（穴の手前と奥）
-function ropeAlongMesh(x,s0,len,kind){const m=topPlane(ROPE_W,s0,len,ROPE[kind].v);m.position.x=x;m.position.y=0.012;return m;}
-function ropeAcrossMesh(w,kind){const hg=new THREE.PlaneGeometry(w,ROPE_W),uv=hg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*w/TILE_L);
-  const m=new THREE.Mesh(hg,ROPE[kind].h);m.rotation.x=-Math.PI/2;m.position.y=0.012;return m;}
+// 縄は床の端にかぶせて置く、少し盛り上がった立体（上からも、穴の側面からも見えるように。2026-12-17 森さん「横向きの縄見にくい」）
+const ROPE_R=0.09,ROPE_IN=0.03;
+function ropeBar(len,kind){const cg=new THREE.CylinderGeometry(ROPE_R,ROPE_R,len,10,1,false),uv=cg.attributes.uv;
+  for(let i=0;i<uv.count;i++){uv.setX(i,uv.getX(i)*2);uv.setY(i,uv.getY(i)*len/TILE_L);}
+  return new THREE.Mesh(cg,ROPE[kind].v);}
+function ropeAlongMesh(x,s0,len,kind){const m=ropeBar(len,kind);m.rotation.x=Math.PI/2;m.position.set(x,0.05,0);return m;}
+function ropeAcrossMesh(w,kind){const m=ropeBar(w,kind);m.rotation.z=Math.PI/2;m.position.y=0.05;return m;}
 function ropeAt(g,seg,d,lane,m){const gr=new THREE.Group();gr.add(m);placeLocal(gr,seg,d,lane,0);g.add(gr);}
 function bandBox(sx,sy,sz,mat){ // 横の面の帯の絵を、箱の高さに合わせて横にくり返す
   const g=new THREE.BoxGeometry(sx,sy,sz);const uv=g.attributes.uv,T=sy*1.5;
@@ -450,10 +454,10 @@ function slab(g,seg,x0,x1,s0,s1,y0,y1,th,mat,kind,ends){
     for(const[p0,p1,li]of ps){const e=ps.length===1?li:li===ps[0][2]?0:li===ps[ps.length-1][2]?2:1;
       const m=topPlane(p1-p0,s0,len,K[e]);m.position.x=(p0+p1)/2-(x0+x1)/2;tl.add(m);}
     const e0=ps.length===1?ps[0][2]:0,e1=ps.length===1?ps[0][2]:2;
-    if(e0!==0)tl.add(ropeAlongMesh(-w/2+ROPE_W/2,s0,len,kind||'wood'));
-    if(e1!==2)tl.add(ropeAlongMesh(w/2-ROPE_W/2,s0,len,kind||'wood'));
-    if(ends&1){const r=ropeAcrossMesh(w,kind||'wood');r.position.z=len/2-ROPE_W/2;tl.add(r);}
-    if(ends&2){const r=ropeAcrossMesh(w,kind||'wood');r.position.z=-len/2+ROPE_W/2;tl.add(r);}}
+    if(e0!==0)tl.add(ropeAlongMesh(-w/2+ROPE_IN,s0,len,kind||'wood'));
+    if(e1!==2)tl.add(ropeAlongMesh(w/2-ROPE_IN,s0,len,kind||'wood'));
+    if(ends&1){const r=ropeAcrossMesh(w,kind||'wood');r.position.z=len/2-ROPE_IN;tl.add(r);}
+    if(ends&2){const r=ropeAcrossMesh(w,kind||'wood');r.position.z=-len/2+ROPE_IN;tl.add(r);}}
   const b=bandBox(w,th,len,mat||EDGE_M);b.position.y=-th/2-0.01;tl.add(b);
   g.add(hd);}
 function addDeck(seg,d0,d1,lanes,h,up,down,solid){
@@ -690,8 +694,8 @@ function buildRoad(seg){
   const corner=!!(seg.turn||seg.tee)&&!seg.holes.some(h=>h.d1>seg.len-ext-0.3),D1=corner?seg.len-ext:seg.len+ext;
   if(corner){const L=ROADW,ck=seg.base>0?'sky':'wood';const box=bandBox(ROADW,0.8,L,ck==='sky'?SKYSIDE_M:EDGE_M);placeLocal(box,seg,seg.len,0,-0.41);g.add(box);
     const top=topPlane(ROADW,seg.len-ext,L,PLAIN[ck],ROADW/1.9);const tg=new THREE.Group();tg.add(top);placeLocal(tg,seg,seg.len,0,0);g.add(tg);
-    if(seg.turn)ropeAt(g,seg,seg.len,-seg.turn*(ext-ROPE_W/2)/LANE,ropeAlongMesh(0,seg.len-ext,L,ck));
-    ropeAt(g,seg,seg.len+ext-ROPE_W/2,0,ropeAcrossMesh(ROADW,ck));}
+    if(seg.turn)ropeAt(g,seg,seg.len,-seg.turn*(ext-ROPE_IN)/LANE,ropeAlongMesh(0,seg.len-ext,L,ck));
+    ropeAt(g,seg,seg.len+ext-ROPE_IN,0,ropeAcrossMesh(ROADW,ck));}
   for(let li=0;li<3;li++){
     const l=li-1,[x0,x1]=LX[li],w=x1-x0,cx=(x0+x1)/2/LANE;
     const cuts=seg.holes.filter(h=>h.lanes.includes(l)).sort((a,b)=>a.d0-b.d0);
@@ -701,10 +705,10 @@ function buildRoad(seg){
       const kind=seg.base>0?'sky':(seg.stoneR||[]).some(r=>s0>=r[0]-0.01&&s1<=r[1]+0.01)?'stone':'wood';
       const top=topPlane(w,s0,L,TOPS[kind][li]);const th=new THREE.Group();th.add(top);placeLocal(th,seg,mid,cx,0);g.add(th);
       if(L<ROPE_W*2)continue;
-      if(s0>D0+0.01)ropeAt(g,seg,s0+ROPE_W/2,cx,ropeAcrossMesh(w,kind)); // 穴の奥のはし
-      if(s1<D1-0.01)ropeAt(g,seg,s1-ROPE_W/2,cx,ropeAcrossMesh(w,kind)); // 穴の手前のはし
+      if(s0>D0+0.01)ropeAt(g,seg,s0+ROPE_IN,cx,ropeAcrossMesh(w,kind)); // 穴の奥のはし
+      if(s1<D1-0.01)ropeAt(g,seg,s1-ROPE_IN,cx,ropeAcrossMesh(w,kind)); // 穴の手前のはし
       for(const sd of[-1,1]){const nl=l+sd;if(nl<-1||nl>1)continue; // となりの列が穴（すきま）になっているところ
-        const x=sd<0?x0+ROPE_W/2:x1-ROPE_W/2;
+        const x=sd<0?x0+ROPE_IN:x1-ROPE_IN;
         for(const h of seg.holes){if(!h.lanes.includes(nl))continue;const a0=Math.max(s0,h.d0),a1=Math.min(s1,h.d1);if(a1-a0<0.3)continue;
           ropeAt(g,seg,(a0+a1)/2,x/LANE,ropeAlongMesh(0,a0,a1-a0,kind));}}
     }
