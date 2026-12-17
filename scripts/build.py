@@ -38,7 +38,7 @@ GAMES = [
     {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
     {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
     {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
-    {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run", "branch": "claude/taiyaki-run-cross"},  # 一時プレビュー（マージしない）: 十字路なし、見た目はいはい
+    {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run", "branch": "claude/run-floor"},  # 一時プレビュー（マージしない）: 床の絵そろえ・こま回り
 ]
 STATIC_EXCLUDE = {
     ".git", ".github", "node_modules", "tests", "tools", "game_data_csv",
