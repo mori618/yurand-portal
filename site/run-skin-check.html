@@ -365,7 +365,7 @@ let segs=[], world=new THREE.Group();scene.add(world);
 let gen={feverLeft:0,lastZone:null,count:0};
 function rnd(a,b){return a+Math.random()*(b-a)}
 function rl(){return Math.floor(Math.random()*3)-1}
-const ZONE_LIST=['stones','stones3d','noren','crates','solid','glasses'];
+const ZONE_LIST=['stones','stones3d','noren','crates','solid','glasses','holes'];
 function nextMode(sd,prev){
   if(gen.feverLeft>0){gen.feverLeft--;return 'fever';}
   if(prev){const lv=skyLv(prev); // 前の道の高さの段（のぼる道なら、のぼりきった段）で決める
@@ -533,8 +533,10 @@ function buildNormal(seg,startD,endD){
       if(Math.random()<.6)airAnko(seg,d,rl(),true);
     }else if(t2<0.3&&d+14<endD){ // レーンがない（左右に移動）
       // 通れる列は、前の障害物で通った列のとなりにずらし、前の列は必ず穴にする（同じ列を走り続ければ済まないように。2026-12-17 森さん）
-      const was=prev&&prev.free!=null?prev.free:null;
-      const keep=was===null?rl():was===0?(Math.random()<.5?-1:1):0;
+      // はしの列からは、ときどき2つとなりへ。そのときは移る間を長くとる
+      const was=prev&&prev.free!=null?prev.free:null,far=was!==null&&was!==0&&Math.random()<.35;
+      const keep=was===null?rl():far?-was:was===0?(Math.random()<.5?-1:1):0;
+      if(far)d+=speedAt((seg.startDist||0)+d)*0.33;
       const lanes=[-1,0,1].filter(l=>l!==keep&&(l===was||Math.random()<.75||lanes0(l,keep)));
       const hl=rnd(7,11);seg.holes.push({d0:d,d1:d+hl,lanes});cur={type:'lanehole',end:d+hl,free:keep};
     }else if(t2<0.45){ // ひくい柵（ジャンプ）
@@ -619,6 +621,17 @@ const ZONES={
     for(let i=0;i<n;i++){const v=speedAt(seg.startDist+d);addObs(seg,'high',d,[-1,0,1]);
       if(i<n-1)ankoLine(seg,d+1.5,rl(),3,0.5,1.3);
       d+=Math.random()<.3?v*0.45:v*1.05;}
+    return d;},
+  holes(seg,d){ // 穴だらけ: 通れる列が1つだけの穴が続き、通れる列がとなりや2つとなりへずれる。ときどき全部の列が切れた穴（ジャンプ）
+    let free=rl();const n=7+Math.floor(Math.random()*3);
+    for(let i=0;i<n;i++){const v=speedAt(seg.startDist+d);
+      if(i>0&&i<n-1&&Math.random()<.25){ // 全部の列が切れた短い穴
+        seg.holes.push({d0:d,d1:d+3.2,lanes:[-1,0,1]});airAnko(seg,d+1.6,free,true);d+=3.2+v*0.9;continue;}
+      const hl=rnd(5,8);seg.holes.push({d0:d,d1:d+hl,lanes:[-1,0,1].filter(l=>l!==free)});
+      ankoLine(seg,d+1,free,2,0.6,1.4);d+=hl;
+      let nf=free;const r=Math.random();
+      if(free===0)nf=r<.5?-1:1;else nf=r<.3?-free:0; // はしからは3割で反対のはし（2つとなり）
+      d+=v*(Math.abs(nf-free)>1?0.95:0.62);free=nf;}
     return d;},
   crates(seg,d){ // 箱がいっぱい: 横に移りつづける
     let free=rl();const n=10+Math.floor(Math.random()*3);
