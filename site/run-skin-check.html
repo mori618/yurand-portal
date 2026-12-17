@@ -532,8 +532,10 @@ function buildNormal(seg,startD,endD){
       seg.holes.push({d0:d-1.6,d1:d+1.6,lanes:[-1,0,1]});cur={type:'gap',end:d+1.6};
       if(Math.random()<.6)airAnko(seg,d,rl(),true);
     }else if(t2<0.3&&d+14<endD){ // レーンがない（左右に移動）
-      const keep=prev&&prev.free!=null?prev.free:rl();
-      const lanes=[-1,0,1].filter(l=>l!==keep&&(Math.random()<.75||lanes0(l,keep)));
+      // 通れる列は、前の障害物で通った列のとなりにずらし、前の列は必ず穴にする（同じ列を走り続ければ済まないように。2026-12-17 森さん）
+      const was=prev&&prev.free!=null?prev.free:null;
+      const keep=was===null?rl():was===0?(Math.random()<.5?-1:1):0;
+      const lanes=[-1,0,1].filter(l=>l!==keep&&(l===was||Math.random()<.75||lanes0(l,keep)));
       const hl=rnd(7,11);seg.holes.push({d0:d,d1:d+hl,lanes});cur={type:'lanehole',end:d+hl,free:keep};
     }else if(t2<0.45){ // ひくい柵（ジャンプ）
       addObs(seg,'low',d,[-1,0,1]);cur={type:'low',end:d};
