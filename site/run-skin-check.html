@@ -311,7 +311,7 @@ let segs=[], world=new THREE.Group();scene.add(world);
 let gen={feverLeft:0,lastZone:null,count:0};
 function rnd(a,b){return a+Math.random()*(b-a)}
 function rl(){return Math.floor(Math.random()*3)-1}
-const ZONE_LIST=['stones','noren','crates','solid','glasses'];
+const ZONE_LIST=['stones','stones3d','noren','crates','solid','glasses'];
 function nextMode(sd){
   if(gen.feverLeft>0){gen.feverLeft--;return 'fever';}
   gen.count++;
@@ -323,7 +323,9 @@ function makeSeg(prev,dir,mode){
   const seg={dir,mode,first:!prev,start:prev?prev.end.clone():new THREE.Vector3(0,0,8),obs:[],holes:[],decks:[],rails:[],crowd:[],group:new THREE.Group(),
     startDist:prev?prev.startDist+prev.len:0,len:!prev?90:mode==='normal'?Math.round(rnd(520,680)):mode==='fever'?150:0};
   // 曲がった向き（右+1／左-1）と、同じ向きに何回続けて曲がったか
-  seg.sgn=prev?((dir-prev.dir+4)%4===1?1:-1):0;seg.run=prev&&prev.sgn===seg.sgn?prev.run+1:1;
+  // まっすぐ続くとき（フィーバー）は、前の道の向きの記録をそのまま引き継ぐ
+  if(prev&&dir===prev.dir){seg.sgn=prev.sgn;seg.run=prev.run;}
+  else{seg.sgn=prev?((dir-prev.dir+4)%4===1?1:-1):0;seg.run=prev&&prev.sgn===seg.sgn?prev.run+1:1;}
   buildSeg(seg);
   world.add(seg.group);
   return seg;
@@ -336,7 +338,9 @@ function addSeg(){
   else{const mode=nextMode(prev.startDist+prev.len);
     // 同じ向きに3回続けて曲がると、道が前の道に戻ってきて十字に重なる。2回続いたら次は反対に曲がる
     let right=Math.random()<.5;if(prev.run>=2&&prev.sgn)right=prev.sgn<0;
-    seg=makeSeg(prev,(prev.dir+(right?1:3))%4,mode);prev.next=seg;addArrow(prev,seg);}
+    // フィーバー中（フィーバーの道の前後のつなぎ目も）は曲がり角を作らず、まっすぐつなぐ
+    if(mode==='fever'||prev.mode==='fever'){seg=makeSeg(prev,prev.dir,mode);prev.next=seg;prev.turn=0;}
+    else{seg=makeSeg(prev,(prev.dir+(right?1:3))%4,mode);prev.next=seg;addArrow(prev,seg);}}
   segs.push(seg);
   // T字路（左右どちらに曲がってもいい）
   const sd=seg.startDist+seg.len;
@@ -400,19 +404,36 @@ function addDeck(seg,d0,d1,lanes,h,up,down,solid){
       const hh=h+1.1;const p=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.15,hh,8),M.post2);placeLocal(p,seg,d,px/LANE,h-0.45-hh/2);g.add(p);}}
   }
   return k;}
-function addRail(seg,d0,d1,b){ // レーンの間の柵（地面では横に移れない）。うしろから見ても分かるよう、赤い手すりと白い柱の立体にする
+function addRail(seg,d0,d1,b,y=0){ // レーンの間の柵（地面では横に移れない）。うしろから見ても分かるよう、赤い手すりと白い柱の立体にする。yは立てる床の高さ
   seg.rails.push({d0,d1,b});const g=seg.group,L=d1-d0,mid=(d0+d1)/2;
-  const body=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.5,L),M.railBody);placeLocal(body,seg,mid,b,0.25);g.add(body);
-  const top=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.16,L),M.railTop);placeLocal(top,seg,mid,b,0.92);g.add(top);
-  for(let d=d0;d<=d1+0.01;d+=1.8){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.12,1.0,8),M.railPost);placeLocal(p,seg,Math.min(d,d1),b,0.5);g.add(p);}}
+  const body=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.5,L),M.railBody);placeLocal(body,seg,mid,b,y+0.25);g.add(body);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.16,L),M.railTop);placeLocal(top,seg,mid,b,y+0.92);g.add(top);
+  for(let d=d0;d<=d1+0.01;d+=1.8){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.12,1.0,8),M.railPost);placeLocal(p,seg,Math.min(d,d1),b,y+0.5);g.add(p);}}
   // 前は柵の絵の板を両側に1.8ごとに貼っていたが、手すりの箱と重なってちらつき、何枚も重なって見えたので外した
 function railBetween(seg,d,a,b){return seg.rails.some(r=>d>r.d0-0.6&&d<r.d1+0.3&&r.b>Math.min(a,b)&&r.b<Math.max(a,b));}
 function ankoAt(seg,d,l,h){const a=new THREE.Sprite(ANKO_S);a.scale.set(0.6,0.57,1);a.position.copy(segPos(seg,d,l,h));seg.group.add(a);const o={type:'anko',d,lane:l,h,mesh:a};seg.obs.push(o);return o;}
 function ankoLine(seg,d,l,n,h=0.6,step=1.3){for(let k=0;k<n;k++){const dd=d+k*step;if(segBlocked(seg,dd,l))continue;ankoAt(seg,dd,l,h);}}
 function glassAt(seg,d,l,h=0){const a=new THREE.Sprite(GLASS_S);a.scale.set(1.0,229/256,1);a.position.copy(segPos(seg,d,l,h+0.75));seg.group.add(a);seg.obs.push({type:'glass',d,lane:l,mesh:a});}
+// ジャンプ中に横へスライドしないと乗れない床。となりのレーンに段ちがい（高さ0・1・2）の床が続き、
+// 床の両わきに柵があるので地面では横に移れない。前の床が終わる前に、ジャンプして横へ移る
+function hopFloors(seg,d,free){
+  const v=speedAt(seg.startDist+d),m=4,ov=v*0.3,fl=[];
+  let l=free!=null?free:rl(),h=0,a=d;
+  for(let j=0;j<m;j++){const L=(j===0?Math.max(8,v*0.7):rnd(8,11))+ov;fl.push({l,h,a,b:a+L});
+    a+=L-ov;l=l===0?(Math.random()<.5?-1:1):0;h=h===1?(Math.random()<.5?0:2):1;}
+  const E=fl[m-1].b;
+  for(const f of fl){if(f.h>0)addDeck(seg,f.a,f.b,[f.l],f.h,0,0,true);
+    for(const b of[f.l-0.5,f.l+0.5])if(Math.abs(b)<1)addRail(seg,f.a,f.b,b,f.h);
+    for(let dd=f.a+2;dd<f.b-ov-1;dd+=1.5)ankoAt(seg,dd,f.l,f.h+0.6);}
+  for(let j=0;j<m-1;j++)airAnkoArc(seg,fl[j].b-ov/2,fl[j+1].l,fl[j].h);
+  for(const x of[-1,0,1]){let c=d;for(const f of fl.filter(f=>f.h===0&&f.l===x)){if(f.a>c)seg.holes.push({d0:c,d1:f.a,lanes:[x]});c=Math.max(c,f.b);}
+    if(E>c)seg.holes.push({d0:c,d1:E,lanes:[x]});}
+  return {type:'hop',end:E,free:fl[m-1].l};
+}
 // 立体の道（ふつうの道にもときどき出る）
 function solidPiece(seg,d,kind,free){
   const v=speedAt(seg.startDist+d);
+  if(kind==='hop')return hopFloors(seg,d,free);
   if(kind==='step'){ // ジャンプして乗る台
     const len=rnd(8,13),lanes=Math.random()<.5?[-1,0,1]:[-1,0,1].filter(l=>l!==free);
     addDeck(seg,d,d+len,lanes,1.0,0,0,true);
@@ -440,12 +461,12 @@ function buildNormal(seg,startD,endD){
     // 直前の障害物から、反応できるだけの間をあける
     if(prev){const v=speedAt((seg.startDist||0)+d);
       let need=v*(0.75-0.15*densAt(seg.startDist+d)); // 反応できる時間（走るほど少し短く、0.6秒まで）
-      if(prev.type==='low'||prev.type==='gap'||prev.type==='step'||prev.type==='bridge')need+=v*(0.55-0.1*densAt(seg.startDist+d)); // 着地まで
+      if(prev.type==='low'||prev.type==='gap'||prev.type==='step'||prev.type==='bridge'||prev.type==='hop')need+=v*(0.55-0.1*densAt(seg.startDist+d)); // 着地まで
       if(prev.type==='wall'||prev.type==='lanehole'||prev.type==='rail')need+=v*0.15;
       d=Math.max(d,prev.end+need);if(d>=endD)break;}
     const t=Math.random();let cur;
-    if(solidOK&&t<0.2&&d+45<endD){
-      const r=Math.random();cur=solidPiece(seg,d,r<.4?'step':r<.7?'bridge':'rail',prev&&prev.free!=null?prev.free:rl());
+    if(solidOK&&t<0.2&&d+75<endD){
+      const r=Math.random();cur=solidPiece(seg,d,r<.3?'step':r<.55?'bridge':r<.8?'rail':'hop',prev&&prev.free!=null?prev.free:rl());
     }else{const t2=Math.random();
     if(t2<0.14){ // 道がとぎれている（ジャンプ）
       seg.holes.push({d0:d-1.6,d1:d+1.6,lanes:[-1,0,1]});cur={type:'gap',end:d+1.6};
@@ -492,6 +513,22 @@ const ZONES={
     const z0=st[0].d1,z1=d;
     for(const l of[-1,0,1]){let a=z0;for(const s of st.slice(1)){if(s.lane!==l)continue;if(s.d0>a)seg.holes.push({d0:a,d1:s.d0,lanes:[l]});a=s.d1;}if(z1>a)seg.holes.push({d0:a,d1:z1,lanes:[l]});}
     return d+4;},
+  stones3d(seg,d){ // 立体の飛び石: 高さのちがう石をジャンプで渡る。石が横にずれたらジャンプ中に横へ
+    const v0=speedAt(seg.startDist+d)*STONE_SLOW,S0=Math.max(6,v0*0.643*0.85)+3;
+    addDeck(seg,d,d+S0,[-1,0,1],0.6,3,0,true); // 坂をのぼって最初の石へ
+    let lane=rl(),h=0.6,moved=false;const z0=d+S0;d=z0;
+    const n=6+Math.floor(Math.random()*2);
+    for(let i=0;i<n;i++){const v=speedAt(seg.startDist+d)*STONE_SLOW,J=v*0.643,S=Math.max(6,J*0.85),G=J*0.36;
+      const nl=i>=1&&!moved&&Math.random()<.45?(lane===0?(Math.random()<.5?-1:1):0):lane;
+      // 高さの差は0.4まで。のぼる石は間を短くして、ふつうの飛び石と同じくらいの余裕にする
+      const nh=Math.max(0.4,Math.min(1.6,h+(Math.random()<.5?-1:1)*rnd(0.25,0.4))),g=nh>h?J*0.25:G;
+      airAnkoArc(seg,d+g/2,nl,h);
+      addDeck(seg,d+g,d+g+S,[nl],nh,0,0,true);
+      ankoAt(seg,d+g+S*0.45,nl,nh+0.6);ankoAt(seg,d+g+S*0.45+1.4,nl,nh+0.6);
+      moved=nl!==lane;lane=nl;h=nh;d+=g+S;}
+    const z1=d+speedAt(seg.startDist+d)*STONE_SLOW*0.643*0.36;
+    seg.holes.push({d0:z0,d1:z1,lanes:[-1,0,1]});
+    return z1+4;},
   noren(seg,d){ // 暖簾がいっぱい: しゃがみつづける
     const n=9+Math.floor(Math.random()*3);
     for(let i=0;i<n;i++){const v=speedAt(seg.startDist+d);addObs(seg,'high',d,[-1,0,1]);
@@ -511,7 +548,7 @@ const ZONES={
   solid(seg,d){ // 立体の道が続く
     const n=4+Math.floor(Math.random()*2);let free=rl(),last=null;
     for(let i=0;i<n;i++){const v=speedAt(seg.startDist+d);
-      let k=['bridge','stairs','platforms','rail'][Math.floor(Math.random()*4)];if(k===last)k=k==='bridge'?'stairs':'bridge';last=k;
+      let k=['bridge','stairs','platforms','rail','hop'][Math.floor(Math.random()*5)];if(k===last)k=k==='bridge'?'stairs':'bridge';last=k;
       let end;
       if(k==='stairs'){ // 1段、2段とのぼって、おりる
         addDeck(seg,d,d+10,[-1,0,1],1.0,0,0,true);addDeck(seg,d+10,d+20,[-1,0,1],2.0,0,5,true);
@@ -744,17 +781,17 @@ function step(dt){
   st.t+=dt;
   let gh=groundAt(st.seg,st.d,st.laneX);
   if(st.alive&&state==='play'){
-    st.speed=speedAt(st.dist)*(st.seg.mode==='stones'?STONE_SLOW:(st.power>0?1.25:1));
+    st.speed=speedAt(st.dist)*(st.seg.mode==='stones'||st.seg.mode==='stones3d'?STONE_SLOW:(st.power>0?1.25:1));
     const mv=st.speed*dt;st.d+=mv;st.dist+=mv;
     const rem=st.seg.len-st.d;
     if(TEST&&!st.queued&&rem<6&&(st.seg.turn||st.seg.tee))st.queued=st.seg.tee?(Math.random()<.5?-1:1):st.seg.turn;
     // 曲がる
     if(st.d>=st.seg.len){
-      const nx=st.queued?(st.seg.tee?st.seg.branches&&st.seg.branches[st.queued>0?1:0]:st.seg.next):null;
+      const nx=st.queued?(st.seg.tee?st.seg.branches&&st.seg.branches[st.queued>0?1:0]:st.seg.next):(!st.seg.turn&&!st.seg.tee?st.seg.next:null); // まっすぐのつなぎ目はそのまま進む
       if(nx){
-        const before=segPos(st.seg,st.d,st.laneX,0);
+        const before=segPos(st.seg,st.d,st.laneX,0),turned=nx.dir!==st.seg.dir;
         if(st.seg.tee){for(const b of st.seg.branches)if(b!==nx)world.remove(b.group);st.seg.branches=null;st.seg.tee=false;st.seg.next=nx;segs.push(nx);}
-        st.d-=st.seg.len;st.seg=nx;st.queued=0;st.off=before.sub(segPos(st.seg,st.d,st.laneX,0));snd('turn');emit(TEX.star,player.position.clone().add(new THREE.Vector3(0,1,0)),5,{size:.35,spread:3,up:2,life:.5});
+        st.d-=st.seg.len;st.seg=nx;st.queued=0;st.off=before.sub(segPos(st.seg,st.d,st.laneX,0));if(turned){snd('turn');emit(TEX.star,player.position.clone().add(new THREE.Vector3(0,1,0)),5,{size:.35,spread:3,up:2,life:.5});}
         // 古い道を消して先を作る
         while(segs.length&&segs[0]!==st.seg&&segs[1]!==st.seg){world.remove(segs[0].group);segs.shift();}
         fill();
