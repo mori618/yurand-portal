@@ -28,13 +28,8 @@ header{background:radial-gradient(120% 80% at 50% 0,#21407e,var(--bg) 70%);paddi
 .heroimgs img:nth-child(2){animation-delay:.2s}.heroimgs img:nth-child(3){animation-delay:.4s}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
-/* スロット */
-.machine{--m1:#2a4fa8;--m2:#162b66;margin:14px 0 8px;border-radius:28px;padding:14px;background:linear-gradient(180deg,var(--m1),var(--m2));border:4px solid var(--gold);box-shadow:0 6px 0 var(--gold2),0 0 40px rgba(255,210,63,.25);transition:background .4s}
-.machine[data-st=fever]{--m1:#d6337a;--m2:#6e1a52}
-.machine[data-st=happy]{--m1:#f08cb2;--m2:#9b3f6c}
-.machine[data-st=cool]{--m1:#3f6fc6;--m2:#1a2a5c}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.tabs button,.chips button{font:800 15px "M PLUS Rounded 1c",sans-serif;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:14px;min-height:44px;padding:4px 2px;cursor:pointer}
+/* くらべるスロット */
+.chips button{font:800 15px "M PLUS Rounded 1c",sans-serif;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;border-radius:14px;min-height:44px;padding:4px 2px;cursor:pointer}
 .tabs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--gold);color:#3a1a0a;border-color:var(--gold)}
 .tabs button:focus-visible,.chips button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .chainrow{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -42,35 +37,38 @@ header{background:radial-gradient(120% 80% at 50% 0,#21407e,var(--bg) 70%);paddi
 .chips{display:flex;gap:5px;flex:1}
 .chips button{flex:1;font-size:14px;min-width:44px}
 .chips button:disabled{opacity:.35}
-.odds{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:10px 0 2px;color:#fff}
-.odds .big{font-size:clamp(40px,12vw,58px);line-height:1;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.odds small{font-weight:800;font-size:15px}
-.oddsub{text-align:center;color:#fff;opacity:.9;font-size:14px;margin:0 0 8px;min-height:1.5em}
-.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#fff8e6;border-radius:18px;padding:10px;border:4px solid #3a1a0a;box-shadow:inset 0 6px 12px rgba(0,0,0,.25)}
-.reel{aspect-ratio:1;border-radius:12px;background:linear-gradient(180deg,#fff,#ffe9b8);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.reel img{width:88%;height:88%;object-fit:contain}
+.vs{margin:14px 0 8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.machine{--m1:#2a4fa8;--m2:#162b66;border-radius:22px;padding:10px 8px;background:linear-gradient(180deg,var(--m1),var(--m2));border:3px solid var(--gold);box-shadow:0 5px 0 var(--gold2);color:#fff}
+.machine[data-st=fever]{--m1:#d6337a;--m2:#6e1a52;border-color:#ffd0e2;box-shadow:0 5px 0 #a3245d,0 0 28px rgba(255,90,138,.45)}
+.mh{text-align:center;font:400 19px "Dela Gothic One",sans-serif;line-height:1.2}
+.mh small{display:block;font:800 12.5px "M PLUS Rounded 1c",sans-serif;opacity:.9}
+.mp{text-align:center;margin:2px 0 6px}
+.mp .big{font-size:clamp(28px,9vw,40px);line-height:1;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff8e6;border-radius:12px;padding:5px;border:3px solid #3a1a0a}
+.reel{aspect-ratio:1;border-radius:8px;background:linear-gradient(180deg,#fff,#ffe9b8);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.reel img{width:90%;height:90%;object-fit:contain}
 .reel.spin img{animation:blur .09s linear infinite}
 @keyframes blur{0%{transform:translateY(-30%);opacity:.6}100%{transform:translateY(30%);opacity:.6}}
-.reel.stop img{animation:land .25s ease-out}
-@keyframes land{0%{transform:translateY(-14%)}60%{transform:translateY(5%)}100%{transform:none}}
-.reels.win .reel{box-shadow:0 0 0 3px var(--gold),0 0 18px var(--gold)}
-.reels.win .reel img{animation:pop .5s ease-in-out 2}
-@keyframes pop{50%{transform:scale(1.12) rotate(-4deg)}}
-.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;white-space:nowrap;font:400 clamp(22px,7vw,32px) "Dela Gothic One",sans-serif;color:#fff;-webkit-text-stroke:2px #3a1a0a;paint-order:stroke;text-shadow:0 3px 0 #3a1a0a;transition:.25s}
-.banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.reels.win .reel{box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:8px;padding:6px;background:rgba(0,0,0,.25);border-radius:10px}
+.dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08)}
+.dots i.m{background:rgba(255,255,255,.18)}
+.dots i.r{background:#7f98e6}
+.dots i.a{background:var(--gold);box-shadow:0 0 6px rgba(255,210,63,.7)}
+.dots i.new{animation:dot .4s ease-out}
+@keyframes dot{0%{transform:scale(2.2)}}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;text-align:center}
+.cnt div{background:rgba(0,0,0,.25);border-radius:10px;padding:4px 0}
+.cnt b{display:block;font:400 22px "Dela Gothic One",sans-serif;color:#fff;line-height:1.2}
+.cnt span{font-size:12.5px;opacity:.9}
+.vs .key{margin:8px 0 0;color:#fff}
+.verdict{text-align:center;font-weight:800;margin:12px 0 0;min-height:3.2em}
 .ctrl{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:12px}
 .btn{font:400 20px "Dela Gothic One",sans-serif;border:none;border-radius:999px;min-height:54px;cursor:pointer;color:#3a1a0a;background:linear-gradient(180deg,#ffe680,var(--gold));box-shadow:0 5px 0 var(--gold2)}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold2)}
 .btn.sub{font-size:16px;background:linear-gradient(180deg,#fff,#dfe6ff);box-shadow:0 5px 0 #8a97c4}
 .btn:disabled{opacity:.6}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center;color:#fff}
-.stats div{background:rgba(0,0,0,.25);border-radius:12px;padding:6px 2px}
-.stats b{display:block;font:400 22px "Dela Gothic One",sans-serif;color:#fff}
-.stats span{font-size:12.5px;opacity:.9}
-.meter{height:12px;border-radius:999px;background:rgba(0,0,0,.3);margin-top:8px;position:relative;overflow:hidden}
-.meter i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:999px;transition:width .3s}
-.meter u{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;text-decoration:none}
-.legend{display:flex;justify-content:space-between;font-size:13px;color:#fff;opacity:.9;margin-top:4px}
 .reset{background:none;border:none;color:#fff;opacity:.8;font:800 13px "M PLUS Rounded 1c";text-decoration:underline;cursor:pointer;min-height:44px}
 
 section{padding:34px 0;border-top:1px solid var(--line)}
@@ -144,18 +142,12 @@ footer img{width:96px;height:96px}
   <div class="wrap">
     <span class="kicker">たい焼きスロット2</span>
     <h1>ご意見、ありがとうございます</h1>
-    <p class="lead">40分も遊んでくださって、くわしい感想まで、本当にうれしいです。いただいた質問「フィーバー中の当たり確率は？ 何連チャン中と同じ？」に、ゲームの中の実際の数字でお答えします。下のスロットで、その確率をそのまま試せます。</p>
+    <p class="lead">40分も遊んでくださって、くわしい感想まで、本当にうれしいです。いただいた質問「フィーバー中の当たり確率は？ 何連チャン中と同じ？」に、ゲームの中の実際の数字でお答えします。下で、いつもとフィーバーを同じ回数ずつ回して、くらべられます。</p>
 
-    <div class="machine" id="machine" data-st="normal">
-      <div class="tabs" role="group" aria-label="スロットの状態">
-        <button data-st="normal" aria-pressed="true">いつも</button>
-        <button data-st="fever" aria-pressed="false">フィーバー</button>
-        <button data-st="happy" aria-pressed="false">ほかほか</button>
-        <button data-st="cool" aria-pressed="false">ひえひえ</button>
-      </div>
+    <div class="vs">
       <div class="chainrow">
-        <span>連チャン</span>
-        <div class="chips" role="group" aria-label="連チャン数">
+        <span>いつもの連チャン</span>
+        <div class="chips" role="group" aria-label="いつもの連チャン数">
           <button data-c="0" aria-pressed="true">0</button>
           <button data-c="1" aria-pressed="false">1</button>
           <button data-c="2" aria-pressed="false">2</button>
@@ -163,28 +155,31 @@ footer img{width:96px;height:96px}
           <button data-c="4" aria-pressed="false">4以上</button>
         </div>
       </div>
-      <div class="odds"><small>当たる確率</small><span class="big" id="pct">20.8%</span></div>
-      <p class="oddsub" id="pctsub">約5回に1回</p>
-      <div class="reels" id="reels">
-        <div class="reel"><img alt="" src="img/t00.png"></div>
-        <div class="reel"><img alt="" src="img/t02.png"></div>
-        <div class="reel"><img alt="" src="img/t37.png"></div>
-        <div class="banner" id="banner"></div>
+      <div class="pair">
+        <div class="machine" data-st="normal" id="mN">
+          <div class="mh">いつも<small id="nSub">0連チャン</small></div>
+          <div class="mp"><span class="big" id="nPct">20.8%</span></div>
+          <div class="reels"><div class="reel"><img alt="" src="img/t00.png"></div><div class="reel"><img alt="" src="img/t02.png"></div><div class="reel"><img alt="" src="img/t37.png"></div></div>
+          <div class="dots" id="nDots"></div>
+          <div class="cnt"><div><b id="nH">0</b><span>当たり</span></div><div><b id="nA">0</b><span>あんこ</span></div></div>
+        </div>
+        <div class="machine" data-st="fever" id="mF">
+          <div class="mh">フィーバー<small>連チャン関係なし</small></div>
+          <div class="mp"><span class="big" id="fPct">20.8%</span></div>
+          <div class="reels"><div class="reel"><img alt="" src="img/t00.png"></div><div class="reel"><img alt="" src="img/t02.png"></div><div class="reel"><img alt="" src="img/t37.png"></div></div>
+          <div class="dots" id="fDots"></div>
+          <div class="cnt"><div><b id="fH">0</b><span>当たり</span></div><div><b id="fA">0</b><span>あんこ</span></div></div>
+        </div>
       </div>
+      <div class="key"><span><i style="background:var(--gold)"></i>あんこがもらえる当たり</span><span><i style="background:#7f98e6"></i>リプレイ（次が無料）</span><span><i style="background:rgba(255,255,255,.18)"></i>はずれ</span></div>
       <div class="ctrl">
-        <button class="btn" id="spin">回す</button>
-        <button class="btn sub" id="spin100">100回まとめて</button>
+        <button class="btn" id="spin">10回ずつ回す</button>
+        <button class="btn sub" id="spin100">100回ずつ</button>
       </div>
-      <div class="stats">
-        <div><b id="sN">0</b><span>回した</span></div>
-        <div><b id="sH">0</b><span>当たり</span></div>
-        <div><b id="sR">-</b><span>実際の割合</span></div>
-      </div>
-      <div class="meter" aria-hidden="true"><i id="mBar" style="width:0"></i><u id="mMark" style="left:20.8%"></u></div>
-      <div class="legend"><span>金色：実際に出た割合</span><span>白い線：ゲームの確率</span></div>
-      <div style="text-align:center"><button class="reset" id="reset">数をリセット</button></div>
+      <p class="verdict" id="verdict" aria-live="polite">同じ回数を、左右で同時に回します。</p>
+      <div style="text-align:center"><button class="reset" id="reset">リセット</button></div>
     </div>
-    <p class="note">このミニスロットは、ゲームと同じ確率の表で当たりを決めています（リプレイになる「ふつう」もふくめた、なにかしらの当たりの確率です）。</p>
+    <p class="note">このスロットは、ゲームと同じ確率の表で当たりを決めています。上の%は、リプレイになる「ふつう」もふくめた、なにかしらの当たりの確率です。フィーバーの配当2倍や、何本も同時にそろう分はここには入れていません。</p>
   </div>
 </header>
 
@@ -281,8 +276,9 @@ const COOL_IMG={basic:'t13',smile:'t05',walk:'t35',tea:'t16'};
 const NAME={basic:'ふつう',smile:'にっこり',walk:'おさんぽ',tea:'ひとやすみ',matcha:'抹茶きらり',love:'あまあま',wild:'グラサン',heart:'ときめき',cry:'しくしく',uttori:'うっとり',pon:'ぽっ',jumbo:'ジャンボたい焼き'};
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let st='normal',chain=0,n=0,h=0,busy=false;
+let chain=0,busy=false;
 const hot=window.claude?.hot;
+const side={N:{st:'normal',h:0,a:0,dots:[]},F:{st:'fever',h:0,a:0,dots:[]}};
 
 function tableFor(s,c){
   const mode=s==='fever'?'normal':s;
@@ -295,75 +291,69 @@ function hitRate(s,c){const t=tableFor(s,c);let p=0;for(const k in t) if(k!=='fa
 function payRate(s,c){const t=tableFor(s,c);let p=0;for(const k in t) if(k!=='fake'&&(s==='fever'||k!=='basic')) p+=t[k];return p;}
 const pct=x=>(x*100).toFixed(1)+'%';
 function draw(s,c){const t=tableFor(s,c);let r=Math.random();for(const k in t){r-=t[k];if(r<0) return k;}return 'lose';}
-const img=k=>'img/'+((st==='cool'&&COOL_IMG[k])||IMG[k]||'t00')+'.png';
+const img=k=>'img/'+(IMG[k]||'t00')+'.png';
 const POOL=['basic','smile','walk','tea','matcha','love','koge','heart','cry'];
-
-function render(){
-  $('#machine').dataset.st=st;
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st));
-  document.querySelectorAll('.chips button').forEach(b=>{b.disabled=st==='fever';b.setAttribute('aria-pressed',st!=='fever'&&+b.dataset.c===chain);});
-  const p=hitRate(st,chain);
-  $('#pct').textContent=pct(p);
-  $('#pctsub').textContent=st==='fever'?'約5回に1回（連チャン数で変わらない）':`約${(1/p).toFixed(1)}回に1回`;
-  $('#mMark').style.left=Math.min(100,p*100/0.6*1)+'%';
-  stats();
-}
-function stats(){
-  $('#sN').textContent=n.toLocaleString();$('#sH').textContent=h.toLocaleString();
-  $('#sR').textContent=n?pct(h/n):'-';
-  $('#mBar').style.width=n?Math.min(100,h/n*100/0.6)+'%':'0';
-  hot?.snapshot(()=>({st,chain,n,h}));
-}
-function setStrip(keys){document.querySelectorAll('.reel img').forEach((im,i)=>im.src=img(keys[i]));}
 function faceFor(o){
-  if(o==='jumbo') return ['__j0','__j1','__j2'];
-  if(o==='lose'){let a,b,c;do{a=POOL[Math.random()*7|0];b=POOL[Math.random()*7|0];c=POOL[Math.random()*7|0];}while(a===b&&b===c||a===b);return [a,b,c];}
-  if(o==='fake'){const a=POOL[Math.random()*6|0];let c;do{c=POOL[Math.random()*7|0];}while(c===a);return [a,a,c];}
-  return [o,o,o];
+  if(o==='jumbo') return ['img/t25.png','img/t26.png','img/t27.png'];
+  if(o==='lose'||o==='fake'){let a,b,c;do{a=POOL[Math.random()*7|0];b=POOL[Math.random()*7|0];c=POOL[Math.random()*7|0];}while(o==='lose'?a===b:(b=a,c===a));return [a,b,c].map(img);}
+  return [o,o,o].map(img);
 }
-const realSrc=k=>k==='__j0'?'img/t25.png':k==='__j1'?'img/t26.png':k==='__j2'?'img/t27.png':img(k);
-function banner(t,ms=1100){const b=$('#banner');b.textContent=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),ms);}
-function rain(k,count){if(reduce) return;for(let i=0;i<count;i++){const im=document.createElement('img');im.src=k;im.className='fall';im.alt='';im.style.left=(Math.random()*100)+'vw';im.style.animationDuration=(1.4+Math.random()*1.2)+'s';im.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(im);setTimeout(()=>im.remove(),3200);}}
 const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+function rain(k,count){if(reduce) return;for(let i=0;i<count;i++){const im=document.createElement('img');im.src=k;im.className='fall';im.alt='';im.style.left=(Math.random()*100)+'vw';im.style.animationDuration=(1.4+Math.random()*1.2)+'s';im.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(im);setTimeout(()=>im.remove(),3200);}}
 
-async function spinOnce(){
+function roll(key){
+  const S=side[key];const c=key==='N'?chain:0;const o=draw(S.st,c);
+  let cls='m';
+  if(o!=='lose'&&o!=='fake'){S.h++;const pay=S.st==='fever'||o!=='basic';if(pay){S.a++;cls='a';}else cls='r';}
+  S.dots.push(cls);if(S.dots.length>100) S.dots=S.dots.slice(-100);
+  return {o,cls};
+}
+function show(key,o,cls,anim){
+  const m=$(key==='N'?'#mN':'#mF');const f=faceFor(o);
+  m.querySelectorAll('.reel img').forEach((im,i)=>im.src=f[i]);
+  m.querySelector('.reels').classList.toggle('win',cls!=='m');
+  const box=$(key==='N'?'#nDots':'#fDots');const d=side[key].dots;
+  box.innerHTML=d.map((c,i)=>`<i class="${c}${anim&&i===d.length-1?' new':''}"></i>`).join('')+'<i></i>'.repeat(Math.max(0,100-d.length));
+}
+function counts(){
+  $('#nH').textContent=side.N.h;$('#nA').textContent=side.N.a;$('#fH').textContent=side.F.h;$('#fA').textContent=side.F.a;
+  const n=total;
+  $('#verdict').textContent=n?`${n}回ずつ回して、あんこがもらえる当たりは いつも ${side.N.a}回、フィーバー ${side.F.a}回。`+(chain===0?'当たりの数はほぼ同じでも、フィーバーは全部あんこになります。':''):`ゲームの確率では、あんこがもらえる当たりは いつも ${pct(payRate('normal',chain))}、フィーバー ${pct(payRate('fever',0))}。同じ回数を左右で同時に回します。`;
+  hot?.snapshot(()=>({chain}));
+}
+let total=0;
+function render(){
+  document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===chain));
+  $('#nSub').textContent=chain>=4?'4連チャン以上':chain+'連チャン';
+  $('#nPct').textContent=pct(hitRate('normal',chain));$('#fPct').textContent=pct(hitRate('fever',0));
+  counts();
+}
+function reset(){side.N.h=side.N.a=side.F.h=side.F.a=0;side.N.dots=[];side.F.dots=[];total=0;show('N','lose','m');show('F','lose','m');$('#mN .reels').classList.remove('win');$('#mF .reels').classList.remove('win');render();}
+async function spin10(){
   if(busy) return;busy=true;$('#spin').disabled=$('#spin100').disabled=true;
-  const o=draw(st,chain);const face=faceFor(o);
-  const reels=[...document.querySelectorAll('.reel')];$('#reels').classList.remove('win');
-  reels.forEach(r=>{r.classList.remove('stop');r.classList.add('spin');});
-  const iv=setInterval(()=>reels.forEach(r=>{if(r.classList.contains('spin')) r.querySelector('img').src=img(POOL[Math.random()*POOL.length|0]);}),80);
-  for(let i=0;i<3;i++){
-    await wait(i===2&&(o==='fake'||o!=='lose')&&face[0]===face[1]?1100:380);
-    if(i===1&&face[0]===face[1]&&o!=='lose') banner('リーチ！',900);
-    reels[i].classList.remove('spin');reels[i].querySelector('img').src=realSrc(face[i]);void reels[i].offsetWidth;reels[i].classList.add('stop');
+  if(total>=100) reset();
+  const reels=[...document.querySelectorAll('.reel')];
+  for(let i=0;i<10;i++){
+    reels.forEach(r=>r.classList.add('spin'));
+    await wait(160);
+    reels.forEach(r=>r.classList.remove('spin'));
+    total++;
+    const a=roll('N'),b=roll('F');show('N',a.o,a.cls,true);show('F',b.o,b.cls,true);counts();
+    if(b.cls==='a'&&!reduce&&Math.random()<.5) rain(img(b.o),4);
+    await wait(a.cls!=='m'||b.cls!=='m'?260:120);
   }
-  clearInterval(iv);
-  n++;
-  if(o!=='lose'&&o!=='fake'){
-    h++;$('#reels').classList.add('win');
-    const replay=o==='basic'&&st!=='fever';
-    banner(replay?'リプレイ！':NAME[o]+'！',1300);
-    rain(o==='jumbo'?'img/t26.png':img(o),o==='jumbo'||o==='wild'||o==='love'?24:8);
-    if(st!=='fever'&&chain<4) chain++;
-  }else{
-    if(o==='fake') banner('おしい…',900);
-    if(st!=='fever') chain=0;
-  }
-  render();
   busy=false;$('#spin').disabled=$('#spin100').disabled=false;
 }
 function spin100(){
-  if(busy) return;let last='lose';
-  for(let i=0;i<100;i++){const o=draw(st,chain);n++;last=o;if(o!=='lose'&&o!=='fake'){h++;if(st!=='fever'&&chain<4) chain++;}else if(st!=='fever') chain=0;}
-  const face=faceFor(last);
-  document.querySelectorAll('.reel img').forEach((im,i)=>im.src=realSrc(face[i]));
-  banner('100回まわした',900);render();
+  if(busy) return;reset();let a,b;
+  for(let i=0;i<100;i++){total++;a=roll('N');b=roll('F');}
+  show('N',a.o,a.cls);show('F',b.o,b.cls);counts();
+  rain('img/t38.png',10);
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{st=b.dataset.st;if(st==='fever') chain=0;n=0;h=0;setStrip(['basic','smile','walk']);render();}));
-document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{chain=+b.dataset.c;n=0;h=0;render();}));
-$('#spin').addEventListener('click',spinOnce);
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{chain=+b.dataset.c;reset();}));
+$('#spin').addEventListener('click',spin10);
 $('#spin100').addEventListener('click',spin100);
-$('#reset').addEventListener('click',()=>{n=0;h=0;render();});
+$('#reset').addEventListener('click',reset);
 
 // 確率の棒
 const rows=[['いつも 0連','normal',0],['いつも 1連','normal',1],['いつも 2連','normal',2],['いつも 3連','normal',3],['いつも 4連以上','normal',4],['フィーバー中','fever',0],['ほかほか 0連','happy',0],['ひえひえ 0連','cool',0]];
@@ -423,7 +413,7 @@ $('#hTry').addEventListener('click',()=>{
   $('#hMsg').textContent=hLife<=0?`${hTries}回はずれて、終わりました（もう一度押すとやり直し）`:lose?`ランプが1つ消えた（はずれ${hTries}回目）`:`まだ残っている（はずれ${hTries}回目）`;
 });
 
-function start(d){if(d&&d.st){st=d.st;chain=d.chain|0;n=d.n|0;h=d.h|0;}render();}
+function start(d){if(d&&d.chain!=null) chain=d.chain|0;reset();}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
