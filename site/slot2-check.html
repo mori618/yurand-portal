@@ -15,4 +15,13 @@ f.onload=()=>f.contentDocument.addEventListener('pointerdown',()=>setTimeout(asy
   if(a==='happyEnd'){ g.hokaWin(1300); g.hokaWin(650); g.changeMode('normal'); }
   if(a==='coolOut') g.changeMode('normal');
 },2500),{once:true});
+// ?hold=セレクタ: その要素が出てから0.8秒後の見た目を写して8秒残す（撮影用）
+const hold=q.get('hold');
+if(hold) f.addEventListener('load',()=>{const d=f.contentDocument;let done=false;
+  new MutationObserver(()=>{const el=d.querySelector(hold);if(!el||done) return;done=true;
+    setTimeout(()=>{const ov=el.closest('#overlay')||el.parentElement;const c=ov.cloneNode(true);c.id='';
+      c.className=ov.className;const r=ov.getBoundingClientRect();
+      Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',zIndex:99999,pointerEvents:'none'});
+      c.querySelectorAll('*').forEach(e=>{e.style.animation='none'});d.body.appendChild(c);setTimeout(()=>c.remove(),8000);},800);
+  }).observe(d.body,{childList:true,subtree:true});});
 </script></body></html>
