@@ -19,7 +19,7 @@ f.onload=()=>f.contentDocument.addEventListener('pointerdown',()=>setTimeout(asy
 const hold=q.get('hold');
 if(hold) f.addEventListener('load',()=>{const d=f.contentDocument;let done=false;
   new MutationObserver(()=>{const el=d.querySelector(hold);if(!el||done) return;done=true;
-    setTimeout(()=>{const ov=el.closest('#overlay')||el.parentElement;const c=ov.cloneNode(true);c.id='';
+    setTimeout(()=>{const ov=el.closest('#overlay')||el;const c=ov.cloneNode(true);c.id='';
       c.className=ov.className;const r=ov.getBoundingClientRect();
       Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',zIndex:99999,pointerEvents:'none',display:'flex',alignItems:'center',justifyContent:'center',flexDirection:'column'});
       c.querySelectorAll('*').forEach(e=>{e.style.animation='none'});d.body.appendChild(c);setTimeout(()=>c.remove(),8000);},800);
