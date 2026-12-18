@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><title>確認用（iPhone幅） たい焼きスロット2の場面</title>
+<style>html,body{margin:0;background:#333}iframe{border:0;display:block}</style></head><body>
+<script>
+// 確認用（マージしない）。?a=happyIn / happy / happyEnd / coolOut で、その場面を出す
+const q=new URLSearchParams(location.search);const w=q.get('w')||390,h=q.get('h')||844,a=q.get('a')||'';
+const base={credits:50000,betIdx:1,mode:'normal',life:5,fx:[]};
+if(a==='happy'||a==='happyEnd') Object.assign(base,{mode:'happy',life:3,fx:[{id:'more',sym:'smile',left:7}]});
+if(a==='coolOut') Object.assign(base,{mode:'cool',life:1,fx:[{id:'koge',sym:null,left:4}]});
+localStorage.setItem('taiyakiSlotII',JSON.stringify(base));
+const f=document.createElement('iframe');f.width=w;f.height=h;f.allow='autoplay';
+f.src='/games/taiyaki-slot2/play/?v='+Date.now();document.body.appendChild(f);
+f.onload=()=>setTimeout(async()=>{const g=f.contentWindow;
+  if(a==='happyIn') g.changeMode('happy');
+  if(a==='happy'){ g.hokaWin(1300); }
+  if(a==='happyEnd'){ g.hokaWin(1300); g.hokaWin(650); g.changeMode('normal'); }
+  if(a==='coolOut') g.changeMode('normal');
+},1200);
+</script></body></html>
