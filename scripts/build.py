@@ -39,7 +39,7 @@ GAMES = [
     {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
     {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
     {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
-    {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match"},
+    {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match", "branch": "claude/taiyaki-match"},  # 一時プレビュー（マージしない）
 ]
 STATIC_EXCLUDE = {
     ".git", ".github", "node_modules", "tests", "tools", "game_data_csv",
@@ -386,7 +386,7 @@ def build_games():
         repo_dir = WORK / g["id"]
         if repo_dir.exists():
             shutil.rmtree(repo_dir)
-        run(["git", "clone", "--depth", "1", g["repo"], str(repo_dir)])
+        run(["git", "clone", "--depth", "1"] + (["--branch", g["branch"]] if g.get("branch") else []) + [g["repo"], str(repo_dir)])
         dest = DIST / "games" / g["id"] / "play"
         # dir があれば、リポジトリの中のそのフォルダをゲームとして使う
         src_dir = repo_dir / g["dir"] if g.get("dir") else repo_dir
