@@ -114,7 +114,7 @@ canvas{display:block;width:100%;height:100%}
   </div></div>
   <div id="misSel" class="screen hide"><div class="card">
     <h2 class="sh2">ミッション</h2>
-    <div class="sub">いつも同じコース。失敗したらチェックポイントからやり直せる</div>
+    <div class="sub">コースはいつも同じ<br>失敗したらチェックポイントから</div>
     <div id="misList"></div>
     <div><button class="tbtn" id="misBack">もどる</button></div>
   </div></div>
@@ -161,7 +161,7 @@ function misSelShow(){const L=$('misList');L.innerHTML='';
   for(const M of MISSIONS){const r=(stats.mission||{})[M.id]||{tries:0,clears:0};let best=0;try{best=+localStorage.getItem(M.id==='m1'?'taiyakiRunMis1Best':'taiyakiRunMisBest_'+M.id)||0;}catch(e){}
     const len=M.secs[M.secs.length-1].b,w=document.createElement('div');w.className='mc';
     const b=document.createElement('button');b.className='btn misb';b.textContent=M.name;b.onclick=()=>misStart(M.id,0);w.appendChild(b);
-    const sub=document.createElement('div');sub.className='mcs';sub.textContent=len+'m　チェックポイント'+M.secs.length+'つ　／　クリア '+r.clears+'回　挑戦 '+r.tries+'回　さいこう '+best+'m';w.appendChild(sub);
+    const sub=document.createElement('div');sub.className='mcs';sub.innerHTML=len+'m　チェックポイント '+M.secs.length+'か所<br>クリア '+r.clears+'回　挑戦 '+r.tries+'回　さいこう '+best+'m';w.appendChild(sub);
     if(QS.has('mis')){const t=document.createElement('div');t.className='mct';t.textContent='確認用　区間からはじめる';w.appendChild(t);const g=document.createElement('div');g.className='chs';w.appendChild(g);
       M.secs.forEach((S,i)=>{const c=document.createElement('button');c.className='tbtn';c.innerHTML='<span style="font-size:11px">'+(i+1)+'区間</span><br>'+S.a+'m';c.title=S.n||'';c.onclick=()=>misStart(M.id,S.a);g.appendChild(c);});}
     L.appendChild(w);}
