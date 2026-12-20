@@ -1,1 +1,1 @@
-taiyaki-run claude/run-mission 21e8b0c
+taiyaki-run claude/run-mission b23c56faf133baa54eeee51ffe2de854ba12f703
