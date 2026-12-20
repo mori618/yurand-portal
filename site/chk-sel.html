@@ -81,7 +81,23 @@ canvas{display:block;width:100%;height:100%}
 .pbtns{display:flex;flex-direction:column;align-items:center;gap:4px}
 .pbtns .btn{margin-top:8px;padding:8px 30px;font-size:20px}
 .pbtns .tbtn{min-width:150px}
-#misSel .mc{margin-top:12px;padding-bottom:10px;border-bottom:2px dashed #e2c9a4}#misSel .mc:last-of-type{border-bottom:0}#misSel .mcn{font-size:19px;font-weight:900;color:#7a4518}#misSel .mcs{font-size:13px;color:#7a4518;margin-top:6px}#misSel .mct{margin-top:6px;font-size:13px;font-weight:800;color:#5a3f8a}.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}.chs .tbtn{margin-top:0;padding:4px 2px;font-size:13px}
+#misSel .card,#misCP .card{width:90%;max-width:400px}
+.mlist{display:flex;flex-direction:column;gap:8px;margin-top:10px;text-align:left}
+.mst{display:flex;align-items:center;gap:10px;border:3px solid #7a4518;border-radius:16px;background:#fff;padding:8px 10px;font-family:inherit;color:#7a4518;text-align:left;width:100%;cursor:pointer}
+.mst .no{width:40px;height:40px;border-radius:50%;background:#5a3f8a;color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none;border:3px solid #2e1f4a}
+.mst .nm{font-weight:900;font-size:18px}.mst .dots{display:flex;gap:4px;margin-top:4px}
+.mst .dots i{width:16px;height:16px;border-radius:50%;border:2px solid #7a4518;background:#fff}.mst .dots i.on{background:#e9862c}
+.mst .bd{margin-left:auto;font-size:12px;font-weight:900;color:#fff;background:#c9661c;border-radius:10px;padding:2px 8px;flex:none}
+.mst.lock{opacity:.45;background:#eee;cursor:default}.mst.lock .no{background:#999;border-color:#666}.mst .lk{font-size:13px;margin-top:2px}
+.mcpq{font-size:15px;font-weight:800;margin-top:6px}
+.road{position:relative;height:min(46vh,380px);margin:8px auto 0;width:100%}
+.road .ln{position:absolute;left:50%;top:14px;bottom:6px;width:8px;margin-left:-4px;background:repeating-linear-gradient(#c9a27a 0 10px,#e8d3b8 10px 16px);border-radius:4px}
+.road .goal{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-weight:900;font-size:13px;background:#c9661c;color:#fff;border-radius:10px;padding:2px 10px;white-space:nowrap}
+.road .cp{position:absolute;left:50%;transform:translate(-17px,50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;border:0;font-family:inherit;color:#7a4518;cursor:pointer;padding:0}
+.road .cp .pin{width:34px;height:34px;border-radius:50%;border:3px solid #7a4518;background:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.road .cp.on .pin{background:#e9862c;color:#fff}.road .cp.sel .pin{background:#5a3f8a;color:#fff;border-color:#2e1f4a;transform:scale(1.2)}
+.road .cp .lab{font-size:15px;font-weight:800}.road .cp.off{opacity:.4;cursor:default}.road .cp.test{opacity:.7}
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}.chs .tbtn{margin-top:0;padding:4px 2px;font-size:13px}
 .vol{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:14px;font-weight:800}
 .vol input{width:130px;accent-color:#e9862c;touch-action:auto}
 #pHow .how{margin-top:4px}
@@ -114,9 +130,17 @@ canvas{display:block;width:100%;height:100%}
   </div></div>
   <div id="misSel" class="screen hide"><div class="card">
     <h2 class="sh2">ミッション</h2>
-    <div class="sub">コースはいつも同じ<br>失敗したらチェックポイントから</div>
-    <div id="misList"></div>
+    <div class="sub">ステージを選ぶと、通ったチェックポイントから始められる</div>
+    <div id="misList" class="mlist"></div>
     <div><button class="tbtn" id="misBack">もどる</button></div>
+  </div></div>
+  <div id="misCP" class="screen hide"><div class="card">
+    <h2 class="sh2" id="mcpName"></h2>
+    <div class="sub" id="mcpStat"></div>
+    <div class="mcpq">どこから始める？</div>
+    <div class="road" id="mcpRoad"></div>
+    <div><button class="btn misb" id="mcpGo"></button></div>
+    <div><button class="tbtn" id="mcpBack">ステージ一覧へ</button></div>
   </div></div>
   <div id="skins" class="screen hide"><div class="card">
     <h2 class="sh2">見た目</h2>
@@ -149,6 +173,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="sub hide" id="misInfo"></div>
     <div><button class="btn" id="retry">もういちど</button></div>
     <div id="retry0w" class="hide"><button class="tbtn" id="retry0">最初から</button></div>
+    <div id="overPickW" class="hide"><button class="tbtn" id="overPick">ほかのチェックポイントを選ぶ</button></div>
     <div><button class="tbtn" id="overLook">見た目をかえる</button> <button class="tbtn" id="overRec">きろく</button> <button class="tbtn" id="overTitle">タイトル</button></div>
   </div></div>
 </div></div>
@@ -156,19 +181,30 @@ canvas{display:block;width:100%;height:100%}
 
 
 
-<script>var $=function(i){return document.getElementById(i)};var QS=new URLSearchParams("");var stats={mission:{m1:{tries:12,clears:0}}};function misCPGet(){return 2500};var MISSIONS=[{id:"m1",name:"夏祭りの一夜",secs:[{"n": "夕方の参道", "a": 0, "b": 500}, {"n": "屋台通り", "a": 500, "b": 1200}, {"n": "鳥居くぐり", "a": 1200, "b": 1800}, {"n": "帰りの人混み", "a": 1800, "b": 2500}, {"n": "花火", "a": 2500, "b": 3200}, {"n": "停電の参道", "a": 3200, "b": 3800}, {"n": "石段のぼり", "a": 3800, "b": 4400}, {"n": "大みこしの正面突破", "a": 4400, "b": 5000}]}];function misStart(){}
+<div style="position:fixed;top:0;left:0;right:0;z-index:99;display:flex;gap:4px;padding:4px;background:#222"><button onclick="misSelShow()" style="flex:1;font-size:14px;padding:6px">一覧</button><button onclick="misCPShow('m2')" style="flex:1;font-size:14px;padding:6px">どこから始める</button></div><script>var $=function(i){return document.getElementById(i)};var QS=new URLSearchParams("");var stats={mission:{m1:{tries:20,clears:1},m2:{tries:14,clears:0}}};var CP={m1:4400,m2:1150,m3:0};function misCPGet(id){return CP[id]||0};var MIS_LOCK=false;function misStart(){}
+var MISSIONS=[{id:"m1",name:"夏祭りの一夜",secs:[{"n": "夕方の参道", "a": 0, "b": 500}, {"n": "屋台通り", "a": 500, "b": 1200}, {"n": "鳥居くぐり", "a": 1200, "b": 1800}, {"n": "帰りの人混み", "a": 1800, "b": 2500}, {"n": "花火", "a": 2500, "b": 3200}, {"n": "停電の参道", "a": 3200, "b": 3800}, {"n": "石段のぼり", "a": 3800, "b": 4400}, {"n": "大みこしの正面突破", "a": 4400, "b": 5000}]},{id:"m2",name:"飛び石の池",secs:[{"n": "池のほとり", "a": 0, "b": 500}, {"n": "飛び石", "a": 500, "b": 1150}, {"n": "細い橋", "a": 1150, "b": 1800}, {"n": "高さのある石", "a": 1800, "b": 2450}, {"n": "崩れる石", "a": 2450, "b": 3150}, {"n": "石の上の障害物", "a": 3150, "b": 3800}, {"n": "橋と石", "a": 3800, "b": 4400}, {"n": "池のまんなか", "a": 4400, "b": 5000}]},{id:"m3",name:"天空の道",secs:[{"n": "雲の上", "a": 0, "b": 500}, {"n": "浮いた板", "a": 500, "b": 1150}, {"n": "のぼり板", "a": 1150, "b": 1800}, {"n": "二段の道", "a": 1800, "b": 2450}, {"n": "崩れる板", "a": 2450, "b": 3150}, {"n": "板と障害物", "a": 3150, "b": 3800}, {"n": "空のてっぺん", "a": 3800, "b": 4400}, {"n": "天空の道", "a": 4400, "b": 5000}]}];
+function misStat(M){const r=(stats.mission||{})[M.id]||{tries:0,clears:0};let best=0;try{best=+localStorage.getItem(M.id==='m1'?'taiyakiRunMis1Best':'taiyakiRunMisBest_'+M.id)||0;}catch(e){}return{r,best,cp:misCPGet(M.id)};}
 function misSelShow(){const L=$('misList');L.innerHTML='';
-  for(const M of MISSIONS){const r=(stats.mission||{})[M.id]||{tries:0,clears:0};let best=0;try{best=+localStorage.getItem(M.id==='m1'?'taiyakiRunMis1Best':'taiyakiRunMisBest_'+M.id)||0;}catch(e){}
-    const len=M.secs[M.secs.length-1].b,w=document.createElement('div');w.className='mc';
-    const cp=misCPGet(M.id),nm=document.createElement('div');nm.className='mcn';nm.textContent=M.name;w.appendChild(nm);
-    const b=document.createElement('button');b.className='btn misb';
-    if(cp>0){b.innerHTML='チェックポイントから<br><span style="font-size:13px">'+cp+'m</span>';b.onclick=()=>misStart(M.id,0,cp);w.appendChild(b);
-      const b0=document.createElement('div');const z=document.createElement('button');z.className='tbtn';z.textContent='最初から';z.onclick=()=>misStart(M.id,0,0);b0.appendChild(z);w.appendChild(b0);}
-    else{b.textContent='はじめる';b.onclick=()=>misStart(M.id,0,0);w.appendChild(b);}
-    const sub=document.createElement('div');sub.className='mcs';sub.innerHTML=len+'m　チェックポイント '+M.secs.length+'か所<br>クリア '+r.clears+'回　挑戦 '+r.tries+'回　さいこう '+best+'m';w.appendChild(sub);
-    if(QS.has('mis')){const t=document.createElement('div');t.className='mct';t.textContent='確認用　区間からはじめる';w.appendChild(t);const g=document.createElement('div');g.className='chs';w.appendChild(g);
-      M.secs.forEach((S,i)=>{const c=document.createElement('button');c.className='tbtn';c.innerHTML='<span style="font-size:11px">'+(i+1)+'区間</span><br>'+S.a+'m';c.title=S.n||'';c.onclick=()=>misStart(M.id,S.a);g.appendChild(c);});}
-    L.appendChild(w);}
+  MISSIONS.forEach((M,k)=>{const{r,cp}=misStat(M),prev=k>0?misStat(MISSIONS[k-1]).r:null,lock=MIS_LOCK&&k>0&&!(prev&&prev.clears>0);
+    const b=document.createElement('button');b.className='mst'+(lock?' lock':'');
+    let dots='';const n=M.secs.length,on=M.secs.filter(S=>S.a<=cp).length;for(let i=0;i<n;i++)dots+='<i'+(i<on?' class="on"':'')+'></i>';
+    b.innerHTML='<div class="no">'+(k+1)+'</div><div><div class="nm">'+(lock?'？？？':M.name)+'</div>'+(lock?'<div class="lk">前のステージをクリアで出る</div>':'<div class="dots">'+dots+'</div>')+'</div>'+(r.clears>0&&!lock?'<span class="bd">クリア</span>':'');
+    if(!lock)b.onclick=()=>misCPShow(M.id);L.appendChild(b);});
   $('misSel').classList.remove('hide');}
-$("title").classList.add("hide");misSelShow();</script></body>
+let mcpSel=0;
+function misCPShow(id){const M=MISSIONS.find(x=>x.id===id),{r,best,cp}=misStat(M),n=M.secs.length,len=M.secs[n-1].b,test=QS.has('mis');
+  $('mcpName').textContent=M.name;$('mcpStat').textContent='クリア '+r.clears+'回　挑戦 '+r.tries+'回　さいこう '+best+'m';
+  const R=$('mcpRoad');R.innerHTML='<div class="ln"></div><span class="goal">ゴール '+len+'m</span>';
+  mcpSel=Math.max(0,M.secs.filter(S=>S.a<=cp).length-1);
+  const draw=()=>{R.querySelectorAll('.cp').forEach((e,i)=>e.classList.toggle('sel',i===mcpSel));const S=M.secs[mcpSel],t=S.a>cp;
+    $('mcpGo').textContent=(mcpSel===0?'最初から':(mcpSel+1)+'（'+S.a+'m）から')+'始める'+(t?'（テスト）':'');
+    $('mcpGo').onclick=()=>t?misStart(id,S.a,0):misStart(id,0,S.a);};
+  M.secs.forEach((S,i)=>{const reached=S.a<=cp,b=document.createElement('button');b.className='cp '+(reached?'on':test?'test':'off');b.style.bottom=(4+i*(84/n))+'%';
+    b.innerHTML='<span class="pin">'+(i+1)+'</span><span class="lab">'+S.a+'m</span>';
+    if(reached||test)b.onclick=()=>{mcpSel=i;draw();}; // ?mis の確認ページでは、まだ通っていない所もテストで始められる（記録に数えない）
+    R.appendChild(b);});
+  draw();$('misSel').classList.add('hide');$('misCP').classList.remove('hide');}
+$('overPick').onclick=()=>{$('over').classList.add('hide');misCPShow(MIS_ID);};
+
+$("title").classList.add("hide");$("mcpBack").onclick=function(){$("misCP").classList.add("hide");misSelShow();};misSelShow();</script></body>
 </html>
