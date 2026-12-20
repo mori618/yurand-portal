@@ -199,7 +199,7 @@ function misCPShow(id){const M=MISSIONS.find(x=>x.id===id),{r,best,cp}=misStat(M
   const draw=()=>{R.querySelectorAll('.cp').forEach((e,i)=>e.classList.toggle('sel',i===mcpSel));const S=M.secs[mcpSel],t=S.a>cp;
     $('mcpGo').textContent=(mcpSel===0?'最初から':(mcpSel+1)+'（'+S.a+'m）から')+'始める'+(t?'（テスト）':'');
     $('mcpGo').onclick=()=>t?misStart(id,S.a,0):misStart(id,0,S.a);};
-  M.secs.forEach((S,i)=>{const reached=S.a<=cp,b=document.createElement('button');b.className='cp '+(reached?'on':test?'test':'off');b.style.bottom=(4+i*(84/n))+'%';
+  M.secs.forEach((S,i)=>{const reached=S.a<=cp,b=document.createElement('button');b.className='cp '+(reached?'on':test?'test':'off');b.style.bottom=(4+i*(80/Math.max(1,n-1)))+'%';
     b.innerHTML='<span class="pin">'+(i+1)+'</span><span class="lab">'+S.a+'m</span>';
     if(reached||test)b.onclick=()=>{mcpSel=i;draw();}; // ?mis の確認ページでは、まだ通っていない所もテストで始められる（記録に数えない）
     R.appendChild(b);});
