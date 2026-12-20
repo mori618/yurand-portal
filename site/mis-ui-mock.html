@@ -52,11 +52,11 @@ svg.path{position:absolute;inset:0;width:100%;height:100%}
 <script>
 var s=new URLSearchParams(location.search).get('s')||'a1',v=document.getElementById('v');
 function dots(n,on){var h='';for(var i=0;i<n;i++)h+='<i'+(i<on?' class="on"':'')+'></i>';return h;}
-var ST=[['夏祭りの一夜',8,8,1],['（仮）飛び石の池',8,3,0],['（仮）ステージ3',8,0,0],['（仮）ステージ4',8,0,-1],['（仮）たい焼き工場',8,0,-1],['（仮）ステージ6',8,0,-1],['（仮）ステージ7',8,0,-1]];
+var ST=[['夏祭りの一夜',8,8,1],['飛び石の池（仮）',8,3,0],['天空の道（仮）',8,0,-1],['これから足すステージ',8,0,-1],['これから足すステージ',8,0,-1],['これから足すステージ',8,0,-1],['これから足すステージ',8,0,-1]];
 if(s==='a1'){var h='<div class="ph"><span class="tag">案A 1/2 ステージ一覧</span><div class="card"><h2>ミッション</h2><div class="sub">ステージを選ぶと、通ったチェックポイントから始められる</div><div class="list">';
  ST.forEach(function(t,i){var lock=t[3]<0;h+='<div class="st'+(lock?' lock':'')+'"><div class="no">'+(i+1)+'</div><div><div class="nm">'+(lock?'？？？':t[0])+'</div>'+(lock?'<div class="small">前のステージをクリアで出る</div>':'<div class="dots">'+dots(t[1],t[2])+'</div>')+'</div>'+(t[3]>0?'<span class="badge">クリア</span>':'')+'</div>';});
  h+='</div><div class="c" style="margin-top:8px"><button class="tbtn">もどる</button></div></div></div>';v.innerHTML=h;}
-if(s==='a2'){var n=8,reach=3,h='<div class="ph"><span class="tag">案A 2/2 チェックポイントを選ぶ</span><div class="card"><h2>（仮）飛び石の池</h2><div class="sub">クリア 0回　挑戦 14回　さいこう 1830m</div><div class="sub" style="font-weight:800;margin-top:6px">どこから始める？</div><div class="road"><div class="line"></div><span class="goal">ゴール 5000m</span>';
+if(s==='a2'){var n=8,reach=3,h='<div class="ph"><span class="tag">案A 2/2 チェックポイントを選ぶ</span><div class="card"><h2>飛び石の池（仮）</h2><div class="sub">クリア 0回　挑戦 14回　さいこう 1830m</div><div class="sub" style="font-weight:800;margin-top:6px">どこから始める？</div><div class="road"><div class="line"></div><span class="goal">ゴール 5000m</span>';
  var A=[0,500,1200,1800,2500,3200,3800,4400];
  for(var i=0;i<n;i++){var y=6+i*(88/(n)) ,cls=i<reach?(i===reach-1?'now':'on'):'off';h+='<div class="cp '+cls+'" style="bottom:'+y+'%"><div class="pin">'+(i+1)+'</div><span class="lab">'+A[i]+'m'+(i===reach-1?'　ここまで来た':'')+'</span></div>';}
  h+='</div><div class="c" style="margin-top:8px"><button class="btn p">3から始める</button></div><div class="c" style="margin-top:10px"><button class="tbtn">ステージ一覧へ</button></div></div></div>';v.innerHTML=h;}
@@ -64,7 +64,7 @@ if(s==='b1'||s==='b2'){var P=[[150,560],[250,470],[110,380],[230,290],[120,200],
  var h='<div class="ph"><span class="tag">案B '+(s==='b1'?'1/2 すごろくの地図':'2/2 ステージを押したとき')+'</span><div class="card"><h2>ミッション</h2><div class="map"><svg class="path" viewBox="0 0 358 660"><polyline fill="none" stroke="#c9a27a" stroke-width="10" stroke-dasharray="14 8" stroke-linecap="round" points="'+P.map(function(p){return (p[0]+32)+','+(p[1]+32)}).join(' ')+'"/></svg>';
  P.forEach(function(p,i){var t=ST[i],c=t[3]>0?'clr':t[3]<0?'lock':'';h+='<div class="node '+c+'" style="left:'+p[0]+'px;top:'+p[1]+'px">'+(t[3]<0?'？':(i+1))+'<small>'+(t[3]<0?'':t[0].replace('（仮）',''))+'</small></div>';});
  h+='</div><div class="c" style="margin-top:4px"><button class="tbtn">もどる</button></div></div>';
- if(s==='b2'){h+='<div class="dim"></div><div class="sheet"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:20px">2　（仮）飛び石の池</b></div><div class="small">クリア 0回　挑戦 14回　さいこう 1830m</div><div class="small" style="font-weight:800;margin-top:8px">どのチェックポイントから始める？</div><div class="grid">';
+ if(s==='b2'){h+='<div class="dim"></div><div class="sheet"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:20px">2　飛び石の池（仮）</b></div><div class="small">クリア 0回　挑戦 14回　さいこう 1830m</div><div class="small" style="font-weight:800;margin-top:8px">どのチェックポイントから始める？</div><div class="grid">';
   var A=[0,500,1200,1800,2500,3200,3800,4400];A.forEach(function(a,i){h+='<button class="tbtn'+(i<3?(i===2?' now':''):' off')+'"><span style="font-size:11px">'+(i+1)+'</span><br>'+a+'m</button>';});
   h+='</div><div class="note">通ったチェックポイントだけ押せる</div><div class="c" style="margin-top:10px"><button class="btn p">3（1200m）から始める</button></div><div class="c" style="margin-top:10px"><button class="tbtn">とじる</button></div></div>';}
  h+='</div>';v.innerHTML=h;}
