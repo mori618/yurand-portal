@@ -3,22 +3,22 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Noto Sans JP",sans-serif;background:#333}
-.ph{width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3b5a72,#1d2b3a);color:#7a4518}
-.tag{position:absolute;top:8px;left:8px;background:#fff;color:#333;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;z-index:9}
-.card{position:absolute;left:16px;right:16px;top:44px;bottom:24px;background:#fff6e4;border:4px solid #7a4518;border-radius:24px;box-shadow:0 6px 0 #7a4518;padding:16px 14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{width:100%;max-width:430px;margin:0 auto;height:calc(100vh - 52px);min-height:600px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3b5a72,#1d2b3a);color:#7a4518}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;background:#222;max-width:430px;margin:0 auto}.tabs button{font-family:inherit;font-size:14px;font-weight:900;padding:8px 2px;border-radius:10px;border:2px solid #fff;background:#444;color:#fff}.tabs button.on{background:#e9862c;border-color:#e9862c}.tag{display:none}
+.card{position:absolute;left:12px;right:12px;top:12px;bottom:16px;background:#fff6e4;border:4px solid #7a4518;border-radius:24px;box-shadow:0 6px 0 #7a4518;padding:16px 14px;overflow:hidden;display:flex;flex-direction:column}
 h2{font-size:24px;font-weight:900;color:#c9661c;text-align:center}
-.sub{font-size:13px;text-align:center;margin-top:2px}
+.sub{font-size:15px;text-align:center;margin-top:2px}
 .list{margin-top:10px;overflow:hidden;flex:1;display:flex;flex-direction:column;gap:8px}
 .st{display:flex;align-items:center;gap:10px;border:3px solid #7a4518;border-radius:16px;background:#fff;padding:8px 10px}
 .st .no{width:40px;height:40px;border-radius:50%;background:#5a3f8a;color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none;border:3px solid #2e1f4a}
-.st .nm{font-weight:900;font-size:16px}
+.st .nm{font-weight:900;font-size:18px}
 .st .dots{display:flex;gap:4px;margin-top:4px}
-.st .dots i{width:12px;height:12px;border-radius:50%;border:2px solid #7a4518;background:#fff}
+.st .dots i{width:16px;height:16px;border-radius:50%;border:2px solid #7a4518;background:#fff}
 .st .dots i.on{background:#e9862c}
 .st .badge{margin-left:auto;font-size:12px;font-weight:900;color:#fff;background:#c9661c;border-radius:10px;padding:2px 8px}
 .st.lock{opacity:.45;background:#eee}
 .st.lock .no{background:#999;border-color:#666}
-.small{font-size:12px}
+.small{font-size:14px}
 .btn{font-family:inherit;font-weight:900;color:#fff;background:#e9862c;border:4px solid #7a4518;border-radius:18px;box-shadow:0 5px 0 #7a4518;padding:8px 18px;font-size:18px}
 .btn.p{background:#5a3f8a;border-color:#2e1f4a;box-shadow:0 5px 0 #2e1f4a}
 .tbtn{font-family:inherit;font-size:14px;font-weight:800;color:#7a4518;background:#fff;border:3px solid #7a4518;border-radius:12px;padding:4px 14px}
@@ -27,10 +27,10 @@ h2{font-size:24px;font-weight:900;color:#c9661c;text-align:center}
 .road{position:relative;flex:1;margin:10px auto 0;width:100%}
 .road .line{position:absolute;left:50%;top:6px;bottom:6px;width:8px;margin-left:-4px;background:repeating-linear-gradient(#c9a27a 0 10px,#e8d3b8 10px 16px);border-radius:4px}
 .cp{position:absolute;left:50%;transform:translate(-50%,50%);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.cp .pin{width:30px;height:30px;border-radius:50%;border:3px solid #7a4518;background:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.cp .pin{width:34px;height:34px;border-radius:50%;border:3px solid #7a4518;background:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
 .cp.on .pin{background:#e9862c;color:#fff}
 .cp.now .pin{background:#5a3f8a;color:#fff;border-color:#2e1f4a;width:38px;height:38px;font-size:15px}
-.cp .lab{position:absolute;left:44px;font-size:12px;font-weight:800}
+.cp .lab{position:absolute;left:46px;font-size:15px;font-weight:800}
 .cp.off{opacity:.4}
 .goal{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-weight:900;font-size:13px;background:#c9661c;color:#fff;border-radius:10px;padding:2px 10px}
 /* B1: すごろく */
@@ -38,19 +38,20 @@ h2{font-size:24px;font-weight:900;color:#c9661c;text-align:center}
 .node{position:absolute;width:64px;height:64px;border-radius:50%;background:#5a3f8a;border:4px solid #2e1f4a;color:#fff;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #2e1f4a}
 .node.clr{background:#e9862c;border-color:#7a4518;box-shadow:0 4px 0 #7a4518}
 .node.lock{background:#aaa;border-color:#777;box-shadow:0 4px 0 #777}
-.node small{position:absolute;top:66px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#7a4518;font-size:12px;font-weight:800}
+.node small{position:absolute;top:68px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#7a4518;font-size:15px;font-weight:900}
 svg.path{position:absolute;inset:0;width:100%;height:100%}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff6e4;border-top:4px solid #7a4518;border-radius:24px 24px 0 0;padding:14px 16px 22px;box-shadow:0 -4px 14px rgba(0,0,0,.35);z-index:5}
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:4}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.grid .tbtn{padding:4px 2px;font-size:13px;line-height:1.25}
+.grid .tbtn{padding:6px 2px;font-size:16px;line-height:1.25}
 .grid .tbtn.off{opacity:.35;border-style:dashed}
 .grid .tbtn.now{background:#5a3f8a;color:#fff;border-color:#2e1f4a}
-.note{font-size:11px;color:#a0602a;text-align:center;margin-top:6px}
+.note{font-size:13px;color:#a0602a;text-align:center;margin-top:6px}
 </style></head><body>
-<div id="v"></div>
+<div class="tabs"><button data-s="a1" onclick="show('a1')">案A 一覧</button><button data-s="a2" onclick="show('a2')">案A 道</button><button data-s="b1" onclick="show('b1')">案B 地図</button><button data-s="b2" onclick="show('b2')">案B 選ぶ</button></div><div id="v"></div>
 <script>
-var s=new URLSearchParams(location.search).get('s')||'a1',v=document.getElementById('v');
+var v=document.getElementById('v');
+function show(s){document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});
 function dots(n,on){var h='';for(var i=0;i<n;i++)h+='<i'+(i<on?' class="on"':'')+'></i>';return h;}
 var ST=[['夏祭りの一夜',8,8,1],['飛び石の池（仮）',8,3,0],['天空の道（仮）',8,0,-1],['これから足すステージ',8,0,-1],['これから足すステージ',8,0,-1],['これから足すステージ',8,0,-1],['これから足すステージ',8,0,-1]];
 if(s==='a1'){var h='<div class="ph"><span class="tag">案A 1/2 ステージ一覧</span><div class="card"><h2>ミッション</h2><div class="sub">ステージを選ぶと、通ったチェックポイントから始められる</div><div class="list">';
@@ -60,12 +61,13 @@ if(s==='a2'){var n=8,reach=3,h='<div class="ph"><span class="tag">案A 2/2 チ�
  var A=[0,500,1200,1800,2500,3200,3800,4400];
  for(var i=0;i<n;i++){var y=6+i*(88/(n)) ,cls=i<reach?(i===reach-1?'now':'on'):'off';h+='<div class="cp '+cls+'" style="bottom:'+y+'%"><div class="pin">'+(i+1)+'</div><span class="lab">'+A[i]+'m'+(i===reach-1?'　ここまで来た':'')+'</span></div>';}
  h+='</div><div class="c" style="margin-top:8px"><button class="btn p">3から始める</button></div><div class="c" style="margin-top:10px"><button class="tbtn">ステージ一覧へ</button></div></div></div>';v.innerHTML=h;}
-if(s==='b1'||s==='b2'){var P=[[150,560],[250,470],[110,380],[230,290],[120,200],[240,110],[150,20]];
- var h='<div class="ph"><span class="tag">案B '+(s==='b1'?'1/2 すごろくの地図':'2/2 ステージを押したとき')+'</span><div class="card"><h2>ミッション</h2><div class="map"><svg class="path" viewBox="0 0 358 660"><polyline fill="none" stroke="#c9a27a" stroke-width="10" stroke-dasharray="14 8" stroke-linecap="round" points="'+P.map(function(p){return (p[0]+32)+','+(p[1]+32)}).join(' ')+'"/></svg>';
- P.forEach(function(p,i){var t=ST[i],c=t[3]>0?'clr':t[3]<0?'lock':'';h+='<div class="node '+c+'" style="left:'+p[0]+'px;top:'+p[1]+'px">'+(t[3]<0?'？':(i+1))+'<small>'+(t[3]<0?'':t[0].replace('（仮）',''))+'</small></div>';});
+if(s==='b1'||s==='b2'){var P=[[38,86],[66,72],[28,58],[62,44],[30,30],[64,16],[40,2]];
+ var h='<div class="ph"><span class="tag">案B '+(s==='b1'?'1/2 すごろくの地図':'2/2 ステージを押したとき')+'</span><div class="card"><h2>ミッション</h2><div class="map"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#c9a27a" stroke-width="2.4" stroke-dasharray="3 2" vector-effect="non-scaling-stroke" points="'+P.map(function(p){return p[0]+','+(p[1]+5)}).join(' ')+'"/></svg>';
+ P.forEach(function(p,i){var t=ST[i],c=t[3]>0?'clr':t[3]<0?'lock':'';h+='<div class="node '+c+'" style="left:calc('+p[0]+'% - 32px);top:calc('+(p[1]+5)+'% - 32px)">'+(t[3]<0?'？':(i+1))+'<small>'+(t[3]<0?'':t[0].replace('（仮）',''))+'</small></div>';});
  h+='</div><div class="c" style="margin-top:4px"><button class="tbtn">もどる</button></div></div>';
  if(s==='b2'){h+='<div class="dim"></div><div class="sheet"><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:20px">2　飛び石の池（仮）</b></div><div class="small">クリア 0回　挑戦 14回　さいこう 1830m</div><div class="small" style="font-weight:800;margin-top:8px">どのチェックポイントから始める？</div><div class="grid">';
   var A=[0,500,1200,1800,2500,3200,3800,4400];A.forEach(function(a,i){h+='<button class="tbtn'+(i<3?(i===2?' now':''):' off')+'"><span style="font-size:11px">'+(i+1)+'</span><br>'+a+'m</button>';});
   h+='</div><div class="note">通ったチェックポイントだけ押せる</div><div class="c" style="margin-top:10px"><button class="btn p">3（1200m）から始める</button></div><div class="c" style="margin-top:10px"><button class="tbtn">とじる</button></div></div>';}
  h+='</div>';v.innerHTML=h;}
-</script></body></html>
+}
+show('a1');</script></body></html>
