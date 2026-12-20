@@ -61,7 +61,7 @@ if(s==='a2'){var n=8,reach=3,h='<div class="ph"><span class="tag">案A 2/2 チ�
  var A=[0,500,1200,1800,2500,3200,3800,4400];
  for(var i=0;i<n;i++){var y=6+i*(88/(n)) ,cls=i<reach?(i===reach-1?'now':'on'):'off';h+='<div class="cp '+cls+'" style="bottom:'+y+'%"><div class="pin">'+(i+1)+'</div><span class="lab">'+A[i]+'m'+(i===reach-1?'　ここまで来た':'')+'</span></div>';}
  h+='</div><div class="c" style="margin-top:8px"><button class="btn p">3から始める</button></div><div class="c" style="margin-top:10px"><button class="tbtn">ステージ一覧へ</button></div></div></div>';v.innerHTML=h;}
-if(s==='b1'||s==='b2'){var P=[[38,86],[66,72],[28,58],[62,44],[30,30],[64,16],[40,2]];
+if(s==='b1'||s==='b2'){var P=[[38,79],[66,66],[28,53],[62,40],[30,27],[64,14],[40,1]];
  var h='<div class="ph"><span class="tag">案B '+(s==='b1'?'1/2 すごろくの地図':'2/2 ステージを押したとき')+'</span><div class="card"><h2>ミッション</h2><div class="map"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#c9a27a" stroke-width="2.4" stroke-dasharray="3 2" vector-effect="non-scaling-stroke" points="'+P.map(function(p){return p[0]+','+(p[1]+5)}).join(' ')+'"/></svg>';
  P.forEach(function(p,i){var t=ST[i],c=t[3]>0?'clr':t[3]<0?'lock':'';h+='<div class="node '+c+'" style="left:calc('+p[0]+'% - 32px);top:calc('+(p[1]+5)+'% - 32px)">'+(t[3]<0?'？':(i+1))+'<small>'+(t[3]<0?'':t[0].replace('（仮）',''))+'</small></div>';});
  h+='</div><div class="c" style="margin-top:4px"><button class="tbtn">もどる</button></div></div>';
