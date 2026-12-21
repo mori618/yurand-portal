@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;font-family:"M PLUS Rounded 1c",sans-serif;background:#0c0a18;color:#fff;position:relative}
+.logo{position:absolute;left:0;right:0;top:34px;z-index:20;text-align:center;font-weight:900;line-height:1;transform:skewX(-10deg) rotate(-3deg);filter:drop-shadow(0 4px 0 #2a1206)}
+.logo span{display:block;font-size:24px;color:#ffe9b8;-webkit-text-stroke:2px #5a2e0c;letter-spacing:3px}
+.logo b{display:block;font-size:52px;color:#ff9a2a;-webkit-text-stroke:3px #5a2e0c;letter-spacing:6px;margin-top:-2px;text-shadow:4px 4px 0 #c43a1a}
+.bg{position:absolute;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,18,.2),rgba(8,6,18,.15) 40%,rgba(8,6,18,.8))}
+.name{font-weight:900;transform:skewX(-10deg);-webkit-text-stroke:2px #2a1206;white-space:nowrap;letter-spacing:2px}
+.e .name{text-shadow:4px 4px 0 #c43a1a}.m .name{text-shadow:4px 4px 0 #5a2ea8}
+.sub{font-size:13px;font-weight:800;color:#ffe9c8;text-shadow:0 1px 3px #000}
+.stat{display:inline-block;font-size:14px;font-weight:800;background:rgba(0,0,0,.55);padding:3px 14px;border-radius:20px}
+.stat b{font-size:24px;margin:0 3px;color:#ffd060}.m .stat b{color:#d9c2ff}
+.go{display:inline-block;font-weight:900;color:#fff;border:3px solid #fff;transform:skewX(-12deg);letter-spacing:3px}
+.e .go{background:#ff8a1c;box-shadow:5px 5px 0 #5a2e0c}.m .go{background:#7a4ad8;box-shadow:5px 5px 0 #2a1458}
+.fish{filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+.speed{position:absolute;height:4px;border-radius:2px;background:rgba(255,255,255,.75)}
+.crs{display:flex;gap:6px}.crs div{position:relative;width:98px;height:72px;border:3px solid #b98cff;border-radius:6px;background-size:cover;background-position:center;transform:skewX(-8deg);overflow:hidden}
+.crs span{position:absolute;left:0;right:0;bottom:0;font-size:12px;font-weight:900;text-align:center;background:rgba(30,16,60,.8);transform:skewX(8deg)}
+.foot{position:absolute;left:0;right:0;bottom:22px;z-index:20;display:flex;justify-content:center;gap:6px}
+.foot i{font-style:normal;font-size:13px;font-weight:800;color:#5a2e0c;background:#fff6e4;border:3px solid #7a4518;border-radius:12px;padding:5px 10px}
