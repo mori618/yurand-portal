@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:390px;height:844px;overflow:hidden;font-family:"M PLUS Rounded 1c",sans-serif;background:#0c0a18;color:#fff;position:relative}
-.logo{position:absolute;left:0;right:0;top:34px;z-index:20;text-align:center;font-weight:900;line-height:1;transform:skewX(-10deg) rotate(-3deg);filter:drop-shadow(0 4px 0 #2a1206)}
+.logo{text-shadow:0 0 18px rgba(0,0,0,.6);position:absolute;left:0;right:0;top:34px;z-index:20;text-align:center;font-weight:900;line-height:1;transform:skewX(-10deg) rotate(-3deg);filter:drop-shadow(0 4px 0 #2a1206)}
 .logo span{display:block;font-size:24px;color:#ffe9b8;-webkit-text-stroke:2px #5a2e0c;letter-spacing:3px}
 .logo b{display:block;font-size:52px;color:#ff9a2a;-webkit-text-stroke:3px #5a2e0c;letter-spacing:6px;margin-top:-2px;text-shadow:4px 4px 0 #c43a1a}
 .bg{position:absolute;background-size:cover;background-position:center}
