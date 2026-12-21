@@ -1,0 +1,16 @@
+<!doctype html><meta name="viewport" content="width=device-width"><title>ボタン確認（WebGLなし）</title>
+<style>body{margin:0;background:#888;font:12px sans-serif}iframe{border:0;display:block}#log{background:#fff;padding:4px;white-space:pre-wrap;width:382px}</style>
+<iframe id="f" width="390" height="844"></iframe><div id="log">読み込み中</div>
+<script>
+// 確認用の一時ページ。このブラウザはWebGLが使えないので、描画だけを空の関数にしてゲームの画面切り替えを確かめる
+const log=m=>{document.getElementById('log').textContent+='\n'+m};
+addEventListener('message',e=>{if(typeof e.data==='string'&&e.data.startsWith('CHK '))log(e.data.slice(4))});
+const base='/games/taiyaki-run/play/';
+fetch(base+(location.search||'')).then(r=>r.text()).then(h=>{
+  const pre='<base href="'+base+'"><script>window.onerror=function(m,u,l){parent.postMessage("CHK エラー: "+m+" 行"+l,"*")};<\/script>';
+  const stub='<script>(function(){const nop=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:(k in t?t[k]:nop),apply:()=>nop,construct:()=>nop});THREE.WebGLRenderer=function(o){const r=new Proxy({},{get:(t,k)=>k in t?t[k]:nop});r.domElement=o&&o.canvas||document.createElement("canvas");r.shadowMap={};r.capabilities={getMaxAnisotropy:()=>1};r.getPixelRatio=()=>1;return r};parent.postMessage("CHK 描画を止めて読み込み","*")})();<\/script>';
+  h=h.replace('<head>','<head>'+pre).replace(/(three\.min\.js"[^>]*><\/script>)/,'$1'+stub);
+  document.getElementById('f').srcdoc=h;
+  document.getElementById('f').onload=()=>setTimeout(()=>{const d=document.getElementById('f').contentDocument;const vis=[...d.querySelectorAll('.screen')].filter(x=>!x.classList.contains('hide')).map(x=>x.id);log('表示中の画面: '+vis.join(','))},800);
+}).catch(e=>log('読み込み失敗 '+e));
+</script>
