@@ -6,7 +6,8 @@
 const log=m=>{document.getElementById('log').textContent+='\n'+m};
 addEventListener('message',e=>{if(typeof e.data==='string'&&e.data.startsWith('CHK '))log(e.data.slice(4))});
 const base='/games/taiyaki-run/play/';
-fetch(base+(location.search||'')).then(r=>r.text()).then(h=>{
+{const q=new URLSearchParams(location.search).get('cp');if(q){const[i,v]=q.split(':');localStorage.setItem('taiyakiRunMisCP_'+i,v);log('テスト用にチェックポイントを入れた '+q);}}
+fetch(base).then(r=>r.text()).then(h=>{
   const pre='<base href="'+base+'"><script>window.onerror=function(m,u,l){parent.postMessage("CHK エラー: "+m+" 行"+l,"*")};<\/script>';
   const stub='<script>(function(){const nop=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:(k in t?t[k]:nop),apply:()=>nop,construct:()=>nop});THREE.WebGLRenderer=function(o){const r=new Proxy({},{get:(t,k)=>k in t?t[k]:nop});r.domElement=o&&o.canvas||document.createElement("canvas");r.shadowMap={};r.capabilities={getMaxAnisotropy:()=>1};r.getPixelRatio=()=>1;return r};parent.postMessage("CHK 描画を止めて読み込み","*")})();<\/script>';
   h=h.replace('<head>','<head>'+pre).replace(/(three\.min\.js"[^>]*><\/script>)/,'$1'+stub);
