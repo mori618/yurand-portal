@@ -12,6 +12,6 @@ fetch(base).then(r=>r.text()).then(h=>{
   const stub='<script>(function(){const nop=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:(k in t?t[k]:nop),apply:()=>nop,construct:()=>nop});THREE.WebGLRenderer=function(o){const r=new Proxy({},{get:(t,k)=>k in t?t[k]:nop});r.domElement=o&&o.canvas||document.createElement("canvas");r.shadowMap={};r.capabilities={getMaxAnisotropy:()=>1};r.getPixelRatio=()=>1;return r};parent.postMessage("CHK 描画を止めて読み込み","*")})();<\/script>';
   h=h.replace('<head>','<head>'+pre).replace(/(three\.min\.js"[^>]*><\/script>)/,'$1'+stub);
   document.getElementById('f').srcdoc=h;
-  document.getElementById('f').onload=()=>setTimeout(()=>{const d=document.getElementById('f').contentDocument;const vis=[...d.querySelectorAll('.screen')].filter(x=>!x.classList.contains('hide')).map(x=>x.id);log('表示中の画面: '+vis.join(','))},800);
+  document.getElementById('f').onload=()=>setTimeout(()=>{const d=document.getElementById('f').contentDocument;const vis=[...d.querySelectorAll('.screen')].filter(x=>!x.classList.contains('hide')).map(x=>x.id);log('表示中の画面: '+vis.join(','));try{const b=d.querySelector('.tlogo b'),cs=getComputedStyle(b);log('字: '+cs.fontFamily+' / 線 '+cs.webkitTextStrokeWidth+' / 読み込み '+[...d.fonts].map(f=>f.family+':'+f.status).join(','));d.fonts.load('40px TRDela','ラン').then(r=>log('load '+r.length),e=>log('load失敗 '+e))}catch(e){log('調べ失敗 '+e)}},800);
 }).catch(e=>log('読み込み失敗 '+e));
 </script>
