@@ -5,7 +5,7 @@
 // 確認用の一時ページ。このブラウザはWebGLが使えないので、描画だけを空の関数にしてゲームの画面切り替えを確かめる
 const log=m=>{document.getElementById('log').textContent+='\n'+m};
 addEventListener('message',e=>{if(typeof e.data==='string'&&e.data.startsWith('CHK '))log(e.data.slice(4))});
-const base='/games/taiyaki-run/play/';{const h=new URLSearchParams(location.search).get('h');if(h)document.getElementById('f').height=h;}
+const base='/games/taiyaki-run/play/';{const h=new URLSearchParams(location.search).get('h');if(h)document.getElementById('f').height=h;const w=new URLSearchParams(location.search).get('w');if(w)document.getElementById('f').width=w;}
 {const q=new URLSearchParams(location.search).get('cp');if(q){const[i,v]=q.split(':');localStorage.setItem('taiyakiRunMisCP_'+i,v);log('テスト用にチェックポイントを入れた '+q);}}
 fetch(base).then(r=>r.text()).then(h=>{
   const pre='<base href="'+base+'"><script>window.onerror=function(m,u,l){parent.postMessage("CHK エラー: "+m+" 行"+l,"*")};<\/script>';
