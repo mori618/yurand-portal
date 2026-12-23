@@ -6,7 +6,7 @@
 // ?left=残り回数 &n=ためす回数 &m=normal,happy,cool &h=高さ &slow=結果のあとを何倍ゆっくり見せるか &frames=同時にいくつ
 const q=new URLSearchParams(location.search), n=+q.get('n')||10, left=q.get('left')||1, slow=+q.get('slow')||1, frames=+q.get('frames')||1;
 const modes=(q.get('m')||'normal,happy,cool').split(','), rows=[]; let started=0;
-const wait=ms=>new Promise(r=>setTimeout(r,ms)), logEl=document.getElementById('log');
+const wait=ms=>new Promise(r=>setTimeout(r,ms)), logEl=document.getElementById('log'); if(q.get('pic')) logEl.style.color='#333';
 function show(end){ const done=rows.filter(r=>r.res), ok=done.filter(r=>r.res==='継続！').length;
   logEl.textContent=`${end?'点検おわり':'点検中'} 継続${ok} 終了${done.length-ok} 確率の合計${done.reduce((a,r)=>a+r.p,0).toFixed(2)}\n`+rows.map((r,i)=>`${i+1} ${r.m} 回した${r.spins} 画面の当たり${r.seen}（ほかに くっついた${r.half??0}） 数えた当たり${r.h??''} 確率${r.p??''} 顔${r.icons??''} ${r.res||''} ${r.after||''}`).join('\n'); }
 async function trial(f){
@@ -15,19 +15,18 @@ async function trial(f){
   const w=f.contentWindow, d=w.document, $=s=>d.querySelector(s);
   await wait(300); $(`.feverPick button[data-m=${r.m}]`).click();
   let last=null; const t0=Date.now();
-  // 1回まわすごとに、当たりの表示（うまい！ +320 など）と「くっついた！」を画面の文から数える
-  let hot=false; r.half=0; r.msgs=[];
-  new w.MutationObserver(()=>{ if(r.res) return; const m=$('#msg').textContent;
-    if(/^くっついた/.test(m)) r.half++;
-    else if(/フィーバー中|くるくる/.test(m)) hot=false;
-    else if(/[+＋][\d,]+$/.test(m) && !hot){ hot=true; r.seen++; r.msgs.push(m); } }).observe($('#msg'),{childList:true,characterData:true,subtree:true});
+  // 当たるたびに出る大きな文字（うまい！ など）を数える。「くっついた！」は当たりとは別なので分ける
+  r.half=0;
+  new w.MutationObserver(ms=>{ if(r.res) return; ms.forEach(m=>m.addedNodes.forEach(e=>{
+    if(e.classList?.contains('bigText') && !/フィーバー|ほかほか|リプレイ/.test(e.textContent)) r.seen++; })); }).observe($('#overlay'),{childList:true});
+  new w.MutationObserver(()=>{ if(!r.res && /^くっついた/.test($('#msg').textContent)) r.half++; }).observe($('#msg'),{childList:true});
   for(;;){
     await wait(120);
     if(Date.now()-t0>400000){ r.after='時間切れ'; return; }
     const sub=$('#sub').textContent, fin=$('#ask.show .roul.final'), title=$('#ask.show .askT')?.textContent;
     if(!r.res && title==='継続チャレンジ' && !fin){ r.h=w.contHits(); r.p=+Math.min(.6,.3+.03*r.h).toFixed(2); }
     const no=$('#ask.show button'); if(no && title!=='継続チャレンジ') no.click();   // 焼き直しなどの選択は、最初のボタン（やめとく）を押す
-    if(!r.res && fin && title==='継続チャレンジ'){ r.res=fin.textContent; r.icons=d.querySelectorAll('#ask .roulRow img').length; r.t=Date.now(); show();
+    if(!r.res && fin && title==='継続チャレンジ'){ r.res=fin.textContent; r.icons=d.querySelectorAll('#ask .roulRow img').length; show(); if(r.res==='継続！') logEl.prepend('撮影できる ');
       if(slow>1){ const st=w.setTimeout.bind(w); w.setTimeout=(fn,ms,...a)=>st(fn,(ms||0)*slow,...a); } }
     if(r.res==='継続！'){
       if(!r.ten && /残り 1\d 回/.test(sub)){ r.ten=1; r.after=sub; show(); }
