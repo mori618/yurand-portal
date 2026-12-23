@@ -31,7 +31,8 @@ GAMES = [
     # （ゲーム側の src/constants/sounds.js を相対パスに直したら patch は不要）
     {"id": "puzzle-rogue", "repo": "https://github.com/mori618/puzzle-rogue.git", "type": "vite",
      "patch": {"glob": "assets/*.js", "replace": [['"/sounds/', '"./sounds/'], ["'/sounds/", "'./sounds/"], ["`/sounds/", "`./sounds/"]]}},
-    {"id": "ggdemon", "repo": "https://github.com/mori618/ggdemon.git", "type": "vite"},
+    # 一時プレビュー（マージしない）: たいやきタワーのつづきからの直し
+    {"id": "ggdemon", "repo": "https://github.com/mori618/ggdemon.git", "type": "vite", "branch": "claude/tower-continue-fix"},
     {"id": "fishing", "repo": "https://github.com/mori618/fishing.git", "type": "static"},
     {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
@@ -386,7 +387,7 @@ def build_games():
         repo_dir = WORK / g["id"]
         if repo_dir.exists():
             shutil.rmtree(repo_dir)
-        run(["git", "clone", "--depth", "1", g["repo"], str(repo_dir)])
+        run(["git", "clone", "--depth", "1"] + (["--branch", g["branch"]] if g.get("branch") else []) + [g["repo"], str(repo_dir)])
         dest = DIST / "games" / g["id"] / "play"
         # dir があれば、リポジトリの中のそのフォルダをゲームとして使う
         src_dir = repo_dir / g["dir"] if g.get("dir") else repo_dir
