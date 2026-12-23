@@ -424,6 +424,15 @@ def build_fever_check():
     assert html.count("</head>") == 1 and html.count("</body>") == 1
     html = html.replace("</head>", head + "</head>").replace("</body>", tail + "</body>")
     (play / "fever.html").write_text(html, encoding="utf-8")
+    # 継続チャレンジの点検用。残り回数を ?left= で変えられる。抽選のコードはそのまま
+    old = "    await startFever(FEVER_SPINS);\n"
+    assert html.count(old) == 1
+    (play / "fever-cont.html").write_text(html.replace(old, """    const q=new URLSearchParams(location.search), left=+q.get('left')||1;
+    await startFever(left);
+    // 残りを短くしたぶん、省いた回の当たりは本体の抽選で数えておく
+    for(let i=left;i<FEVER_SPINS;i++) if(!['lose','fake','koge'].includes(lottery())) S.feverHits++;
+    window.contHits=()=>S.feverHits;   // 点検ページが読むだけ
+"""), encoding="utf-8")
 
 
 def write_sitemap(urls):
