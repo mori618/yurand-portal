@@ -1,0 +1,43 @@
+<script>
+// 確認用（マージしない）。セーブは読まない・書かない。この画面の中だけのメモリに置く
+{
+  const mem=new Map();
+  Storage.prototype.getItem=k=>mem.has(k)?mem.get(k):null;
+  Storage.prototype.setItem=(k,v)=>{ mem.set(k,String(v)); };
+  Storage.prototype.removeItem=k=>{ mem.delete(k); };
+}
+</script>
+<style>
+#splash .feverPick{display:flex;flex-direction:column;gap:18px;width:240px}
+#splash .feverPick button{width:100%;padding:14px 0;animation:none}
+</style>
+<!--split-->
+<script>
+// 確認用（マージしない）。スタート画面で選んだ状態にして、ゲージ満タンと同じフィーバーから始める
+(function(){
+  // 図鑑は全部うまった状態にする（空だと「図鑑にのった！」が毎回出てフィーバーが見えにくい）
+  DEX_KEYS.forEach(k=>{ S.dex[k]=1; });
+  DEX_GOALS.forEach(g=>S.skins.owned.push('reel:'+g.id));
+  const splash=$('#splash');
+  splash.querySelectorAll('button').forEach(b=>b.remove());
+  const box=document.createElement('div'); box.className='feverPick';
+  ['normal','happy','cool'].forEach(m=>{
+    const b=document.createElement('button'); b.textContent=FEVER_NAME[m]+'フィーバー'; b.dataset.m=m; box.appendChild(b);
+  });
+  splash.appendChild(box);
+  splash.addEventListener('click',e=>{
+    const b=e.target.closest('.feverPick button');
+    if(!b){ e.stopImmediatePropagation(); return; }   // ボタンのほかを押しても始めない
+    start(b.dataset.m);
+  },true);
+  async function start(m){
+    S.spinning=true;   // 始まりの演出が終わるまで回せない
+    S.mode=m; S.life=MODE_LIFE; applyMode(); renderLamps(); refreshImgs();
+    if(m==='happy') S.hk={hits:0,gain:0,bonus:0};
+    S.lastBet=curBet(); fxWeak(); updateHud();
+    await sleep(700);
+    await startFever(FEVER_SPINS);
+    S.spinning=false; updateHud(); updateChain(); preDraw();
+  }
+})();
+</script>

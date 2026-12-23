@@ -36,7 +36,7 @@ GAMES = [
     {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
     {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
-    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2", "branch": "claude/slot2-hoka-gauge"},  # 一時プレビュー（マージしない）
+    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
     {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
     {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
 ]
@@ -413,6 +413,17 @@ def build_games():
                 count=1,
             )
             index.write_text(html, encoding="utf-8")
+    build_fever_check()
+
+
+def build_fever_check():
+    """確認用（マージしない）: スロット2の本体はそのままに、フィーバーから始まる fever.html を横に作る。"""
+    play = DIST / "games" / "taiyaki-slot2" / "play"
+    html = (play / "index.html").read_text(encoding="utf-8")
+    head, tail = (ROOT / "scripts" / "fever-check.html").read_text(encoding="utf-8").split("<!--split-->")
+    assert html.count("</head>") == 1 and html.count("</body>") == 1
+    html = html.replace("</head>", head + "</head>").replace("</body>", tail + "</body>")
+    (play / "fever.html").write_text(html, encoding="utf-8")
 
 
 def write_sitemap(urls):
