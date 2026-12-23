@@ -1,0 +1,36 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>タイトルの案</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="base.css">
+<style>
+.tbtns2{padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.tfoot2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 20px 22px}
+.tfoot2 .tbtn{margin:0;width:100%}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.side .fbtn,.side .obtn{height:96px;font-size:26px}
+.bcard{margin:0 14px 18px;background:#fff6e4;border:4px solid #7a4518;border-radius:24px;box-shadow:0 6px 0 #7a4518;padding:16px 16px 14px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.links .tbtn{margin:0;width:100%}
+</style></head><body><div class="row">
+<!-- 案1: 主ボタンは「はしる」1つ。ミッションは白抜き。サブラベルと「さいこう」を消す -->
+<div class="fr"><div class="cap">案1　主ボタン1つ</div><div class="st"><div class="screen tscr" style="position:absolute">
+ <i class="tbgi" style="background-image:url(bg.webp)"></i>
+ <div class="tlogo"><b>たい焼き<span style="margin-left:-7px">ラ</span><span style="margin-left:-5px">ン</span></b></div>
+ <div class="tsp"></div><img class="thero" src="hero.webp">
+ <div class="tbtns2"><button class="fbtn" style="font-size:28px;padding:14px 0">はしる</button><button class="obtn" style="font-size:24px;padding:11px 0">ミッション</button></div>
+ <div class="tfoot2"><button class="tbtn">あそびかた</button><button class="tbtn">見た目</button><button class="tbtn">きろく</button><button class="tbtn">BGM オン</button></div>
+</div></div></div>
+<!-- 案2: 2つの遊び方を同じ大きさで横に並べる。塗りは「はしる」だけ -->
+<div class="fr"><div class="cap">案2　横にならべる</div><div class="st"><div class="screen tscr" style="position:absolute">
+ <i class="tbgi" style="background-image:url(bg.webp)"></i>
+ <div class="tlogo"><b>たい焼き<span style="margin-left:-7px">ラ</span><span style="margin-left:-5px">ン</span></b></div>
+ <div class="tsp"></div><img class="thero" src="hero.webp">
+ <div class="side"><button class="fbtn">はしる</button><button class="obtn">ミッション</button></div>
+ <div class="tfoot2"><button class="tbtn">あそびかた</button><button class="tbtn">見た目</button><button class="tbtn">きろく</button><button class="tbtn">BGM オン</button></div>
+</div></div></div>
+<!-- 案3: ボタンをほかの画面と同じクリーム色の枠に1つにまとめる -->
+<div class="fr"><div class="cap">案3　下の枠にまとめる</div><div class="st"><div class="screen tscr" style="position:absolute">
+ <i class="tbgi" style="background-image:url(bg.webp)"></i>
+ <div class="tlogo"><b>たい焼き<span style="margin-left:-7px">ラ</span><span style="margin-left:-5px">ン</span></b></div>
+ <div class="tsp"></div><img class="thero" src="hero.webp">
+ <div class="bcard"><div class="col"><button class="fbtn" style="font-size:26px">はしる</button><button class="obtn" style="font-size:22px">ミッション</button></div>
+ <div class="links"><button class="tbtn">あそびかた</button><button class="tbtn">見た目</button><button class="tbtn">きろく</button><button class="tbtn">BGM オン</button></div></div>
+</div></div></div>
+</div></body></html>

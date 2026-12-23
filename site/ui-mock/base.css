@@ -1,0 +1,18 @@
+/* UIの見本（確認用）: ゲームの ui.css の上に、見本用のならべ方だけ足す */
+body,html{overflow:auto!important;touch-action:auto!important;background:#6b6b6b!important}
+.row{display:flex;gap:28px;padding:16px 20px 24px;align-items:flex-start}
+.fr{flex:none;width:390px}
+.cap{font:900 22px "TRZen",sans-serif;color:#fff;margin:0 0 8px 4px}
+.st{position:relative;width:390px;height:844px;overflow:hidden;border-radius:6px;background:#0b3a5c}
+.st .run{position:absolute;inset:0;background:url(run.webp) center/cover}
+.st .dim{position:absolute;inset:0;background:rgba(40,20,8,.55)}
+.st .screen{z-index:5}
+/* 共通の部品（案で使う） */
+.obtn{display:block;width:100%;font-family:inherit;font-weight:900;font-size:18px;color:#7a4518;background:#fff;border:3px solid #7a4518;border-radius:14px;padding:9px 0;box-shadow:0 3px 0 #7a4518}
+.fbtn{display:block;width:100%;font-family:inherit;font-weight:900;font-size:22px;color:#fff;background:#ff8a1c;border:3px solid #7a4518;border-radius:16px;padding:10px 0;box-shadow:0 5px 0 #7a3a0a}
+.fbtn.pur{background:#7a4ad8;box-shadow:0 5px 0 #3a1e78}
+.col{display:flex;flex-direction:column;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.h2{font-size:26px;font-weight:900;color:#c9661c;text-align:center;margin-bottom:12px}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #7a4518;background:#fff}.dots i.on{background:#ff8a1c}
