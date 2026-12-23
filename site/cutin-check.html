@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><title>確認用 帯の文字</title>
+<style>html,body{margin:0;background:#333;color:#fff;font:14px sans-serif}#w{display:flex;gap:10px}iframe{border:0;display:block;flex:none}pre{margin:8px}</style></head><body><div id="w"></div><pre id="log"></pre>
+<script>
+// 確認用（マージしない）。直す前と後の帯をならべる。?w=幅 &t=文の番号（なしなら全部の文の左右のあきを測る）
+const q=new URLSearchParams(location.search), wd=+q.get('w')||390, ti=q.get('t');
+const T=[['t39','フィーバー継続！ ＋10回','rainbow'],['t30','フィーバーゲージMAX！','rainbow'],['t23','こげこげ延長！ +2回','gold'],['t23','こげこげ延長！ +10回','gold'],['t08','ほかほかスロット！','happy'],['t15','ひえひえスロット…','cool'],['t02','いつものスロット','gold'],['t04','さらにチャンス！','gold'],['t39','焼き増し完走！','rainbow'],['t06','10連チャン！','gold'],['t26','鉄板がのびた！','gold'],['t39','おまけ発生！','rainbow'],['t23','焼き上がり！','gold'],['t39','なにか焼けそう…','gold'],['t39','あつあつの予感','gold']];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ const F=[];
+  for(const g of ['taiyaki-slot2-before','taiyaki-slot2']){ const f=document.createElement('iframe'); f.width=wd; f.height=ti===null?200:844; f.src=`/games/${g}/play/?v=${Date.now()}`; document.getElementById('w').append(f); await new Promise(r=>f.onload=r); f.contentDocument.getElementById('splash').remove(); await f.contentDocument.fonts.ready; F.push(f); }
+  await wait(2500); const out=[];
+  for(const [i,t] of T.entries()){ if(ti!==null && i!==+ti) continue; const row=[t[1]];
+    for(const f of F){ const w=f.contentWindow, st=w.setTimeout; if(ti!==null) w.setTimeout=()=>0; w.cutin(...t); w.setTimeout=st; }
+    await wait(700);
+    for(const f of F){ const d=f.contentDocument.querySelector('.cutin'), c=d.querySelector('.ct'); 
+      if(ti!==null) [d,...d.children].forEach(e=>e.style.animationPlayState='paused');
+      const r=c.getBoundingClientRect(); row.push(`左${Math.round(r.left)} 右${Math.round(wd-r.right)} ${f.contentWindow.getComputedStyle(c).fontSize} ${f.contentWindow.getComputedStyle(c).fontFamily.slice(0,18)}`); if(ti===null) d.remove(); }
+    out.push(row.join(' ｜ ')); document.getElementById('log').textContent=out.join('\n'); }
+  document.getElementById('log').textContent+='\nおわり';
+})();
+</script></body></html>
