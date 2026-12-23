@@ -29,7 +29,7 @@ BASE_URL = "https://yurand.com"
 GAMES = [
     # puzzle-rogue は効果音のパスが "/sounds/..." の絶対パスなので、サブフォルダで動くよう置き換える
     # （ゲーム側の src/constants/sounds.js を相対パスに直したら patch は不要）
-    {"id": "puzzle-rogue", "branch": "claude/preview-nov24-art", "repo": "https://github.com/mori618/puzzle-rogue.git", "type": "vite",
+    {"id": "puzzle-rogue", "branch": "claude/preview-nov24-art2", "repo": "https://github.com/mori618/puzzle-rogue.git", "type": "vite",
      "patch": {"glob": "assets/*.js", "replace": [['"/sounds/', '"./sounds/'], ["'/sounds/", "'./sounds/"], ["`/sounds/", "`./sounds/"]]}},
 ]
 STATIC_EXCLUDE = {
