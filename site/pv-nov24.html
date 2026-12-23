@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>確認用 パズルローグ 11月24日の絵</title>
+<style>html,body{margin:0;background:#222;color:#eee;font:14px sans-serif}.row{display:flex;gap:24px;padding:8px 12px}.col div{height:22px}iframe{border:0;display:block}</style></head><body>
+<div class="row" id="row"></div>
+<script>
+const q=new URLSearchParams(location.search);const s=q.get('screen')||'';
+const mk=(label,pv)=>{const c=document.createElement('div');c.className='col';c.innerHTML='<div>'+label+'</div>';const f=document.createElement('iframe');f.width=390;f.height=844;f.src='/games/puzzle-rogue/play/?pv='+pv+(s?'&screen='+s:'');c.appendChild(f);document.getElementById('row').appendChild(c);};
+mk('今','now');mk('11月24日の絵','nov24');
+</script></body></html>
