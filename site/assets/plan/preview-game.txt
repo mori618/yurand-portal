@@ -1,1 +1,1 @@
-taiyaki-run claude/run-mission f104afc7972fdf81682d835e5d9dcbba58ed5fdc
+claude/run-mission dd926c1 しかけの試しコース 2026-12-23
