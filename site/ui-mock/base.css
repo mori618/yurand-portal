@@ -18,3 +18,4 @@ body,html{overflow:auto!important;touch-action:auto!important;background:#6b6b6b
 .dots{display:flex;gap:5px;margin-top:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #7a4518;background:#fff}.dots i.on{background:#ff8a1c}
 .tfoot2 .tbtn,.links .tbtn{white-space:nowrap;padding:7px 0;font-size:13px}
 .mcard>div:last-child:has(.tbtn){text-align:center}
+.grid3 .tbtn{white-space:nowrap;padding:8px 0;font-size:14px}
