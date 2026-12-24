@@ -37,9 +37,9 @@ GAMES = [
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
     {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
     {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
-    {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide", "branch": "claude/taiyaki-slide-rank"},
+    {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide", "branch": "claude/taiyaki-slide-pick"},
     {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
-    {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match", "branch": "claude/taiyaki-match-rank-date"},
+    {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match"},
 ]
 GAMES = [g for g in GAMES if g['id'] in ('taiyaki-slide', 'taiyaki-match')]  # 確認用だけ（マージしない）
 STATIC_EXCLUDE = {
