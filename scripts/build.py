@@ -36,7 +36,7 @@ GAMES = [
     {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
     {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
-    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2", "branch": "claude/slot2-cutin-fit"},  # 確認用（マージしない）
+    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2", "branch": "claude/slot2-cont-rate"},  # 確認用（マージしない）
     {"id": "taiyaki-slot2-before", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},  # 直す前との見比べ用
     {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
     {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
@@ -432,7 +432,10 @@ def build_fever_check():
     await startFever(left);
     // 残りを短くしたぶん、省いた回の当たりは本体の抽選で数えておく
     for(let i=left;i<FEVER_SPINS;i++) if(!['lose','fake','koge'].includes(lottery())) S.feverHits++;
-    window.contHits=()=>S.feverHits;   // 点検ページが読むだけ
+    // 点検ページ用。いま何回目のチャレンジか・当たりの数・確率を読むだけ
+    window.contInfo=()=>({n:S.contNo,h:S.feverHits,p:CONT_RATE(S.contNo,S.feverHits)});
+    // 継続したあとの残りを1回まで短くする。省いた回の当たりは本体の抽選で数える
+    window.contShort=()=>{ while(S.fever>1){ S.fever--; if(!['lose','fake','koge'].includes(lottery())) S.feverHits++; } $('#sub').textContent=`FEVER 残り ${S.fever} 回`; };
 """), encoding="utf-8")
 
 
