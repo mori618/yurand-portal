@@ -41,6 +41,7 @@ GAMES = [
     {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
     {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match", "branch": "claude/taiyaki-match-rank-date"},
 ]
+GAMES = [g for g in GAMES if g['id'] in ('taiyaki-slide', 'taiyaki-match')]  # 確認用だけ（マージしない）
 STATIC_EXCLUDE = {
     ".git", ".github", "node_modules", "tests", "tools", "game_data_csv",
     "package.json", "package-lock.json",
