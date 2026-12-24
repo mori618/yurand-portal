@@ -3,4 +3,12 @@
 <script>
 const q=new URLSearchParams(location.search);const f=document.createElement('iframe');f.width=q.get('w')||390;f.height=q.get('h')||844;f.allow='autoplay';
 const p=q.get('p')||'/';f.src=p.startsWith('/')&&!p.startsWith('//')?p:'/';document.body.appendChild(f);
+// ?seed=1: 確認用の表に見本の記録を入れて、10件並んだ画面を見る（確認用ブランチだけ。本番のアドレスでは動かない）
+if(q.get('seed')&&location.hostname.startsWith('preview-slide-rank.'))(async()=>{
+  const B='taiyaki-slide:dist',post=(p,b)=>fetch('/api/scores/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+  const have=await fetch('/api/scores/top?board='+B).then(r=>r.json());if(have.top.length>5){document.title='seed-done';return;}
+  const list=[['みほんみほんみほんみ',3214],['見本2',2480],['見本3',1975],['見本4',1502],['見本5',1187],['見本6',903],['見本7',655],['見本8',412],['見本9',134],['見本10',98]];
+  const t=await Promise.all(list.map(()=>post('start',{board:B})));await new Promise(r=>setTimeout(r,30000));
+  for(let i=0;i<list.length;i++)await post('submit',{token:t[i].token,name:list[i][0],score:list[i][1]});document.title='seed-done';
+})();
 </script></body></html>
