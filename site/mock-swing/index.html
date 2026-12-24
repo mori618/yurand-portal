@@ -23,6 +23,8 @@ button,.in{font:inherit;border:0}
 const D='#2f170b';
 const fish=(n,cx,cy,s,r=0,fl=1)=>`<g transform="translate(${cx} ${cy}) rotate(${r}) scale(${fl?-1:1} 1)"><image href="${n}.png" x="${-s/2}" y="${-s/2}" width="${s}" height="${s}"/></g>`;
 const rope=(x1,y1,x2,y2,w=6,c='#e2b777')=>`<g stroke-linecap="round"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${D}" stroke-width="${w+5}"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b07f3f" stroke-width="${w}" stroke-dasharray="2.5 8" stroke-linecap="butt"/></g>`;
+const fray=(L,w=8,at=.5)=>{const y=L*at,h=26,st=(d,k=3.4)=>`<path d="${d}" fill="none" stroke="${D}" stroke-width="${k+4}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e2b777" stroke-width="${k}" stroke-linecap="round"/>`;
+return st(`M0 ${y-h-4}V${y+h+4}`,3.6)+st(`M-3 ${y-h}q-4 10 -13 13`)+st(`M3 ${y-h}q3 13 12 18`)+st(`M-3 ${y+h}q-3 -11 -12 -15`)+st(`M3 ${y+h}q5 -9 13 -11`)+rope(0,0,0,y-h,w)+rope(0,y+h,0,L,w)};
 const plank=(cx,cy,w,r=0,h=15)=>`<g transform="translate(${cx} ${cy}) rotate(${r})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="5" fill="#b86f35" stroke="${D}" stroke-width="4.5"/><path d="M${-w/2+12} 0H${-w/2+w*.4}M${w*.1} 1H${w*.3}" stroke="#8c4f20" stroke-width="2.5" stroke-linecap="round"/></g>`;
 const cloud=(x,y,r,c,o=1)=>`<g fill="${c}" opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x+r}" cy="${y+r*.25}" r="${r*.78}"/><circle cx="${x-r}" cy="${y+r*.3}" r="${r*.7}"/><rect x="${x-r*1.65}" y="${y+r*.35}" width="${r*3.4}" height="${r*.65}" rx="${r*.32}"/></g>`;
 const svg=(b,defs='')=>`<svg width="390" height="844" viewBox="0 0 390 844"><defs>${defs}</defs>${b}</svg>`;
@@ -44,22 +46,18 @@ ${rope(112,272,112,520)}${rope(278,272,278,520)}${fish('main',195,464,168)}${pla
 ${logo(195,122,65,'#fff3d6',D,'#fff',['スウィング','ジャンプ'],78)}`,skyA)}<span class="ver" style="color:#fff">2.0.0</span>
 <button class="pill" style="left:112px;width:166px;top:556px">たい焼きをえらぶ</button>
 <div class="ui" style="bottom:24px;color:#fff"><p class="how">前のはしで押して、後ろのはしで離す</p><button class="go">スタート</button>${btn(['ランキング','BGM オン'],'background:#6d3a5c;color:#fff')}</div></div>`,
-()=>{const px=150,py=196,L=300,a=62*Math.PI/180,sx=px+L*Math.sin(a),sy=py+L*Math.cos(a);const b=-66*Math.PI/180;const arc=`M${px+L*Math.sin(b)} ${py+L*Math.cos(b)} A${L} ${L} 0 0 0 ${sx} ${sy}`;
-const fx=px+(L*.52)*Math.sin(a),fy=py+(L*.52)*Math.cos(a);
+()=>{const px=128,py=250,L=262,a=58*Math.PI/180,X=t=>px+L*Math.sin(t),Y=t=>py+L*Math.cos(t);const b=-75*Math.PI/180;
 return `<div class="st">${svg(`${bgA(600)}${town(630)}<rect y="628" width="390" height="230" fill="#4b2747"/>
-${post(150,196,60,650)}${post(150,196,240,650)}<path d="${arc}" fill="none" stroke="#fff" stroke-width="26" opacity=".2"/>
-<g transform="translate(${px} ${py}) rotate(-62)">${rope(0,0,0,L*.5,8)}
-<g stroke="${D}" stroke-width="9" stroke-linecap="round"><path d="M0 ${L*.5} L0 ${L*.62}"/></g><path d="M0 ${L*.5} L0 ${L*.62}" stroke="#e2b777" stroke-width="4"/>
-<path d="M-3 ${L*.52}q-12 4 -14 14M4 ${L*.51}q11 5 11 16M-3 ${L*.61}q-12 -2 -15 -11M4 ${L*.62}q9 -2 13 -10" fill="none" stroke="${D}" stroke-width="6.5" stroke-linecap="round"/><path d="M-3 ${L*.52}q-12 4 -14 14M4 ${L*.51}q11 5 11 16M-3 ${L*.61}q-12 -2 -15 -11M4 ${L*.62}q9 -2 13 -10" fill="none" stroke="#e2b777" stroke-width="3" stroke-linecap="round"/>
-${rope(0,L*.62,0,L,8)}${fish('t04',0,L-62,142)}${plank(0,L,118)}</g>
-<circle cx="150" cy="196" r="13" fill="#c9803f" stroke="${D}" stroke-width="5"/>
+${post(px,py,48,650)}${post(px,py,208,650)}<path d="M${X(b)} ${Y(b)} A${L} ${L} 0 0 0 ${X(a)} ${Y(a)}" fill="none" stroke="#fff" stroke-width="24" opacity=".22"/>
+<g transform="translate(${px} ${py}) rotate(-58)">${fray(L,8,.42)}${fish('t04',0,L-54,122)}${plank(0,L,104)}</g>
+<circle cx="${px}" cy="${py}" r="13" fill="#c9803f" stroke="${D}" stroke-width="5"/>
 ${label(24,66,20,'ベスト 1,204m','#fff','#5a3c74','start')}`,skyA)}
 <div class="ui" style="bottom:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="go" style="height:92px;background:#fff;color:#3b1d0c">こぐ</button><button class="go" style="height:92px">とぶ</button></div></div>`},
-()=>`<div class="st">${svg(`<rect width="390" height="500" fill="url(#sa)"/><circle cx="300" cy="300" r="50" fill="#fff0c9"/>${cloud(66,96,18,'#f6b9b0',.75)}<path d="M0 340 Q70 280 150 326 T300 322 T400 296 V500 H0Z" fill="#c9737f"/><g transform="translate(0 -8)">${town(400)}</g><rect y="392" width="390" height="460" fill="#4b2747"/>
-<path d="M40 336 C92 60 236 50 296 372" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-<g transform="translate(6 304) scale(.32)">${post(60,0,10,270,18)}${post(60,0,110,270,18)}${rope(60,0,100,190,12)}${plank(102,196,80,-14,20)}</g>
-${fish('t05',306,362,116)}`,skyA)}<button class="pill" style="right:16px;top:16px">結果をシェア</button>
-<div class="ui" style="top:442px;color:#fff;display:flex;justify-content:space-between;align-items:baseline"><span class="num t">1,284<small>m</small></span><span style="font-size:17px;color:#ffd98a">ベスト更新</span></div>
+()=>`<div class="st">${svg(`<rect width="390" height="560" fill="url(#sa)"/><circle cx="292" cy="356" r="56" fill="#fff0c9"/>${cloud(70,110,20,'#f6b9b0',.75)}<path d="M0 392 Q70 332 150 378 T300 374 T400 348 V560 H0Z" fill="#c9737f"/>${town(462)}<rect y="460" width="390" height="400" fill="#4b2747"/>
+<path d="M44 392 C96 60 240 60 298 420" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(6 366) scale(.34)">${post(60,0,10,270,18)}${post(60,0,110,270,18)}${rope(60,0,108,186,12)}${plank(110,192,84,-14,22)}</g>
+${fish('t05',306,424,126)}`,skyA)}<button class="pill" style="right:16px;top:16px">結果をシェア</button>
+<div class="ui" style="top:512px;color:#fff;display:flex;justify-content:space-between;align-items:baseline"><span class="num t">1,284<small>m</small></span><span style="font-size:17px;color:#ffd98a">ベスト更新</span></div>
 <div class="ui" style="bottom:24px">${end('background:#6d3a5c;color:#fff','background:#6d3a5c;color:#fff')}</div></div>`];
 
 /* ---------- 案2 夜空のなわわたり ---------- */
@@ -70,13 +68,13 @@ const dots=[[30,60],[88,150],[352,90],[300,210],[46,300],[210,38],[366,330],[150
 const sea=(y,c1='#8d92d8',c2='#c9ccf2')=>`<g fill="${c1}"><circle cx="40" cy="${y+22}" r="52"/><circle cx="130" cy="${y+30}" r="44"/><circle cx="220" cy="${y+18}" r="56"/><circle cx="320" cy="${y+28}" r="50"/><circle cx="390" cy="${y+20}" r="40"/></g><g fill="${c2}"><circle cx="0" cy="${y+66}" r="48"/><circle cx="84" cy="${y+72}" r="54"/><circle cx="176" cy="${y+76}" r="46"/><circle cx="262" cy="${y+68}" r="56"/><circle cx="356" cy="${y+74}" r="52"/><rect y="${y+70}" width="390" height="700"/></g>`;
 // 縄にくわえついたたい焼き（t28 は体がたれ下がっている絵）
 const bite=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${fish('t28',-s*.36,s*.2,s)}<circle cx="0" cy="2" r="8.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>`;
-const B=[()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(612)}${moon(246,300,62)}
-<g transform="translate(214 352) rotate(8)">${rope(0,0,0,104)}</g>${bite(200,456,158,8)}
+const B=[()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(612)}${moon(276,300,62)}
+<g transform="translate(262 354) rotate(8)">${rope(0,0,0,104)}</g>${bite(248,456,158,8)}
 ${logo(195,122,65,'#ffe08a',D,'#fff',['スウィング','ジャンプ'],78)}`,skyB)}<span class="ver" style="color:#fff">2.0.0</span>
 <button class="pill" style="left:112px;width:166px;top:566px">たい焼きをえらぶ</button>
 <div class="ui" style="bottom:24px;color:#1d2550"><p class="how">押してつかまり、離して跳ぶ</p><button class="go">スタート</button>${btn(['ランキング','BGM オン'],'background:#2b3678;color:#fff')}</div></div>`,
 ()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(716)}
-<g transform="translate(48 330) rotate(-38)">${rope(0,0,0,168)}<circle cx="0" cy="170" r="8.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>${star(48,328,27)}
+<g transform="translate(48 330) rotate(-38)">${fray(168,6,.52)}<circle cx="0" cy="170" r="8.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>${star(48,328,27)}
 <path d="M84 530 C130 560 150 420 206 392" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".2"/>
 ${fish('main',222,384,134,-24)}
 <g transform="translate(318 330) rotate(9)">${rope(0,0,0,150)}<circle cx="0" cy="152" r="8.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>${star(318,328,27)}
@@ -84,8 +82,8 @@ ${fish('main',222,384,134,-24)}
 <text x="24" y="104" font-size="68" fill="#fff" class="t">486<tspan font-size="28" dx="4">m</tspan></text><text x="26" y="134" font-size="17" fill="#c9ccf2">ベスト 1,204m</text>`,skyB)}</div>`,
 ()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}
 <path d="M-10 250 C20 330 60 330 84 236 C104 178 122 190 138 240 C160 306 200 300 220 216 C236 160 262 160 274 210 C284 262 290 300 292 372" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-${[[38,120,120,18],[176,96,150,-10],[312,130,120,14]].map(([x,y,l,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r})">${rope(0,0,0,l,5)}<circle cx="0" cy="${l}" r="7.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>${i==1?moon(x,y-10,28):star(x,y,22)}`).join('')}
-${sea(404,'#8d92d8','#eef0ff')}${fish('t13',288,414,124,0)}`,skyB)}<button class="pill" style="left:16px;top:16px">結果をシェア</button>
+${[[38,120,120,18],[168,110,136,-10],[312,130,120,14]].map(([x,y,l,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r})">${rope(0,0,0,l,5)}<circle cx="0" cy="${l}" r="7.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>${i==1?moon(x+6,y-24,28):star(x,y,22)}`).join('')}
+${sea(404,'#8d92d8','#eef0ff')}${fish('t13',288,414,124,0)}`,skyB)}<button class="pill" style="right:16px;top:16px">結果をシェア</button>
 <div class="ui" style="top:476px;color:#1d2550;text-align:center"><span class="num t" style="font-size:88px">1,926<small>m</small></span><p style="font-size:17px;color:#b4460f">ベスト更新</p></div>
 <div class="ui" style="bottom:24px">${end('background:#2b3678;color:#fff','background:#2b3678;color:#fff').replace('class="in"','class="in" style="box-shadow:inset 0 0 0 2px #a9afe0"')}</div></div>`];
 
@@ -97,28 +95,28 @@ const branch=(x1,y1,x2,y2,w=16)=>post(x1,y1,x2,y2,w).replaceAll('#c9803f','#9a62
 const far=`<g opacity=".55">${leaf(350,300,60,'#b9d8a4')}${leaf(40,520,70,'#b9d8a4')}${leaf(360,640,64,'#b9d8a4')}</g>`;
 // ゆれるブランコ（まん中を軸に傾ける）
 const sw=(x,y,l,w,r,f='')=>`<g transform="translate(${x} ${y}) rotate(${r})">${rope(-w/2+12,0,-w/2+12,l,5)}${rope(w/2-12,0,w/2-12,l,5)}${f}${plank(0,l,w)}</g>`;
+const sway=(x,y,l,w,dx)=>`${rope(x-w/2+12,y,x-w/2+12+dx,y+l,5)}${rope(x+w/2-12,y,x+w/2-12+dx,y+l,5)}${plank(x+dx,y+l+3,w)}`;
 const C=[()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${far}${trunk(-34,92)}${branch(40,64,376,44,20)}${leaf(330,22,50,'#5fa84c')}${leaf(60,14,56,'#4a9441')}${leaf(200,4,38,'#5fa84c')}
 ${rope(92,60,92,104,6)}${rope(300,54,300,104,6)}<rect x="36" y="98" width="322" height="176" rx="18" fill="#c9803f" stroke="${D}" stroke-width="6"/><path d="M58 186H100M280 186H334M66 262H130M240 262H322M70 112H150" stroke="#a5642c" stroke-width="4" stroke-linecap="round"/>
 ${logo(197,170,59,'#fff3d6',D,D,['スウィング','ジャンプ'],72)}
 ${rope(118,276,118,528,6)}${rope(282,276,282,528,6)}${fish('main',200,474,162)}${plank(200,535,192)}
-<path d="M-5 640 Q100 612 200 628 T395 618 V850 H-5Z" fill="#4a9441"/>`,skyC)}<span class="ver" style="color:${D};top:78px;right:12px"></span>
+<path d="M-5 640 Q100 612 200 628 T395 618 V850 H-5Z" fill="#4a9441"/>`,skyC)}<span class="ver" style="color:#fff">2.0.0</span>
 <button class="pill" style="left:117px;width:166px;top:560px">たい焼きをえらぶ</button>
 <div class="ui" style="bottom:24px;color:#fff"><p class="how">ゆれのはしで押して、上へ跳ぶ</p><button class="go">スタート</button>${btn(['ランキング','BGM オン'],'background:#2f6e2e;color:#fff')}</div></div>`,
 ()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${far}${trunk(158,74)}
-${branch(196,76,378,56,15)}${leaf(366,46,36,'#5fa84c')}${sw(300,64,104,104,-12)}
-${branch(196,300,18,276,15)}${leaf(26,266,40,'#4a9441')}${sw(88,286,112,110,14)}
-${branch(196,560,376,532,15)}${leaf(368,520,40,'#5fa84c')}<path d="M352 541l-10 -13l-2 14l-11 -9" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${sw(290,546,120,112,-16)}
-<path d="M306 648 C300 560 240 440 172 420" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".55"/>${fish('t04',172,402,136,14,0)}
-${branch(196,800,14,776,15)}${leaf(22,768,42,'#4a9441')}
-<text x="195" y="206" font-size="20" text-anchor="middle" fill="#f3dcb4">190m</text><text x="195" y="736" font-size="20" text-anchor="middle" fill="#f3dcb4">180m</text>
+${branch(206,76,376,76,15)}${leaf(372,44,34,'#5fa84c')}${sway(300,82,104,108,-26)}
+${branch(186,300,16,300,15)}${leaf(20,266,38,'#4a9441')}${sway(88,306,112,112,24)}
+${branch(206,548,376,572,15)}${leaf(376,538,36,'#5fa84c')}${sway(296,566,112,112,22)}
+<path d="M312 640 C306 540 262 452 196 414" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".6"/>${fish('t04',186,396,124,16,0)}
+${branch(186,800,16,800,15)}${leaf(20,768,40,'#4a9441')}
+<text x="195" y="196" font-size="20" text-anchor="middle" fill="#f3dcb4">190m</text><text x="195" y="724" font-size="20" text-anchor="middle" fill="#f3dcb4">180m</text>
 ${label(24,82,64,'186<tspan font-size="28" dx="3">m</tspan>','#fff',D,'start')}`,skyC)}</div>`,
-()=>{const R=[['まんぷく',312,70],['名人',264,168],['しっぽ',201,298],['あんこ',142,426]];
-return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${leaf(86,26,64,'#4a9441')}${trunk(56,50,30,600)}${[[106,120,150,104],[60,222,14,206],[106,338,152,322],[60,450,14,434]].map(b=>branch(...b,10)).join('')}${leaf(150,96,26,'#5fa84c')}${leaf(16,196,28,'#5fa84c')}${leaf(158,312,26,'#5fa84c')}${leaf(12,424,28,'#5fa84c')}
-${R.map(([n,m,y])=>`<line x1="108" y1="${y}" x2="176" y2="${y}" stroke="${D}" stroke-width="4"/><text x="184" y="${y+6}" font-size="17" fill="${D}">${n}</text><text x="366" y="${y+6}" font-size="17" text-anchor="end" fill="${D}" class="t">${m}m</text>`).join('')}
-<path d="M-5 556 Q100 530 200 546 T395 538 V850 H-5Z" fill="#4a9441"/>${fish('t04',84,350,104,0)}`,skyC)}
-<button class="pill" style="right:16px;top:16px;display:none">結果をシェア</button>
-<div style="position:absolute;left:176px;top:318px;color:${D}"><span class="num t" style="font-size:72px">186<small>m</small></span></div>
-<button class="pill" style="right:24px;top:478px">結果をシェア</button>
+()=>{const R=[['まんぷく',312,150],['名人',264,214],['しっぽ',201,296],['あんこ',142,500]];
+return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${leaf(330,560,60,'#cfe6b8')}${trunk(62,50,60,640)}${branch(66,240,16,232,10)}${branch(66,452,16,444,10)}${leaf(18,216,26,'#5fa84c')}${leaf(16,428,26,'#5fa84c')}${leaf(88,62,58,'#4a9441')}${leaf(150,34,34,'#5fa84c')}
+${R.map(([n,m,y])=>`<line x1="116" y1="${y}" x2="160" y2="${y}" stroke="${D}" stroke-width="4"/><text x="172" y="${y+6}" font-size="17" fill="${D}">${n}</text><text x="366" y="${y+6}" font-size="17" text-anchor="end" fill="${D}" class="t">${m}m</text>`).join('')}
+<path d="M-5 606 Q100 580 200 596 T395 588 V850 H-5Z" fill="#4a9441"/>${fish('t04',92,392,124,0)}`,skyC)}
+<button class="pill" style="right:16px;top:16px">結果をシェア</button>
+<div style="position:absolute;right:24px;top:350px;color:${D}"><span class="num t" style="font-size:88px">186<small>m</small></span></div>
 <div class="ui" style="bottom:24px">${end('background:#2f6e2e;color:#fff','background:#2f6e2e;color:#fff')}</div></div>`}];
 const p=new URLSearchParams(location.search).get('p')||'a';const n=new URLSearchParams(location.search).get('n');
 const S={a:A,b:B,c:C}[p]||A;document.body.innerHTML=`<div class="row">${S.filter((_,i)=>n===null||i==n).map(f=>f()).join('')}</div>`;
