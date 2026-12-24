@@ -37,7 +37,7 @@ const P={
 a:[sky('main')+arrows+menu(['ランキング','BGM オン']),sky(PICK,244)+arrows+menu(['ランキング','BGM オン']),over(PICK)],
 b:[sky('main')+menu(['たい焼き','ランキング','BGM オン']),
  `${scene(390,250,150,x=>196+16*Math.sin(x/390*Math.PI*2+.4),{nl:1,cl:[[322,46,20]]})}<div class="abs" style="left:24px;top:20px;font-size:30px;paint-order:stroke;-webkit-text-stroke:8px #14518f">たい焼きをえらぶ</div>${fish(PICK,130,64,132,4)}<div class="abs" style="left:0;right:0;top:236px;bottom:0;background:#14518f"></div>${edge(200)}
- <div class="abs" style="left:18px;right:18px;top:246px;height:374px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 6px;align-content:start">${N.map(n=>cell(n,84,80,n==PICK,70)).join('')}</div>
+ <div class="abs" style="left:18px;right:18px;top:246px;height:374px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 6px;align-content:start">${N.slice(16).map(n=>cell(n,84,80,n==PICK,70)).join('')}</div>
  <div class="abs" style="left:0;right:0;bottom:0;height:98px;background:#14518f"></div><div class="menu r"><button class="sub" style="flex:none;width:104px;height:62px;border-radius:20px;font-size:17px">もどる</button><button class="go">スタート</button></div>`,over(PICK)],
 c:[sky('main')+menu(['たい焼き','ランキング','BGM オン']),
  `${sky(PICK,244)}<div class="abs" style="left:0;right:0;top:424px;bottom:0;background:#14518f"></div>${edge(390)}<div class="abs" style="left:16px;top:430px;width:900px;display:grid;grid-template-rows:repeat(2,88px);grid-auto-flow:column;grid-auto-columns:88px;gap:6px">${[...N.slice(20,36)].map(n=>cell(n,88,88,n==PICK,76)).join('')}</div><div class="menu"><button class="go">きめる</button></div>`,over(PICK)],
