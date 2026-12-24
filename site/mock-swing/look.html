@@ -42,7 +42,7 @@ const post=(x1,y1,x2,y2,w=15)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}
 const skyB=grad('sb',[0,'#141c46'],[.6,'#33408a'],[1,'#6a6fc0']);
 const star=(x,y,r,c='#ffd964')=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.52:r;p+=`${(x+k*Math.cos(a)).toFixed(1)},${(y+k*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${c}" stroke="${D}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/><polygon points="${p}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`};
 const moon=(x,y,r)=>`<path d="M${x-r*.2} ${y-r} A${r} ${r} 0 1 0 ${x+r*.94} ${y+r*.42} A${r*.82} ${r*.82} 0 1 1 ${x-r*.2} ${y-r}Z" fill="#ffe08a" stroke="${D}" stroke-width="5" stroke-linejoin="round"/>`;
-const dots=[[24,34],[352,90],[366,214],[46,300],[210,30],[366,330],[150,250],[24,440],[340,470],[120,400],[260,120],[180,520],[60,560]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".8"/>`).join('');
+const dots=[[352,90],[366,214],[46,300],[210,30],[366,330],[150,250],[24,440],[340,470],[120,400],[260,120],[180,520],[60,560]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".8"/>`).join('');
 const sea=(y,c1='#8d92d8',c2='#c9ccf2')=>`<g fill="${c1}"><circle cx="40" cy="${y+22}" r="52"/><circle cx="130" cy="${y+30}" r="44"/><circle cx="220" cy="${y+18}" r="56"/><circle cx="320" cy="${y+28}" r="50"/><circle cx="390" cy="${y+20}" r="40"/></g><g fill="${c2}"><circle cx="0" cy="${y+66}" r="48"/><circle cx="84" cy="${y+72}" r="54"/><circle cx="176" cy="${y+76}" r="46"/><circle cx="262" cy="${y+68}" r="56"/><circle cx="356" cy="${y+74}" r="52"/><rect y="${y+70}" width="390" height="700"/></g>`;
 const skyC=grad('sc',[0,'#bfe3dc'],[1,'#f3f3cf']);
 const leaf=(x,y,r,c)=>`<g fill="${c}"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x+r*.95}" cy="${y+r*.25}" r="${r*.8}"/><circle cx="${x-r*.95}" cy="${y+r*.2}" r="${r*.82}"/><circle cx="${x+r*.35}" cy="${y-r*.6}" r="${r*.75}"/><circle cx="${x-r*.45}" cy="${y-r*.55}" r="${r*.7}"/></g>`;
@@ -57,7 +57,7 @@ const ic=(k)=>`<svg width="22" height="22" viewBox="0 0 34 34" style="vertical-a
 const balloon=(x,y,r,c)=>`<path d="M${x} ${y+r*1.1}q${r*.35} ${r*.7} 0 ${r*1.5}" fill="none" stroke="${D}" stroke-width="3" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="${r*.88}" ry="${r}" fill="${c}" stroke="${D}" stroke-width="4.5"/><path d="M${x-5} ${y+r+6}l5 -7l5 7z" fill="${c}" stroke="${D}" stroke-width="3.5" stroke-linejoin="round"/>`;
 // 輪は、奥の半分・手前の半分に分けてたい焼きがくぐれるように
 const hoop=(x,y,r,c,f)=>`<path d="M${x} ${y-r}A${r*.46} ${r} 0 0 ${f} ${x} ${y+r}" fill="none" stroke="${D}" stroke-width="17" stroke-linecap="butt"/><path d="M${x} ${y-r}A${r*.46} ${r} 0 0 ${f} ${x} ${y+r}" fill="none" stroke="${c}" stroke-width="9"/>`;
-const ring=(x,y,r,c,f='')=>hoop(x,y,r,c,0)+f+hoop(x,y,r,c,1);
+const ring=(x,y,r,c,f='')=>`<ellipse cx="${x}" cy="${y}" rx="${r*.46}" ry="${r}" fill="none" stroke="${D}" stroke-width="17"/><ellipse cx="${x}" cy="${y}" rx="${r*.46}" ry="${r}" fill="none" stroke="${c}" stroke-width="9"/>`;
 const glider=(x,y,w,c1,c2)=>`<path d="M${x-w*.4} ${y+8}L${x-6} ${y+46}M${x+w*.4} ${y+8}L${x+6} ${y+46}" stroke="${D}" stroke-width="4" stroke-linecap="round"/><path d="M${x-w/2} ${y+12}Q${x-w*.42} ${y-38} ${x} ${y-40}Q${x+w*.42} ${y-38} ${x+w/2} ${y+12}Q${x+w*.33} ${y-4} ${x+w/6} ${y+10}Q${x} ${y-6} ${x-w/6} ${y+10}Q${x-w*.33} ${y-4} ${x-w/2} ${y+12}Z" fill="${c1}" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><path d="M${x-w/6} ${y+10}Q${x-w*.15} ${y-26} ${x} ${y-40}Q${x+w*.15} ${y-26} ${x+w/6} ${y+10}Q${x} ${y-6} ${x-w/6} ${y+10}Z" fill="${c2}" stroke="${D}" stroke-width="4" stroke-linejoin="round"/>`;
 // こぐ合図の輪（今のゲームと同じ: 外の輪がちぢんで内の輪に重なったら押しどき）
 const cue=(x,y,w,c='#fff')=>`<circle cx="${x}" cy="${y}" r="62" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="${x}" cy="${y}" r="80" fill="none" stroke="${c}" stroke-width="5"/>${label(x,y-94,25,w,'#fff')}`;
@@ -79,9 +79,9 @@ const A=[()=>`<div class="st">${svg(`${bgA(560)}${town(590)}<rect y="588" width=
 ${post(38,262,16,606)}${post(352,262,374,606)}${post(22,262,368,262,18)}${rope(112,272,112,520)}${rope(278,272,278,520)}${fish('main',195,464,168)}${plank(195,527,196)}
 ${logo(195,122,65,'#fff3d6',D,'#fff',['スウィング','ジャンプ'],78)}`,skyA)}${snd('#fff')}<span class="ver" style="color:#fff">2.0.0</span>
 <button class="pill" style="left:112px;width:166px;top:560px">たい焼きをえらぶ</button><div class="ui" style="bottom:24px;color:#fff"><p style="font-size:18px;text-align:center;margin-bottom:14px">ベスト 1,204m</p>${tbtn(Ab)}</div></div>`,
-()=>{const [x,y]=at(150,300,236,56),[fx,fy]=at(150,300,176,56);return `<div class="st">${svg(`${bgA(600)}${town(630)}<rect y="628" width="390" height="230" fill="#4b2747"/>
+()=>{const [x,y]=[0,0],[fx,fy]=at(144,300,172,54);return `<div class="st">${svg(`${bgA(600)}${town(630)}<rect y="628" width="390" height="230" fill="#4b2747"/>
 ${hud('0','1,204','0','#fff',Ae)}${bar(24,100,342,.62,'#4b2747')}
-${post(150,300,76,650)}${post(150,300,224,650)}${swing(150,300,236,56,'main')}<circle cx="150" cy="300" r="12" fill="#c9803f" stroke="${D}" stroke-width="5"/>
+${post(144,300,70,650)}${post(144,300,218,650)}${swing(144,300,232,54,'main')}<circle cx="144" cy="300" r="12" fill="#c9803f" stroke="${D}" stroke-width="5"/>
 ${cue(fx,fy,'押す')}`,skyA)}${pads('こぐ','とぶ','background:#fff;color:#3b1d0c','')}</div>`},
 ()=>`<div class="st">${svg(`${bgA(600)}${town(630)}<rect y="628" width="390" height="230" fill="#4b2747"/>${hud('386','1,204','12','#fff',Ae)}${left(122,'#fff',Ae,.55)}
 <path d="M10 300C50 270 74 290 104 326" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".25"/>
@@ -94,13 +94,13 @@ ${glider(166,258,176,'#e8505b','#fff3d6')}${fish('t02',166,350,132)}${ring(316,4
 /* 案2 夜空: 画面いっぱいの夜空、丸ボタン、数字はまん中 */
 const Bb='background:#2b3678;color:#fff',Be='#18204c';
 const round=(a,b)=>`<button style="position:absolute;left:22px;bottom:34px;width:138px;height:138px;border-radius:50%;background:#fff;color:#1d2550;font-size:25px">${a}</button><button style="position:absolute;right:22px;bottom:34px;width:138px;height:138px;border-radius:50%;background:#ee6a25;color:#fff;font-size:25px">${b}</button>`;
-const hudB=(m,p,extra='')=>`<text x="195" y="92" font-size="72" fill="#fff" text-anchor="middle" class="t">${m}<tspan font-size="28" dx="3">m</tspan></text><text x="24" y="48" font-size="16" fill="#c9ccf2">ベスト 1,204m</text>${coin(324,42,10)}<text x="366" y="48" font-size="17" fill="#fff" text-anchor="end">${p}</text>${extra}`;
+const hudB=(m,p,extra='')=>`<text x="216" y="92" font-size="64" fill="#fff" text-anchor="middle" class="t">${m}<tspan font-size="28" dx="3">m</tspan></text><text x="24" y="48" font-size="16" fill="#c9ccf2">ベスト 1,204m</text>${coin(324,42,10)}<text x="366" y="48" font-size="17" fill="#fff" text-anchor="end">${p}</text>${extra}`;
 const B=[()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(612)}<g transform="translate(0 6)">${moon(208,304,70)}</g>
 <g transform="translate(196 366) rotate(6)">${rope(-58,-2,-58,168,6)}${rope(58,-14,58,168,6)}${fish('main',0,112,146)}${plank(0,176,152)}</g>
 ${logo(195,122,65,'#ffe08a',D,'#fff',['スウィング','ジャンプ'],78)}`,skyB)}${snd('#fff')}<span class="ver" style="color:#fff">2.0.0</span>
 <button class="pill" style="left:112px;width:166px;top:580px">たい焼きをえらぶ</button><div class="ui" style="bottom:24px;color:#1d2550"><p style="font-size:18px;text-align:center;margin-bottom:14px">ベスト 1,204m</p>${tbtn(Bb)}</div></div>`,
-()=>{const [fx,fy]=at(150,262,190,54);return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(650)}${hudB('0','0',bar(75,112,240,.62,'#0e1435'))}
-${moon(152,214,50)}${swing(150,262,250,54,'main')}${cue(fx,fy,'押す')}`,skyB)}${round('こぐ','とぶ')}</div>`},
+()=>{const [fx,fy]=at(140,262,176,48);return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(650)}${hudB('0','0',bar(75,112,240,.62,'#0e1435'))}
+${moon(142,214,50)}${swing(140,262,236,48,'main')}${cue(fx,fy,'押す')}`,skyB)}${round('こぐ','とぶ')}</div>`},
 ()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${sea(650)}${hudB('386','12',`<text x="24" y="134" font-size="17" fill="#fff">はばたき 2</text><text x="152" y="134" font-size="17" fill="#fff">グライド</text>${bar(228,121,138,.55,'#0e1435')}`)}
 <path d="M10 300C50 270 74 290 104 326" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".2"/>${glider(166,262,176,'#8f7bf0','#ffe08a')}${fish('t02',166,354,132)}${ring(316,452,52,'#ffe08a')}${balloon(60,478,28,'#f08fb4')}${[0,1,2,3].map(i=>coin(206+i*32,574-i*7)).join('')}`,skyB)}${round('はばたく','グライド')}</div>`,
 ()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sb)"/>${dots}${moon(316,142,34)}${sea(330,'#8d92d8','#eef0ff')}${fish('t04',196,318,190)}`,skyB)}${top2}
@@ -117,8 +117,8 @@ const C=[()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#s
 ${rope(92,60,92,104,6)}${rope(300,54,300,104,6)}${board(36,98,322,176,18)}${logo(197,170,59,'#fff3d6',D,D,['スウィング','ジャンプ'],72)}
 ${rope(118,276,118,528,6)}${rope(282,276,282,528,6)}${fish('main',200,474,162)}${plank(200,535,192)}${grass(628)}`,skyC)}${snd('#fff')}<span class="ver" style="color:#fff">2.0.0</span>
 <button class="pill" style="left:117px;width:166px;top:566px">たい焼きをえらぶ</button><div class="ui" style="bottom:24px;color:#fff"><p style="font-size:18px;text-align:center;margin-bottom:14px">ベスト 1,204m</p>${tbtn(Cb)}</div></div>`,
-()=>{const [fx,fy]=at(150,216,240,52);return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${far}${trunk(-26,72)}${branch(24,206,300,206,18)}${leaf(300,196,36,'#5fa84c')}${leaf(16,170,46,'#4a9441')}${grass(650)}${hudC('0','0')}${bar(24,112,342,.62,'#2f6e2e')}
-${swing(150,216,300,52,'main')}${cue(fx,fy,'押す')}`,skyC)}${pads('こぐ','とぶ',wood,'box-shadow:inset 0 0 0 5px #2f170b')}</div>`},
+()=>{const [fx,fy]=at(150,216,218,40);return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${far}${trunk(-26,72)}${branch(24,206,300,206,18)}${leaf(300,196,36,'#5fa84c')}${leaf(16,170,46,'#4a9441')}${grass(650)}${hudC('0','0')}${bar(24,112,342,.62,'#2f6e2e')}
+${swing(150,216,278,40,'main')}${cue(fx,fy,'押す')}`,skyC)}${pads('こぐ','とぶ',wood,'box-shadow:inset 0 0 0 5px #2f170b')}</div>`},
 ()=>`<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${far}${cloud(330,190,20,'#fff')}${leaf(40,612,40,'#8fc77a')}${leaf(150,622,34,'#8fc77a')}${leaf(300,614,44,'#8fc77a')}${grass(650)}${hudC('386','12')}${left(130,'#fff',D,.55)}
 <path d="M10 310C50 280 74 300 104 336" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".6"/>${glider(166,268,176,'#4a9441','#fff3d6')}${fish('t02',166,360,132)}${ring(316,452,52,'#ee6a25')}${balloon(60,478,28,'#f3c33c')}${[0,1,2,3].map(i=>coin(206+i*32,576-i*7)).join('')}
 <text x="60" y="690" font-size="16" fill="#cfe9b8" text-anchor="middle">380m</text><text x="330" y="686" font-size="16" fill="#cfe9b8" text-anchor="middle">390m</text>`,skyC)}${pads('はばたく','グライド',wood,'box-shadow:inset 0 0 0 5px #2f170b')}</div>`,
