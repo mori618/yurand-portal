@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="robots" content="noindex">
+<script>
+// 確認用: 1回そろえただけで5れんさとして写真に残し、短い時間で終わらせる
+(async()=>{
+  let s=await fetch('/games/taiyaki-match/play/').then(r=>r.text());
+  s=s.replace(/<head([^>]*)>/,'<head$1><base href="/games/taiyaki-match/play/">');
+  s=s.replace('if(combo >= 2 && combo > bestShot.combo) bestShot = {combo,','if(!bestShot.combo) bestShot = {combo:5,').replace(/TIME_LIMIT *= *90/,'TIME_LIMIT = 25');
+  s=s.replace("if(/[?&]play\\b/.test(location.search))","if(true)");
+  document.open();document.write(s);document.close();
+})();
+</script>
