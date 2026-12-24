@@ -11,6 +11,8 @@ const BOARDS = {
   'taiyaki-match:time:4': { minSec: 90, maxSec: 900, maxPerSec: 4000 },
   'taiyaki-match:free:5': { minSec: 5, maxSec: 6 * 3600, maxPerSec: 4000 },
   'taiyaki-match:free:4': { minSec: 5, maxSec: 6 * 3600, maxPerSec: 4000 },
+  // 点数は進んだ距離（m）。いちばん短い回で2.4秒、いちばん速い瞬間でも秒速115mほど（自動で滑らせて測った値）
+  'taiyaki-slide:dist': { minSec: 2, maxSec: 3600, maxPerSec: 120 },
 };
 // 本番のアドレス。これ以外（確認用ページなど）は記録を別にして、本番の表に混ぜない
 const PROD_HOSTS = ['yurand.com', 'www.yurand.com', 'pokename-maker.pages.dev'];
