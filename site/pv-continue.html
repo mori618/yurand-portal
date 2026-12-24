@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>確認用 パズルローグ（iPhone幅）</title>
+<style>html,body{margin:0;background:#222}iframe{border:0;display:block}</style></head><body>
+<script>
+// ?seed=old で、直す前の版が初回起動のときに作っていた空のセーブを置いてから開く
+if(new URLSearchParams(location.search).get('seed')==='old')localStorage.setItem('puzzle_rogue_save',JSON.stringify({turn:1,cycleTotalCombo:0,target:100,goalReached:false,stars:10,tokens:[null,null,null,null,null,null],totalPurchases:0,totalStarsSpent:0,isGameOver:false,sandsOfTimeSeconds:0,currentRunTotalCombo:0,tokenSlotExpansionCount:0,currentRunStats:{currentPlays:0,currentClears:0,tokensSold:0},board:null}));
+const f=document.createElement('iframe');f.width=390;f.height=844;f.src='/games/puzzle-rogue/play/';document.body.appendChild(f);
+</script></body></html>
