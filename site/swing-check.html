@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>確認</title>
+<style>html,body{margin:0;background:#e9e4da}body{display:flex;flex-wrap:wrap;gap:16px;padding:12px}iframe{border:0;flex:none}#err{position:fixed;left:4px;bottom:0;color:#c00;font:12px sans-serif}</style></head><body><div id="err"></div><script>
+// 本物のゲームを自動で動かし、場面ごとに止める（確認用。マージしない）
+const q=new URLSearchParams(location.search),W=+(q.get('w')||390),H=+(q.get('h')||844),Z=+(q.get('z')||1.1);
+document.body.style.zoom=Z;
+const err=m=>document.getElementById('err').append(' / '+m);
+let done=0;const mark=()=>{document.title='done '+(++done)};
+const seed=q.get('seed');   // new=はじめて / rich=強化とコインあり / old=1.0.0のセーブ
+const SEEDS={new:null,rich:{coins:12345,best:1503.4,bestBase:151,plays:30,lv:{pump:3,jump:5,flap:3,bounce:2,slide:2,magnet:1,glide:2,luck:1},muted:true},old:{coins:640,best:532.8,plays:12,muted:true,lv:{pump:3,flap:2,glide:4}}};
+if(seed){localStorage.removeItem('swingjump_v2');if(SEEDS[seed])localStorage.setItem('swingjump_v2',JSON.stringify(SEEDS[seed]))}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{for(const spec of (q.get('s')||'title').split(',')){const [stop,arg,look]=spec.split(':');
+const f=document.createElement('iframe');f.style.width=W+'px';f.style.height=H+'px';document.body.appendChild(f);
+f.src='/games/swing-jump/play/';await new Promise(r=>f.onload=r);const w=f.contentWindow,g=w.__game,d=w.document,$=i=>d.getElementById(i);
+w.addEventListener('error',e=>err(stop+': '+e.message+' '+e.lineno));
+await wait(500);if(look){g.save.data.look=look;$('pickPrev').click();$('pickNext').click();await wait(400)}
+const click={title:[],shop:['btnShop'],rank:['btnRank'],rankbase:['btnRank','tabBase'],pick:['pickOpen'],confirm:['btnShop']}[stop];
+if(click){for(const c of click)$(c).click();if(stop==='confirm')d.querySelector('.reset').click();if(stop==='shop'&&arg)$('shopList').scrollTop=9999;mark();continue}
+$('btnPlay').click();let fin=0,flyT=0;const t=setInterval(()=>{const o=g.world;if(!o||fin)return;
+const hold=()=>{fin=1;clearInterval(t);w.requestAnimationFrame=()=>0;mark()};
+if(o.phase==='swing'){const r=o.swingRatio();if(r<.15&&!o.legsBent&&o.theta>0)g.pressA();if(r<.15&&o.legsBent&&o.theta<0)g.releaseA();
+if(stop==='swing'&&o.amplitude()>(+arg||1.4)&&o.theta>.5)return hold();
+if(stop==='back'&&o.amplitude()>(+arg||1.4)&&o.theta<-.5)return hold();
+if(o.amplitude()>1.9&&o.previewLaunch().grade==='PERFECT'&&o.theta>0)g.pressB();}
+else if(o.phase==='fly'){flyT++;if(stop==='zone'&&flyT===1){o.p.x+=+arg;}
+if(stop==='zone'&&flyT>60)return hold();if(stop==='fly'&&flyT>(+arg||75))return hold();if(stop==='low'&&o.p.y<4&&o.p.vy<0)return hold();if(o.p.vy<-4&&o.p.y<5&&!stop.startsWith('low'))g.pressA();}
+if(stop==='result'&&!$('result').classList.contains('hidden')){fin=1;clearInterval(t);setTimeout(mark,1200)}},16)}})();
+</script></body></html>
