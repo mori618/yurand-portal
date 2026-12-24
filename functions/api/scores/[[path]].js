@@ -7,7 +7,7 @@
 //   minSec / maxSec: 札をもらってから送るまでの秒数として、ありえる範囲
 //   maxPerSec: 1秒あたりにありえる点数の上限（書きかえた点数をはじく目安）
 //   looks: 記録と一緒に残せる見た目の番号（すべりで使ったたい焼き）。ここにない番号は残さない
-const SLIDE_LOOKS = Array.from({ length: 41 }, (_, i) => i + 2).filter(i => i < 25 || i > 27).map(i => 't' + String(i).padStart(2, '0'));
+const SLIDE_LOOKS = Array.from({ length: 39 }, (_, i) => i + 2).filter(i => ![25, 26, 27, 35].includes(i)).map(i => 't' + String(i).padStart(2, '0'));
 const BOARDS = {
   'taiyaki-match:time:5': { minSec: 90, maxSec: 900, maxPerSec: 4000 },
   'taiyaki-match:time:4': { minSec: 90, maxSec: 900, maxPerSec: 4000 },
