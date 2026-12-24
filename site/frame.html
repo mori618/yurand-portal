@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>確認用（iPhone幅）</title>
+<style>html,body{margin:0;background:#333}iframe{border:0;display:block}</style></head><body>
+<script>
+// ?w=&h= で大きさ、&s= で見たい場面（決まったものだけ）
+const q=new URLSearchParams(location.search),s=q.get('s')||'',f=document.createElement('iframe');f.width=q.get('w')||390;f.height=q.get('h')||844;
+f.src='/games/taiyaki-match/play/'+(/^(p5|p4|end)$/.test(s)?'?play':'');
+const run={p5:'kindCount=5;applyTypes();startGame();charge=[18,30,10,25,0];renderPowers()',p4:'kindCount=4;applyTypes();startGame();charge=[18,30,10,25];renderPowers()',end:'startGame();score=12480;endGame()'}[s];
+f.onload=()=>{if(run)setTimeout(()=>f.contentWindow.eval(run),500);};document.body.appendChild(f);
+</script></body></html>
