@@ -64,7 +64,7 @@ ${fish('t05',306,424,126)}`,skyA)}<button class="pill" style="right:16px;top:16p
 const skyB=grad('sb',[0,'#141c46'],[.6,'#33408a'],[1,'#6a6fc0']);
 const star=(x,y,r,c='#ffd964')=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*.52:r;p+=`${(x+k*Math.cos(a)).toFixed(1)},${(y+k*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${c}" stroke="${D}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/><polygon points="${p}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`};
 const moon=(x,y,r)=>`<path d="M${x-r*.2} ${y-r} A${r} ${r} 0 1 0 ${x+r*.94} ${y+r*.42} A${r*.82} ${r*.82} 0 1 1 ${x-r*.2} ${y-r}Z" fill="#ffe08a" stroke="${D}" stroke-width="5" stroke-linejoin="round"/>`;
-const dots=[[30,60],[88,150],[352,90],[300,210],[46,300],[210,38],[366,330],[150,250],[24,440],[340,470],[120,400],[260,120],[180,520],[60,560]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".8"/>`).join('');
+const dots=[[24,34],[352,90],[366,214],[46,300],[210,30],[366,330],[150,250],[24,440],[340,470],[120,400],[260,120],[180,520],[60,560]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".8"/>`).join('');
 const sea=(y,c1='#8d92d8',c2='#c9ccf2')=>`<g fill="${c1}"><circle cx="40" cy="${y+22}" r="52"/><circle cx="130" cy="${y+30}" r="44"/><circle cx="220" cy="${y+18}" r="56"/><circle cx="320" cy="${y+28}" r="50"/><circle cx="390" cy="${y+20}" r="40"/></g><g fill="${c2}"><circle cx="0" cy="${y+66}" r="48"/><circle cx="84" cy="${y+72}" r="54"/><circle cx="176" cy="${y+76}" r="46"/><circle cx="262" cy="${y+68}" r="56"/><circle cx="356" cy="${y+74}" r="52"/><rect y="${y+70}" width="390" height="700"/></g>`;
 // 縄にくわえついたたい焼き（t28 は体がたれ下がっている絵）
 const bite=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${fish('t28',-s*.36,s*.2,s)}<circle cx="0" cy="2" r="8.5" fill="#e2b777" stroke="${D}" stroke-width="4"/></g>`;
@@ -109,7 +109,7 @@ ${branch(186,300,16,300,15)}${leaf(20,266,38,'#4a9441')}${sway(88,306,112,112,24
 ${branch(206,548,376,572,15)}${leaf(376,538,36,'#5fa84c')}${sway(296,566,112,112,22)}
 <path d="M312 640 C306 540 262 452 196 414" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".6"/>${fish('t04',186,396,124,16,0)}
 ${branch(186,800,16,800,15)}${leaf(20,768,40,'#4a9441')}
-<text x="195" y="196" font-size="20" text-anchor="middle" fill="#f3dcb4">190m</text><text x="195" y="724" font-size="20" text-anchor="middle" fill="#f3dcb4">180m</text>
+<text x="195" y="150" font-size="20" text-anchor="middle" fill="#f3dcb4">190m</text><text x="195" y="724" font-size="20" text-anchor="middle" fill="#f3dcb4">180m</text>
 ${label(24,82,64,'186<tspan font-size="28" dx="3">m</tspan>','#fff',D,'start')}`,skyC)}</div>`,
 ()=>{const R=[['まんぷく',312,150],['名人',264,214],['しっぽ',201,296],['あんこ',142,500]];
 return `<div class="st">${svg(`<rect width="390" height="844" fill="url(#sc)"/>${leaf(330,560,60,'#cfe6b8')}${trunk(62,50,60,640)}${branch(66,240,16,232,10)}${branch(66,452,16,444,10)}${leaf(18,216,26,'#5fa84c')}${leaf(16,428,26,'#5fa84c')}${leaf(88,62,58,'#4a9441')}${leaf(150,34,34,'#5fa84c')}
