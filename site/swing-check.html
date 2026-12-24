@@ -20,6 +20,7 @@ $('btnPlay').click();let fin=0,flyT=0,fin2=0;const t=setInterval(()=>{const o=g.
 const hold=()=>{fin=1;clearInterval(t);w.requestAnimationFrame=()=>0;mark()};
 if(o.phase==='swing'){const r=o.swingRatio();if(r<.15&&!o.legsBent&&o.theta>0)g.pressA();if(r<.15&&o.legsBent&&o.theta<0)g.releaseA();
 if(stop==='swing'&&o.amplitude()>(+arg||1.4)&&o.theta>.5)return hold();
+if(stop==='free'&&o.amplitude()>1.2&&o.theta>.3&&!o.legsBent&&r>.3)return hold();
 if(stop==='back'&&o.amplitude()>(+arg||1.4)&&o.theta<-.5)return hold();
 if(o.amplitude()>1.9&&o.previewLaunch().grade==='PERFECT'&&o.theta>0)g.pressB();}
 else if(o.phase==='fly'){flyT++;if(stop==='glide'){if(flyT===1)o.p.x+=+arg;if(o.p.vy<0&&!o.gliding)g.pressB();if(o.gliding&&++fin2>30)return hold()}if(stop==='zone'&&flyT===1){o.p.x+=+arg;}
