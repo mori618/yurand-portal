@@ -3,7 +3,9 @@
 <script>
 // ?w=&h= で大きさ、&s= で見たい場面（決まったものだけ）
 const q=new URLSearchParams(location.search),s=q.get('s')||'',f=document.createElement('iframe');f.width=q.get('w')||390;f.height=q.get('h')||844;
-f.src='/games/taiyaki-match/play/'+(/^(p5|p4|end)$/.test(s)?'?play':'');
-const run={p5:'kindCount=5;applyTypes();startGame();charge=[18,30,10,25,0];renderPowers()',p4:'kindCount=4;applyTypes();startGame();charge=[18,30,10,25];renderPowers()',end:'startGame();score=12480;endGame()'}[s];
-f.onload=()=>{if(run)setTimeout(()=>f.contentWindow.eval(run),500);};document.body.appendChild(f);
+f.src='/games/taiyaki-match/play/'+(/^(p5|p4|end|sent)$/.test(s)?'?play':'');
+// 見本の記録。画面に出すだけで、どこにも送らない
+const demo='var demo=()=>[["みほんみほんみほんみ",42310],["見本2",38920],["もり",31250],["見本4",28640],["見本5",24180],["見本6",19760],["見本7",15300],["見本8",11820],["見本9",8450],["見本10",3960]].map(([name,score])=>({name,score,created:Date.now()}));';
+const run={p5:'kindCount=5;applyTypes();startGame();charge=[18,30,10,25,0];renderPowers()',p4:'kindCount=4;applyTypes();startGame();charge=[18,30,10,25];renderPowers()',end:'startGame();score=12480;bestShot={combo:7,cells:snapBoard(),rows:[3,4]};endGame()',rank:'openRank().then(()=>drawRank($("#rankScrList"),demo()))',how:'$("#howOpen").click()',sent:'startGame();score=31250;bestShot={combo:7,cells:snapBoard(),rows:[3,4]};endGame();setTimeout(()=>{$("#rankForm").classList.add("hide");$("#rankMsg").textContent="3位に入りました！";$("#endScreen").classList.add("ranked");drawRank($("#rankList"),demo(),3)},800)'}[s];
+f.onload=()=>{if(run)setTimeout(()=>f.contentWindow.eval(demo+run),500);};document.body.appendChild(f);
 </script></body></html>
