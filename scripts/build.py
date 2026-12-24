@@ -29,16 +29,16 @@ BASE_URL = "https://yurand.com"
 GAMES = [
     # puzzle-rogue は効果音のパスが "/sounds/..." の絶対パスなので、サブフォルダで動くよう置き換える
     # （ゲーム側の src/constants/sounds.js を相対パスに直したら patch は不要）
-    {"id": "puzzle-rogue", "repo": "https://github.com/mori618/puzzle-rogue.git", "type": "vite",
+    {"id": "puzzle-rogue", "repo": "https://github.com/mori618/puzzle-rogue.git", "branch": "claude/show-version", "type": "vite",
      "patch": {"glob": "assets/*.js", "replace": [['"/sounds/', '"./sounds/'], ["'/sounds/", "'./sounds/"], ["`/sounds/", "`./sounds/"]]}},
-    {"id": "ggdemon", "repo": "https://github.com/mori618/ggdemon.git", "type": "vite"},
-    {"id": "fishing", "repo": "https://github.com/mori618/fishing.git", "type": "static"},
-    {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
+    {"id": "ggdemon", "repo": "https://github.com/mori618/ggdemon.git", "branch": "claude/show-version", "type": "vite"},
+    {"id": "fishing", "repo": "https://github.com/mori618/fishing.git", "branch": "claude/show-version", "type": "static"},
+    {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "branch": "claude/show-version", "type": "static"},
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
-    {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
+    {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "branch": "claude/show-version", "type": "static", "dir": "taiyaki-slot"},
     {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
     {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
-    {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
+    {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "branch": "claude/show-version", "type": "static", "dir": "taiyaki-run"},
     {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match"},
 ]
 STATIC_EXCLUDE = {
@@ -386,7 +386,7 @@ def build_games():
         repo_dir = WORK / g["id"]
         if repo_dir.exists():
             shutil.rmtree(repo_dir)
-        run(["git", "clone", "--depth", "1", g["repo"], str(repo_dir)])
+        run(["git", "clone", "--depth", "1"] + (["--branch", g["branch"]] if g.get("branch") else []) + [g["repo"], str(repo_dir)])  # 確認用（マージしない）
         dest = DIST / "games" / g["id"] / "play"
         # dir があれば、リポジトリの中のそのフォルダをゲームとして使う
         src_dir = repo_dir / g["dir"] if g.get("dir") else repo_dir
