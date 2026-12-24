@@ -6,6 +6,7 @@
 // ゲームを足すときは BOARDS に1行ずつ足す。
 //   minSec / maxSec: 札をもらってから送るまでの秒数として、ありえる範囲
 //   maxPerSec: 1秒あたりにありえる点数の上限（書きかえた点数をはじく目安）
+//   maxScore: どれだけ時間をかけても超えられない点数があるゲームの上限（なくてもよい）
 //   looks: 記録と一緒に残せる見た目の番号（すべりとスウィングジャンプで使ったたい焼き）。ここにない番号は残さない
 const SLIDE_LOOKS = Array.from({ length: 39 }, (_, i) => i + 2).filter(i => ![25, 26, 27, 35].includes(i)).map(i => 't' + String(i).padStart(2, '0'));
 const BOARDS = {
@@ -15,9 +16,8 @@ const BOARDS = {
   'taiyaki-match:free:4': { minSec: 5, maxSec: 6 * 3600, maxPerSec: 4000 },
   // 点数は進んだ距離（m）。いちばん短い回で2.4秒、いちばん速い瞬間でも秒速115mほど（自動で滑らせて測った値）
   'taiyaki-slide:dist': { minSec: 2, maxSec: 3600, maxPerSec: 120, looks: SLIDE_LOOKS },
-  // 点数は飛んだ距離（m）。空中の速さは秒速70mが上限（swing-jump の js/config.js の maxVx）。強化ありと強化なしで分ける
-  'swing-jump:up': { minSec: 2, maxSec: 3600, maxPerSec: 72, looks: SLIDE_LOOKS },
-  'swing-jump:base': { minSec: 2, maxSec: 3600, maxPerSec: 72, looks: SLIDE_LOOKS },
+  // 点数は飛んだ距離（m）。いちばん上手に飛んで約230m（swing-jump の node tools/sim.js で出した値）
+  'swing-jump:dist': { minSec: 2, maxSec: 3600, maxPerSec: 72, maxScore: 240, looks: SLIDE_LOOKS },
 };
 // 本番のアドレス。これ以外（確認用ページなど）は記録を別にして、本番の表に混ぜない
 const PROD_HOSTS = ['yurand.com', 'www.yurand.com', 'pokename-maker.pages.dev'];
@@ -83,7 +83,7 @@ export async function onRequest({ request, env, params }) {
       const rule = BOARDS[t.board.replace(/@preview$/, '')];
       const sec = (now - t.created) / 1000, score = Number(body.score);
       if (!rule || sec < rule.minSec || sec > rule.maxSec) return json({ error: 'bad_time' }, 400);
-      if (!Number.isInteger(score) || score < 0 || score > rule.maxPerSec * sec) return json({ error: 'bad_score' }, 400);
+      if (!Number.isInteger(score) || score < 0 || score > rule.maxPerSec * sec || score > (rule.maxScore || Infinity)) return json({ error: 'bad_score' }, 400);
       // 札を使ったことにする。同時に2回送られても1回しか通らないよう、used=0 のときだけ書きかえる
       const mark = await db.prepare('UPDATE score_tokens SET used = 1 WHERE token = ? AND used = 0').bind(token).run();
       if (!mark.meta || mark.meta.changes !== 1) return json({ error: 'bad_token' }, 400);
