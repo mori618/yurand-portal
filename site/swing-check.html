@@ -16,13 +16,13 @@ w.addEventListener('error',e=>err(stop+': '+e.message+' '+e.lineno));
 await wait(500);if(look){g.save.data.look=look;$('pickPrev').click();$('pickNext').click();await wait(400)}
 const click={title:[],shop:['btnShop'],rank:['btnRank'],rankbase:['btnRank','tabBase'],pick:['pickOpen'],confirm:['btnShop']}[stop];
 if(click){for(const c of click)$(c).click();if(stop==='confirm')d.querySelector('.reset').click();if(stop==='shop'&&arg)$('shopList').scrollTop=9999;mark();continue}
-$('btnPlay').click();let fin=0,flyT=0;const t=setInterval(()=>{const o=g.world;if(!o||fin)return;
+$('btnPlay').click();let fin=0,flyT=0,fin2=0;const t=setInterval(()=>{const o=g.world;if(!o||fin)return;
 const hold=()=>{fin=1;clearInterval(t);w.requestAnimationFrame=()=>0;mark()};
 if(o.phase==='swing'){const r=o.swingRatio();if(r<.15&&!o.legsBent&&o.theta>0)g.pressA();if(r<.15&&o.legsBent&&o.theta<0)g.releaseA();
 if(stop==='swing'&&o.amplitude()>(+arg||1.4)&&o.theta>.5)return hold();
 if(stop==='back'&&o.amplitude()>(+arg||1.4)&&o.theta<-.5)return hold();
 if(o.amplitude()>1.9&&o.previewLaunch().grade==='PERFECT'&&o.theta>0)g.pressB();}
-else if(o.phase==='fly'){flyT++;if(stop==='zone'&&flyT===1){o.p.x+=+arg;}
+else if(o.phase==='fly'){flyT++;if(stop==='glide'){if(flyT===1)o.p.x+=+arg;if(o.p.vy<0&&!o.gliding)g.pressB();if(o.gliding&&++fin2>30)return hold()}if(stop==='zone'&&flyT===1){o.p.x+=+arg;}
 if(stop==='zone'&&flyT>60)return hold();if(stop==='fly'&&flyT>(+arg||75))return hold();if(stop==='low'&&o.p.y<4&&o.p.vy<0)return hold();if(o.p.vy<-4&&o.p.y<5&&!stop.startsWith('low'))g.pressA();}
 if(['result','share','send'].includes(stop)&&!$('result').classList.contains('hidden')){fin=1;clearInterval(t);setTimeout(async()=>{if(stop==='share'){w.eval("{const o=Share.make;}");const g2=w.eval("(()=>{const s=__game.save;const l=Math.floor(__game.world.p.x);return Share.make({dist:l,look:s.data.look,img:__game.r.img,note:s.plain?'強化なし':'強化 '+UPGRADES.reduce((a,u)=>a+s.lv(u.id),0)}).toDataURL()})()");const im=new Image();im.src=g2;im.style.cssText='width:'+W+'px;height:'+W+'px';document.body.append(im)}if(stop==='send'){$('rankName').value=arg||'かくにん';$('rankSend').click();await wait(2500)}mark()},1200)}},16)}})();
 </script></body></html>
