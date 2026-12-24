@@ -36,7 +36,7 @@ GAMES = [
     {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
     # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
     {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
-    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2", "branch": "claude/slot2-cont-rate"},  # 確認用（マージしない）。取り込む版: eb9c9fc
+    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2", "branch": "claude/slot2-cont-rate"},  # 確認用（マージしない）。取り込む版: 07d2c62
     {"id": "taiyaki-slot2-before", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},  # 直す前との見比べ用
     {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
     {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
