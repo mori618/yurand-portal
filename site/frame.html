@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>確認用（iPhone幅）</title>
+<style>html,body{margin:0;background:#333;color:#fff}body{display:flex;gap:20px;align-items:flex-start}iframe{border:0;display:block;flex:none}img{width:540px}pre{font:16px sans-serif;white-space:pre-wrap}</style></head><body>
+<script>
+// ?share=1: 共有ボタンを押したときに渡す中身（画像と文）を、外に送らずに横に出す
+const q=new URLSearchParams(location.search);const f=document.createElement('iframe');f.width=q.get('w')||390;f.height=q.get('h')||844;f.allow='autoplay; web-share';
+const p=q.get('p')||'/';document.body.appendChild(f);const box=document.createElement('div');document.body.appendChild(box);
+if(q.get('share')){const t=setInterval(()=>{try{const n=f.contentWindow.navigator;if(f.contentWindow.location.pathname==='blank'||n.__s)return;n.__s=1;
+  Object.defineProperty(n,'canShare',{value:()=>true,configurable:true});Object.defineProperty(n,'share',{value:async d=>{box.innerHTML='';const i=new Image();i.src=URL.createObjectURL(d.files[0]);const e=document.createElement('pre');e.textContent=d.text+'\n['+d.files[0].name+' '+d.files[0].type+' '+Math.round(d.files[0].size/1024)+'KB]';box.append(e,i);},configurable:true});}catch(e){}},0);}
+f.src=p.startsWith('/')&&!p.startsWith('//')?p:'/';
+</script></body></html>
