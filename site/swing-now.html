@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>今のゲーム</title>
+<style>html,body{margin:0;background:#e9e4da}body{display:flex;gap:16px;padding:16px;zoom:1.1}iframe{border:0;width:390px;height:844px;border-radius:26px;flex:none}</style></head><body><script>
+// 本物のゲームを自動で遊ばせ、4つの場面で止める（タイトル・こぐ・空中・終わり）
+let done=0;const mark=()=>{document.title='done '+(++done)};
+['title','swing','fly','result'].forEach(stop=>{const f=document.createElement('iframe');f.src='/games/swing-jump/play/';document.body.appendChild(f);
+f.onload=()=>{const w=f.contentWindow,g=w.__game;if(stop==='title')return mark();w.document.getElementById('btnPlay').click();
+let fin=0,flyT=0;const t=setInterval(()=>{const o=g.world;if(!o||fin)return;const hold=()=>{fin=1;g.running=false;clearInterval(t);mark()};
+if(o.phase==='swing'){const r=o.swingRatio();if(r<.15&&!o.legsBent&&o.theta>0)g.pressA();if(r<.15&&o.legsBent&&o.theta<0)g.releaseA();
+if(stop==='swing'&&o.amplitude()>1.4&&o.theta>.5)return hold();
+if(o.amplitude()>1.9&&o.previewLaunch().grade==='PERFECT'&&o.theta>0)g.pressB();}
+else if(o.phase==='fly'){flyT++;if(stop==='fly'&&flyT>75)return hold();if(o.p.vy<-4&&o.p.y<5)g.pressA();}
+if(stop==='result'&&!w.document.getElementById('result').classList.contains('hidden')){fin=1;clearInterval(t);setTimeout(mark,900)}},16)}});
+</script></body></html>
