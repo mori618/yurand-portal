@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>確認用（並べて見る）</title>
+<style>html,body{margin:0;background:#333}body{display:flex;flex-wrap:wrap;gap:10px}iframe{border:0;display:block}</style></head><body>
+<script>
+// ?w=&h=&l=場面をカンマ区切り（t=タイトル）
+const q=new URLSearchParams(location.search),w=+q.get('w')||390,h=+q.get('h')||844;
+(q.get('l')||'t,end,rank,how').split(',').filter(s=>/^[a-z0-9]+$/.test(s)).forEach(s=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src=`/frame.html?w=${w}&h=${h}&s=${s}`;document.body.appendChild(f);});
+</script></body></html>
