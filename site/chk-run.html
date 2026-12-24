@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="UTF-8"><meta name="robots" content="noindex">
+<script>
+// 確認用: 3Dの出ないブラウザで結果画面を見る。WebGLの描画だけ空にして、たい焼きランをそのまま読む。?d=距離 で結果の距離を変える
+(async()=>{
+  let s=await fetch('/games/taiyaki-run/play/').then(r=>r.text());
+  s=s.replace(/<head([^>]*)>/,'<head$1><base href="/games/taiyaki-run/play/">');
+  s=s.replace(/(<script src="[^"]*three[^"]*"[^>]*><\/script>)/,'$1<script>THREE.WebGLRenderer=function(o){this.domElement=o.canvas;this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>1};this.info={render:{}};for(const k of ["setPixelRatio","setSize","render","setClearColor","compile","dispose","clear"])this[k]=()=>{};};<\/script>');
+  const d=new URLSearchParams(location.search).get('d');if(d)s=s.replace('const d=Math.floor(st.dist)','const d='+(+d||0));
+  document.open();document.write(s);document.close();
+})();
+</script>
