@@ -16,8 +16,8 @@ const BOARDS = {
   'taiyaki-match:free:4': { minSec: 5, maxSec: 6 * 3600, maxPerSec: 4000 },
   // 点数は進んだ距離（m）。いちばん短い回で2.4秒、いちばん速い瞬間でも秒速115mほど（自動で滑らせて測った値）
   'taiyaki-slide:dist': { minSec: 2, maxSec: 3600, maxPerSec: 120, looks: SLIDE_LOOKS },
-  // 点数は飛んだ距離（m）。いちばん上手に飛んで約230m（swing-jump の node tools/sim.js で出した値）
-  'swing-jump:dist': { minSec: 2, maxSec: 3600, maxPerSec: 72, maxScore: 240, looks: SLIDE_LOOKS },
+  // 点数は飛んだ距離（m）。回る速さの上限で飛んでも約8,650m（swing-jump の node tools/sim.js で出した値）
+  'swing-jump:dist': { minSec: 2, maxSec: 3600, maxPerSec: 300, maxScore: 9000, looks: SLIDE_LOOKS },
 };
 // 本番のアドレス。これ以外（確認用ページなど）は記録を別にして、本番の表に混ぜない
 const PROD_HOSTS = ['yurand.com', 'www.yurand.com', 'pokename-maker.pages.dev'];
