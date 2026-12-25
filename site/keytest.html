@@ -3,7 +3,7 @@
 <iframe id="f"></iframe><div><button id="auto">自動テスト</button><pre id="out"></pre><pre id="log"></pre></div>
 <script>
 const f=document.getElementById('f'),$=i=>document.getElementById(i);
-f.onload=()=>{const w=f.contentWindow,D=w.__dbg,S=()=>w.eval('state');
+f.onload=()=>{const w=f.contentWindow,D=w.__dbg,S=()=>w.eval('state');if(!D)return;
   const snap=()=>{const s=D.st;return S()+(s?` lane${s.lane} ${s.grounded?'地面':'空中'} vy${s.vy.toFixed(1)} しゃがむ${s.slide.toFixed(2)}${s.stamp?' スタンプ':''}`:'')+` scroll${w.scrollY}`;};
   let b='',n=0;
   w.addEventListener('keydown',e=>{b=snap();},true);
@@ -26,7 +26,7 @@ f.onload=()=>{const w=f.contentWindow,D=w.__dbg,S=()=>w.eval('state');
     s.lane=0;s.grounded=true;s.vy=0;s.slide=0;$('out').textContent=`NG ${ng} / ${C.length}\n`+o;};
 };
 // 3Dの描画が使えないブラウザでも動くように、描画だけ空にして読みこむ
-fetch('/games/taiyaki-run/play/').then(r=>r.text()).then(t=>{const i=t.indexOf('three.min.js'),j=t.indexOf('</script>',i)+9;
+fetch('/games/taiyaki-run/play/').then(r=>r.text()).then(t=>{const i=t.indexOf('three.min.js'),j=t.indexOf('</scr'+'ipt>',i)+9;
   const stub='<script>THREE.WebGLRenderer=function(){this.capabilities={getMaxAnisotropy:()=>1};this.shadowMap={};this.info={render:{}};this.setPixelRatio=this.setSize=this.render=this.setClearColor=()=>{};};<\/script>';
   f.srcdoc=(t.slice(0,j)+stub+t.slice(j)).replace(/<head([^>]*)>/,'<head$1><base href="'+location.origin+'/games/taiyaki-run/play/">');});
 </script></html>
