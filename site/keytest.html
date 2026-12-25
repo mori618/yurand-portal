@@ -2,8 +2,8 @@
 <style>body{margin:0;display:flex;font:13px monospace}iframe{border:0;width:390px;height:844px;flex:none}pre{margin:8px;white-space:pre-wrap}</style>
 <iframe id="f"></iframe><div><button id="auto">自動テスト</button><pre id="out"></pre><pre id="log"></pre></div>
 <script>
-const f=document.getElementById('f'),$=i=>document.getElementById(i);
-f.onload=()=>{const w=f.contentWindow,D=w.__dbg,S=()=>w.eval('state');if(!D)return;
+window.onerror=m=>document.getElementById('log').textContent+='エラー '+m+'\n';const f=document.getElementById('f'),$=i=>document.getElementById(i);
+f.onload=()=>{const w=f.contentWindow,D=w.__dbg,d=f.contentDocument,S=()=>['title','skins','pause','over'].find(i=>!d.getElementById(i).classList.contains('hide'))||(d.getElementById('cnt').classList.contains('on')?'count':'play');if(!D)return;
   const snap=()=>{const s=D.st;return S()+(s?` lane${s.lane} ${s.grounded?'地面':'空中'} vy${s.vy.toFixed(1)} しゃがむ${s.slide.toFixed(2)}${s.stamp?' スタンプ':''}`:'')+` scroll${w.scrollY}`;};
   let b='',n=0;
   w.addEventListener('keydown',e=>{b=snap();},true);
