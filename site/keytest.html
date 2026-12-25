@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>キー操作の確認用（マージしない）</title>
+<style>body{margin:0;display:flex;font:13px monospace}iframe{border:0;width:390px;height:844px;flex:none}pre{margin:8px;white-space:pre-wrap}</style>
+<iframe id="f" src="/games/taiyaki-run/play/"></iframe><div><button id="auto">自動テスト</button><pre id="out"></pre><pre id="log"></pre></div>
+<script>
+const f=document.getElementById('f'),$=i=>document.getElementById(i);
+f.onload=()=>{const w=f.contentWindow,D=w.__dbg,S=()=>w.eval('state');
+  const snap=()=>{const s=D.st;return S()+(s?` lane${s.lane} ${s.grounded?'地面':'空中'} vy${s.vy.toFixed(1)} しゃがむ${s.slide.toFixed(2)}${s.stamp?' スタンプ':''}`:'')+` scroll${w.scrollY}`;};
+  let b='',n=0;
+  w.addEventListener('keydown',e=>{b=snap();},true);
+  w.addEventListener('keydown',e=>{$('log').textContent=`${++n} [${e.key}/${e.code}] 止めた:${e.defaultPrevented} ${b} → ${snap()}\n`+$('log').textContent;});
+  w.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')$('log').textContent=`クリック ${e.target.id} detail${e.detail}\n`+$('log').textContent;},true);
+  // 障害物を消し、曲がり角は自動で曲がる
+  setInterval(()=>{for(const s of D.segs){for(const o of s.obs)if(o.mesh)o.mesh.visible=false;s.obs=[];s.holes=[];s.rails=[];}
+    const s=D.st;if(s&&s.alive&&s.seg&&S()==='play'){const r=s.seg.len-s.d;if((s.seg.turn||s.seg.tee)&&r<8&&!s.queued)D.act(s.seg.turn===-1?'left':'right');}},30);
+  $('auto').onclick=()=>{if(S()!=='play'){D.start();setTimeout($('auto').onclick,600);return;}
+    const C=[['ArrowLeft','ArrowLeft','左'],['ArrowRight','ArrowRight','右'],['ArrowUp','ArrowUp','跳'],['ArrowDown','ArrowDown','屈'],[' ','Space','跳'],
+      ['a','KeyA','左'],['d','KeyD','右'],['w','KeyW','跳'],['s','KeyS','屈'],
+      ['A','KeyA','左'],['D','KeyD','右'],['W','KeyW','跳'],['S','KeyS','屈'],
+      ['Process','KeyA','左'],['Process','KeyD','右'],['Process','KeyW','跳'],['Process','KeyS','屈'],['Process','Space','跳'],['\u3000','Space','跳'],['ち','KeyA','左'],
+      ['s','KeyS','なし',{ctrlKey:true}],['a','KeyA','なし',{metaKey:true}],['d','KeyD','なし',{metaKey:true}],['w','KeyW','なし',{ctrlKey:true}],['q','KeyQ','なし']];
+    let o='',ng=0;const s=D.st;
+    for(const [key,code,want,m] of C){s.lane=0;s.grounded=true;s.vy=0;s.slide=0;s.queued=0;s.stamp=false;
+      const e=new w.KeyboardEvent('keydown',{key,code,bubbles:true,cancelable:true,...m});w.document.body.dispatchEvent(e);
+      const got=s.lane===-1?'左':s.lane===1?'右':!s.grounded?'跳':s.slide>0?'屈':'なし';const ok=got===want&&e.defaultPrevented===(want!=='なし');if(!ok)ng++;
+      o+=`${ok?'OK':'NG'} ${key}/${code}${m?' '+Object.keys(m):''} → ${got} 止めた:${e.defaultPrevented}\n`;s.y=s.y;}
+    s.lane=0;s.grounded=true;s.vy=0;s.slide=0;$('out').textContent=`NG ${ng} / ${C.length}\n`+o;};
+};
+</script></html>
