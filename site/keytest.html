@@ -10,7 +10,7 @@ f.onload=()=>{const w=f.contentWindow,D=w.__dbg,d=f.contentDocument,S=()=>['titl
   w.addEventListener('keydown',e=>{$('log').textContent=`${++n} [${e.key}/${e.code}] 止めた:${e.defaultPrevented} ${b} → ${snap()}\n`+$('log').textContent;});
   w.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')$('log').textContent=`クリック ${e.target.id} detail${e.detail}\n`+$('log').textContent;},true);
   // 障害物を消し、曲がり角は自動で曲がる
-  setInterval(()=>{for(const s of D.segs){for(const o of s.obs)if(o.mesh)o.mesh.visible=false;s.obs=[];s.holes=[];s.rails=[];}
+  if(!location.search)setInterval(()=>{for(const s of D.segs){for(const o of s.obs)if(o.mesh)o.mesh.visible=false;s.obs=[];s.holes=[];s.rails=[];}
     const s=D.st;if(s&&s.alive&&s.seg&&S()==='play'){const r=s.seg.len-s.d;if((s.seg.turn||s.seg.tee)&&r<8&&!s.queued)D.act(s.seg.turn===-1?'left':'right');}},30);
   $('auto').onclick=()=>{if(S()!=='play'){D.start();setTimeout($('auto').onclick,600);return;}
     const C=[['ArrowLeft','ArrowLeft','左'],['ArrowRight','ArrowRight','右'],['ArrowUp','ArrowUp','跳'],['ArrowDown','ArrowDown','屈'],[' ','Space','跳'],
