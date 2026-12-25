@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>キー操作の確認用（マージしない）</title>
 <style>body{margin:0;display:flex;font:13px monospace}iframe{border:0;width:390px;height:844px;flex:none}pre{margin:8px;white-space:pre-wrap}</style>
-<iframe id="f"></iframe><div><button id="auto">自動テスト</button><pre id="out"></pre><pre id="log"></pre></div>
+<iframe id="f"></iframe><div><button id="auto">自動テスト</button><button id="auto2">Shiftと終わりの画面</button><pre id="out"></pre><pre id="log"></pre></div>
 <script>
 window.onerror=m=>document.getElementById('log').textContent+='エラー '+m+'\n';const f=document.getElementById('f'),$=i=>document.getElementById(i);
 f.onload=()=>{const w=f.contentWindow,D=w.__dbg,d=f.contentDocument,S=()=>['title','skins','pause','over'].find(i=>!d.getElementById(i).classList.contains('hide'))||(d.getElementById('cnt').classList.contains('on')?'count':'play');if(!D)return;
@@ -10,7 +10,7 @@ f.onload=()=>{const w=f.contentWindow,D=w.__dbg,d=f.contentDocument,S=()=>['titl
   w.addEventListener('keydown',e=>{$('log').textContent=`${++n} [${e.key}/${e.code}] 止めた:${e.defaultPrevented} ${b} → ${snap()}\n`+$('log').textContent;});
   w.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')$('log').textContent=`クリック ${e.target.id} detail${e.detail}\n`+$('log').textContent;},true);
   // 障害物を消し、曲がり角は自動で曲がる
-  if(!location.search)setInterval(()=>{for(const s of D.segs){for(const o of s.obs)if(o.mesh)o.mesh.visible=false;s.obs=[];s.holes=[];s.rails=[];}
+  let clean=!location.search;setInterval(()=>{if(!clean)return;for(const s of D.segs){for(const o of s.obs)if(o.mesh)o.mesh.visible=false;s.obs=[];s.holes=[];s.rails=[];}
     const s=D.st;if(s&&s.alive&&s.seg&&S()==='play'){const r=s.seg.len-s.d;if((s.seg.turn||s.seg.tee)&&r<8&&!s.queued)D.act(s.seg.turn===-1?'left':'right');}},30);
   $('auto').onclick=()=>{if(S()!=='play'){D.start();setTimeout($('auto').onclick,600);return;}
     const C=[['ArrowLeft','ArrowLeft','左'],['ArrowRight','ArrowRight','右'],['ArrowUp','ArrowUp','跳'],['ArrowDown','ArrowDown','屈'],[' ','Space','跳'],
@@ -24,6 +24,22 @@ f.onload=()=>{const w=f.contentWindow,D=w.__dbg,d=f.contentDocument,S=()=>['titl
       const got=s.lane===-1?'左':s.lane===1?'右':!s.grounded?'跳':s.slide>0?'屈':'なし';const ok=got===want&&e.defaultPrevented===(want!=='なし');if(!ok)ng++;
       o+=`${ok?'OK':'NG'} ${key}/${code}${m?' '+Object.keys(m):''} → ${got} 止めた:${e.defaultPrevented}\n`;s.y=s.y;}
     s.lane=0;s.grounded=true;s.vy=0;s.slide=0;$('out').textContent=`NG ${ng} / ${C.length}\n`+o;};
+  $('auto2').onclick=async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o=[],T=(n,ok)=>{o.push((ok?'OK ':'NG ')+n);$('out').textContent=o.join('\n');};
+    const K=(t,key,code,m)=>w.document.body.dispatchEvent(new w.KeyboardEvent(t,{key,code,bubbles:true,cancelable:true,...m}));
+    if(S()!=='play'){D.start();await W(700);}
+    const s=()=>D.st;s().lane=0;
+    for(const c of ['ShiftLeft','ShiftRight']){K('keydown','Shift',c,{shiftKey:true});T(c+' 押した',s().slide>0);await W(1500);T(c+' 1.5秒押しっぱなしでしゃがみ続ける',s().slide>0);K('keyup','Shift',c);await W(250);T(c+' 離すと立つ',s().slide<=0);}
+    K('keydown','Shift','ShiftLeft',{shiftKey:true});K('keydown','A','KeyA',{shiftKey:true});T('Shift+A 左',s().lane===-1&&s().slide>0);K('keydown','ArrowRight','ArrowRight',{shiftKey:true});T('Shift+→ 右',s().lane===0);
+    K('keydown',' ','Space',{shiftKey:true});T('Shift+スペース ジャンプ',!s().grounded&&s().slide<=0);await W(1200);T('着地したらまたしゃがむ',s().grounded&&s().slide>0);
+    w.dispatchEvent(new w.Event('blur'));await W(250);T('別のウィンドウへ移ると立つ',s().slide<=0);
+    K('keydown','Shift','ShiftLeft',{shiftKey:true});K('keydown','d','KeyD',{shiftKey:false});await W(900);T('離したのを見のがしても次のキーで直る',s().slide<=0);s().lane=0;
+    K('keydown','Shift','ShiftLeft',{shiftKey:true,metaKey:true});T('Cmd+Shift は何もしない',s().slide<=0);
+    for(const [k,c] of [['s','KeyS'],['ArrowDown','ArrowDown']]){K('keydown',k,c);const a=s().slide;await W(400);const b=s().slide;await W(600);T(c+' 1回で0.75秒しゃがむ',a===.75&&b>0&&s().slide<=0);}
+    K('keydown','Shift','ShiftLeft',{shiftKey:true});K('keydown','P','KeyP',{shiftKey:true});T('Shiftを押したままPで一時停止',S()==='pause');K('keydown',' ','Space');T('一時停止でスペースは何もしない',S()==='pause');K('keydown','p','KeyP');K('keyup','Shift','ShiftLeft');await W(3600);T('再開',S()==='play');
+    clean=false;s().queued=0;s().d=s().seg.len-1;let t=0;while(S()!=='over'&&t++<200){K('keydown',' ','Space');await W(30);}T('終わりの画面が出た（スペース連打中）',S()==='over');
+    for(let i=0;i<4;i++){K('keydown',' ','Space');await W(120);}T('出た直後の連打では始まらない',S()==='over');await W(600);
+    K('keydown',' ','Space',{repeat:true});T('押しっぱなしでは始まらない',S()==='over');K('keydown',' ','Space',{metaKey:true});T('Cmd+スペースでは始まらない',S()==='over');K('keydown','w','KeyW');T('Wでは始まらない',S()==='over');
+    K('keydown',' ','Space');T('スペースでもういちど',S()==='count'&&D.st.alive&&D.st.dist<1);o.push('NG '+o.filter(x=>x.startsWith('NG')).length+' / '+o.length);$('out').textContent=o.join('\n')+'\n完了';};
 };
 // 3Dの描画が使えないブラウザでも動くように、描画だけ空にして読みこむ
 fetch('/games/taiyaki-run/play/').then(r=>r.text()).then(t=>{const i=t.indexOf('three.min.js'),j=t.indexOf('</scr'+'ipt>',i)+9;
