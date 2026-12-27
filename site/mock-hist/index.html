@@ -4,7 +4,7 @@
 // 確認用（案の画像を撮るためだけ。マージしない）
 var q=new URLSearchParams(location.search),M=q.get('m')||'C07',V=+q.get('v')||0;
 var BAC='pbbpppbbtbbpbpptbbbb';
-var GZ=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,26,29];
+var GZ=[7,23,0,18,12,5,31,10,14,26,3,9,28,33,20,35,19,1,24];
 var RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 var col=function(n){return n===0?'g':RED.has(n)?'r':'k'};
 var hist=M==='C07'?BAC:GZ.join(',');
@@ -13,24 +13,26 @@ f.src='/games/taiyaki-island/play/index.html?m='+M+'&anko=3000&hist='+encodeURIC
 f.onload=function(){var t=setInterval(function(){var d=f.contentDocument;var mc=d&&d.querySelector('.machine.'+M.toLowerCase());if(!mc)return;clearInterval(t);setTimeout(function(){apply(d,mc)},300)},100)};
 var CSS=`
 .mk{width:100%;display:flex;flex-direction:column;gap:6px;flex:none}
+.c07 .mk{margin-top:auto}.c07 .bpick{margin-top:6px}
 .mk .bar{display:flex;height:28px;border-radius:9px;overflow:hidden;box-shadow:0 2px 0 #0006}
 .mk .bar b{display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One";font-weight:400;font-size:15px;color:#fff;min-width:28px;text-shadow:0 1px 1px #0008}
 .mk .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;justify-items:center}
 .mk .dots i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Dela Gothic One";font-size:11px;color:#fff;box-shadow:inset 0 -2px 0 #0004}
 .mk i.last{outline:3px solid #ffd23f;outline-offset:1px}
 .mk .p{background:#2a7ad8}.mk .b,.mk .r{background:#e8304a}.mk .t,.mk .g{background:#2fa86c}.mk .k{background:#1a1a22;box-shadow:inset 0 0 0 1.5px #8a8a9a}
-.mk .runs{display:flex;align-items:flex-end;justify-content:center;gap:5px;padding:4px 6px;background:#0003;border-radius:10px}
+.mk .runs{display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:6px 6px;min-height:40px;background:#0003;border-radius:10px}
 .mk .run{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;padding:3px 2px;border-radius:8px}
-.mk .run i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Dela Gothic One";font-size:10px;color:#fff}
-.mk .run em{font-style:normal;font-family:"Dela Gothic One";font-size:14px;color:#fff;line-height:1;margin-bottom:2px}
+.mk .run i{position:relative;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Dela Gothic One";font-size:10px;color:#fff}
+.mk .run i u{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#2fa86c;box-shadow:0 0 0 2px #0a3a22;text-decoration:none;font-size:8px;display:flex;align-items:center;justify-content:center}
+.mk .run em{font-style:normal;font-family:"Dela Gothic One";font-size:18px;color:#fff;line-height:1;margin-bottom:2px}
 .mk .run.last{outline:3px solid #ffd23f}
-.mk .lanes{position:relative;display:grid;grid-template-columns:30px 1fr;row-gap:0;border-radius:10px;overflow:hidden}
-.mk .lane{display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:center;justify-items:center;height:30px}
+.mk .lanes{position:relative;display:grid;grid-template-columns:34px 1fr;row-gap:0;border-radius:10px;overflow:hidden}
+.mk .lane{display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:center;justify-items:center;height:36px}
 .mk .lane i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Dela Gothic One";font-size:9px;color:#fff}
-.mk .cnt{display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One";font-size:16px;color:#fff;height:30px}
-.mk .ties{position:absolute;left:30px;right:0;top:21px;display:grid;grid-template-columns:repeat(var(--n),1fr);justify-items:center;pointer-events:none}
+.mk .cnt{display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One";font-size:18px;color:#fff;height:36px}
+.mk .ties{position:absolute;left:34px;right:0;top:27px;display:grid;grid-template-columns:repeat(var(--n),1fr);justify-items:center;pointer-events:none}
 .mk .ties i{width:18px;height:18px;border-radius:50%}
-.mk .nowcol{position:absolute;top:0;bottom:0;right:0;width:calc((100% - 30px)/var(--n));outline:3px solid #ffd23f;outline-offset:-3px;border-radius:8px}
+.mk .nowcol{position:absolute;top:0;bottom:0;right:0;width:calc((100% - 34px)/var(--n));outline:3px solid #ffd23f;outline-offset:-3px;border-radius:8px}
 `;
 function apply(d,mc){
   if(!V) return;
@@ -47,16 +49,17 @@ function apply(d,mc){
       +'<div class="dots">'+res.map(function(k,i){return '<i class="'+k+(i===res.length-1?' last':'')+'">'+lab(i)+'</i>'}).join('')+'</div>';
   }
   if(V===2){
-    var runs=[];res.forEach(function(k,i){var r=runs[runs.length-1]; if(r&&r.k===k) r.a.push(i); else runs.push({k:k,a:[i]})});
-    el.innerHTML='<div class="runs">'+runs.map(function(r,j){return '<div class="run'+(j===runs.length-1?' last':'')+'">'+r.a.map(function(i){return '<i class="'+r.k+'">'+lab(i)+'</i>'}).join('')+'<em>'+r.a.length+'</em></div>'}).join('')+'</div>';
+    var runs=[],tie={};res.forEach(function(k,i){var r=runs[runs.length-1]; if(k==='t'&&r){var li=r.a[r.a.length-1]; tie[li]=(tie[li]||0)+1; return;} if(r&&r.k===k) r.a.push(i); else runs.push({k:k,a:[i]})});
+    el.innerHTML='<div class="runs">'+runs.map(function(r,j){var L=j===runs.length-1;return '<div class="run'+(L?' last':'')+'">'+r.a.map(function(i){return '<i class="'+r.k+'">'+lab(i)+(tie[i]?'<u>'+(tie[i]>1?tie[i]:'')+'</u>':'')+'</i>'}).join('')+(L?'<em>'+r.a.length+'</em>':'')+'</div>'}).join('')+'</div>';
   }
   if(V===3){
+    var off=Math.max(0,res.length-15); res=res.slice(off); var lab0=lab; lab=function(i){return lab0(i+off)}; keys.forEach(function(k){cnt[k]=res.filter(function(x){return x===k}).length});
     var N=res.length, top=keys[0], bot=keys[1], z=keys[2];
     var lane=function(k){return '<div class="lane" style="--n:'+N+';background:'+(k==='p'?'#2a7ad855':k==='k'?'#00000066':'#e8304a55')+'">'+res.map(function(x,i){return x===k?'<i class="'+x+'">'+lab(i)+'</i>':'<span></span>'}).join('')+'</div>'};
     el.innerHTML='<div class="lanes" style="--n:'+N+'"><div class="cnt '+top+'">'+cnt[top]+'</div>'+lane(top)+'<div class="cnt '+bot+'">'+cnt[bot]+'</div>'+lane(bot)
       +'<div class="ties" style="--n:'+N+'">'+res.map(function(x,i){return x===z?'<i class="'+z+'"></i>':'<span></span>'}).join('')+'</div><div class="nowcol" style="--n:'+N+'"></div></div>';
   }
   if(M==='C07'){ mc.querySelector('[data-bp]').before(el); }
-  else { var pk=mc.querySelector('.picks'); pk.after(el); var wb=mc.querySelector('.wheelBox'); wb.style.width='min(78cqw,calc(100cqh - 182px - '+(V===1?66:V===2?118:70)+'px))'; }
+  else { var pk=mc.querySelector('.picks'); pk.after(el); var wb=mc.querySelector('.wheelBox'); wb.style.width='min(78cqw,calc(100cqh - 182px - '+(V===1?66:V===2?130:80)+'px))'; }
 }
 </script></body></html>
