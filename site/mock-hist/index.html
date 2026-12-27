@@ -26,13 +26,16 @@ var CSS=`
 .mk .run i u{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#2fa86c;box-shadow:0 0 0 2px #0a3a22;text-decoration:none;font-size:8px;display:flex;align-items:center;justify-content:center}
 .mk .run em{font-style:normal;font-family:"Dela Gothic One";font-size:18px;color:#fff;line-height:1;margin-bottom:2px}
 .mk .run.last{outline:3px solid #ffd23f}
-.mk .lanes{position:relative;display:grid;grid-template-columns:34px 1fr;row-gap:0;border-radius:10px;overflow:hidden}
+.mk .lanes{position:relative;display:grid;grid-template-columns:1fr;row-gap:0;border-radius:10px;overflow:hidden}
 .mk .lane{display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:center;justify-items:center;height:36px}
-.mk .lane i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Dela Gothic One";font-size:9px;color:#fff}
+.mk .lane i{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Dela Gothic One";font-size:9px;color:#fff}
 .mk .cnt{display:flex;align-items:center;justify-content:center;font-family:"Dela Gothic One";font-size:18px;color:#fff;height:36px}
-.mk .ties{position:absolute;left:34px;right:0;top:27px;display:grid;grid-template-columns:repeat(var(--n),1fr);justify-items:center;pointer-events:none}
+.mk .ties{position:absolute;left:0;right:0;top:27px;display:grid;grid-template-columns:repeat(var(--n),1fr);justify-items:center;pointer-events:none}
 .mk .ties i{width:18px;height:18px;border-radius:50%}
 .mk .nowcol{position:absolute;top:0;bottom:0;right:0;width:calc((100% - 34px)/var(--n));outline:3px solid #ffd23f;outline-offset:-3px;border-radius:8px}
+
+.bdg{position:absolute;top:-9px;right:-3px;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:11px;background:#fff8ea;color:#3a1a00;font-family:"Dela Gothic One";font-size:13px;line-height:22px;text-align:center;box-shadow:0 2px 0 #0006}
+.mk .lane i.last,.mk .ties i.last{outline:3px solid #ffd23f;outline-offset:1px}
 `;
 function apply(d,mc){
   if(!V) return;
@@ -53,11 +56,13 @@ function apply(d,mc){
     el.innerHTML='<div class="runs">'+runs.map(function(r,j){var L=j===runs.length-1;return '<div class="run'+(L?' last':'')+'">'+r.a.map(function(i){return '<i class="'+r.k+'">'+lab(i)+(tie[i]?'<u>'+(tie[i]>1?tie[i]:'')+'</u>':'')+'</i>'}).join('')+(L?'<em>'+r.a.length+'</em>':'')+'</div>'}).join('')+'</div>';
   }
   if(V===3){
-    var off=Math.max(0,res.length-15); res=res.slice(off); var lab0=lab; lab=function(i){return lab0(i+off)}; keys.forEach(function(k){cnt[k]=res.filter(function(x){return x===k}).length});
+    var off=Math.max(0,res.length-16); res=res.slice(off); var lab0=lab; lab=function(i){return lab0(i+off)}; keys.forEach(function(k){cnt[k]=res.filter(function(x){return x===k}).length});
     var N=res.length, top=keys[0], bot=keys[1], z=keys[2];
-    var lane=function(k){return '<div class="lane" style="--n:'+N+';background:'+(k==='p'?'#2a7ad855':k==='k'?'#00000066':'#e8304a55')+'">'+res.map(function(x,i){return x===k?'<i class="'+x+'">'+lab(i)+'</i>':'<span></span>'}).join('')+'</div>'};
-    el.innerHTML='<div class="lanes" style="--n:'+N+'"><div class="cnt '+top+'">'+cnt[top]+'</div>'+lane(top)+'<div class="cnt '+bot+'">'+cnt[bot]+'</div>'+lane(bot)
-      +'<div class="ties" style="--n:'+N+'">'+res.map(function(x,i){return x===z?'<i class="'+z+'"></i>':'<span></span>'}).join('')+'</div><div class="nowcol" style="--n:'+N+'"></div></div>';
+    var lane=function(k){return '<div class="lane" style="--n:'+N+';background:'+(k==='p'?'#2a7ad855':k==='k'?'#00000066':'#e8304a55')+'">'+res.map(function(x,i){return x===k?'<i class="'+x+(i===N-1?' last':'')+'">'+lab(i)+'</i>':'<span></span>'}).join('')+'</div>'};
+    el.innerHTML='<div class="lanes" style="--n:'+N+'">'+lane(top)+lane(bot)
+      +'<div class="ties" style="--n:'+N+'">'+res.map(function(x,i){return x===z?'<i class="'+z+(i===N-1?' last':'')+'">'+lab(i)+'</i>':'<span></span>'}).join('')+'</div></div>';
+    var btns=M==='C07'?mc.querySelectorAll('[data-bp] button'):mc.querySelectorAll('.picks button');
+    keys.forEach(function(k,j){ var b=btns[j]; if(!b||(M!=='C07'&&j>1)) return; b.style.position='relative'; b.style.overflow='visible'; var g=d.createElement('span'); g.className='bdg'; g.textContent=cnt[k]; b.appendChild(g); });
   }
   if(M==='C07'){ mc.querySelector('[data-bp]').before(el); }
   else { var pk=mc.querySelector('.picks'); pk.after(el); var wb=mc.querySelector('.wheelBox'); wb.style.width='min(78cqw,calc(100cqh - 182px - '+(V===1?66:V===2?130:80)+'px))'; }
