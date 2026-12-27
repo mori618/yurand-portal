@@ -65,6 +65,6 @@ function apply(d,mc){
     keys.forEach(function(k,j){ var b=btns[j]; if(!b||(M!=='C07'&&j>1)) return; b.style.position='relative'; b.style.overflow='visible'; var g=d.createElement('span'); g.className='bdg'; g.textContent=cnt[k]; b.appendChild(g); });
   }
   if(M==='C07'){ mc.querySelector('[data-bp]').before(el); }
-  else { var pk=mc.querySelector('.picks'); pk.after(el); var wb=mc.querySelector('.wheelBox'); wb.style.width='min(78cqw,calc(100cqh - 182px - '+(V===1?66:V===2?130:80)+'px))'; }
+  else { var pk=mc.querySelector('.picks'); pk.after(el); var wb=mc.querySelector('.wheelBox'); wb.style.width='min(78cqw,calc(100cqh - 182px - '+(V===1?0:V===2?20:0)+'px))'; }
 }
 </script></body></html>
