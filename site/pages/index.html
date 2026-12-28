@@ -1,121 +1,58 @@
-<!--meta {"title": "yurand｜個人制作のブラウザゲームとツール", "raw_title": true, "description": "個人で作ったブラウザゲームと便利ツールを公開しているサイトです。パズル×ローグライク、読み合いバトル、育成型の釣りゲームなど、インストール不要・課金なしで遊べます。", "og_type": "website", "priority": "1.0"} -->
-<section class="hero wrap">
-    <div class="hero-grid">
-        <div>
-            <p class="eyebrow">BROWSER GAMES &amp; TOOLS</p>
-            <h1>ブラウザでそのまま遊べる、<br><span class="hl">個人制作</span>のゲーム置き場。</h1>
-            <p class="lead">yurand は、自分で企画して作ったブラウザゲームとツールを置いているサイトです。インストールも会員登録もいらず、課金要素もありません。スマートフォンでもパソコンでも遊べます。各ゲームには、遊び方やルールのくわしい解説ページを用意しています。</p>
-            <div class="btn-row" style="margin-top:26px">
-                <a class="btn btn-play" href="/games/">ゲームを選ぶ</a>
-                <a class="btn btn-sub" href="/about/">このサイトについて</a>
-            </div>
-        </div>
-        <div class="hero-art" data-img="/assets/img/hero/top.png" role="img" aria-label="ゲームセンターのイラスト"></div>
-    </div>
+<!--meta {"title": "yurand｜個人制作のブラウザゲームとツール", "raw_title": true, "description": "個人で作ったブラウザゲームと便利ツールを公開しているサイトです。パズル×ローグライク、読み合いバトル、育成型の釣りゲームなど、インストール不要・課金なしで遊べます。", "layout": "top", "og_type": "website", "priority": "1.0"} -->
+<section class="stage"><div class="pin">
+<h1>ブラウザで遊べる個人制作のゲーム</h1>
+<!-- ゲームを足すとき: <li> を1つ足し、絵を site/assets/top/img/ に ID.webp（640x960）と i-ID.webp（112x112）で置く。世界の絵は site/assets/top/top.js の WORLDS -->
+<ul class="games">
+<li data-id="taiyaki-match" data-color="#6b2a5e" data-name="たい焼きならべ" style="--c:#6b2a5e">
+<a class="shot" href="/games/taiyaki-match/play/" aria-label="たい焼きならべであそぶ" draggable="false"><img src="/assets/top/img/taiyaki-match.webp" alt="" width="640" height="960" draggable="false"></a>
+<div class="tx"><h2>たい焼きならべ</h2><p>3つならべて消す、90秒のパズル</p><div class="go"><a class="play" href="/games/taiyaki-match/play/">あそぶ</a><a class="how" href="/games/taiyaki-match/">遊び方</a></div></div>
+</li>
+<li data-id="ggdemon" data-color="#b8401c" data-name="たい焼きバトル" style="--c:#b8401c">
+<a class="shot" href="/games/ggdemon/play/" aria-label="たい焼きバトルであそぶ" draggable="false"><img src="/assets/top/img/ggdemon.webp" alt="" width="640" height="960" draggable="false"></a>
+<div class="tx"><h2>たい焼きバトル</h2><p>行動を出し合う、読み合いの対戦</p><div class="go"><a class="play" href="/games/ggdemon/play/">あそぶ</a><a class="how" href="/games/ggdemon/">遊び方</a></div></div>
+</li>
+<li data-id="taiyaki-run" data-color="#c25a08" data-name="たい焼きラン" style="--c:#c25a08">
+<a class="shot" href="/games/taiyaki-run/play/" aria-label="たい焼きランであそぶ" draggable="false"><img src="/assets/top/img/taiyaki-run.webp" alt="" width="640" height="960" draggable="false"></a>
+<div class="tx"><h2>たい焼きラン</h2><p>3本のレーンを走り続けるランゲーム</p><div class="go"><a class="play" href="/games/taiyaki-run/play/">あそぶ</a><a class="how" href="/games/taiyaki-run/">遊び方</a></div></div>
+</li>
+<li data-id="taiyaki-slide" data-color="#1467b8" data-name="たい焼きすべり" style="--c:#1467b8">
+<a class="shot" href="/games/taiyaki-slide/play/" aria-label="たい焼きすべりであそぶ" draggable="false"><img src="/assets/top/img/taiyaki-slide.webp" alt="" width="640" height="960" loading="lazy" draggable="false"></a>
+<div class="tx"><h2>たい焼きすべり</h2><p>波の上をどこまで滑れるか</p><div class="go"><a class="play" href="/games/taiyaki-slide/play/">あそぶ</a><a class="how" href="/games/taiyaki-slide/">遊び方</a></div></div>
+</li>
+<li data-id="fishing" data-color="#0a7ba6" data-name="フィッシング・/エボリューション" style="--c:#0a7ba6">
+<a class="shot" href="/games/fishing/play/" aria-label="フィッシング・エボリューションであそぶ" draggable="false"><img src="/assets/top/img/fishing.webp" alt="" width="640" height="960" loading="lazy" draggable="false"></a>
+<div class="tx"><h2>フィッシング・エボリューション</h2><p>タップだけで遊べる釣りゲーム</p><div class="go"><a class="play" href="/games/fishing/play/">あそぶ</a><a class="how" href="/games/fishing/">遊び方</a></div></div>
+</li>
+<li data-id="swing-jump" data-color="#2a7d38" data-name="スウィングジャンプ" style="--c:#2a7d38">
+<a class="shot" href="/games/swing-jump/play/" aria-label="スウィングジャンプであそぶ" draggable="false"><img src="/assets/top/img/swing-jump.webp" alt="" width="640" height="960" loading="lazy" draggable="false"></a>
+<div class="tx"><h2>スウィングジャンプ</h2><p>ブランコをこいで、遠くへ飛ぶ</p><div class="go"><a class="play" href="/games/swing-jump/play/">あそぶ</a><a class="how" href="/games/swing-jump/">遊び方</a></div></div>
+</li>
+<li data-id="taiyaki-slot" data-color="#a3142f" data-name="たい焼きスロット" style="--c:#a3142f">
+<a class="shot" href="/games/taiyaki-slot/play/" aria-label="たい焼きスロットであそぶ" draggable="false"><img src="/assets/top/img/taiyaki-slot.webp" alt="" width="640" height="960" loading="lazy" draggable="false"></a>
+<div class="tx"><h2>たい焼きスロット</h2><p>たい焼きだらけの3リール</p><div class="go"><a class="play" href="/games/taiyaki-slot/play/">あそぶ</a><a class="how" href="/games/taiyaki-slot/">遊び方</a></div></div>
+</li>
+<li data-id="taiyaki-slot2" data-color="#0c6a47" data-name="たい焼きスロット2" style="--c:#0c6a47">
+<a class="shot" href="/games/taiyaki-slot2/play/" aria-label="たい焼きスロット2であそぶ" draggable="false"><img src="/assets/top/img/taiyaki-slot2.webp" alt="" width="640" height="960" loading="lazy" draggable="false"></a>
+<div class="tx"><h2>たい焼きスロット2</h2><p>リールの中身が変わるスロット</p><div class="go"><a class="play" href="/games/taiyaki-slot2/play/">あそぶ</a><a class="how" href="/games/taiyaki-slot2/">遊び方</a></div></div>
+</li>
+<li data-id="puzzle-rogue" data-color="#4217a6" data-name="Puzzle Rogue" style="--c:#4217a6">
+<a class="shot" href="/games/puzzle-rogue/play/" aria-label="Puzzle Rogueであそぶ" draggable="false"><img src="/assets/top/img/puzzle-rogue.webp" alt="" width="640" height="960" loading="lazy" draggable="false"></a>
+<div class="tx"><h2>Puzzle Rogue</h2><p>コンボとトークンで進むパズル</p><div class="go"><a class="play" href="/games/puzzle-rogue/play/">あそぶ</a><a class="how" href="/games/puzzle-rogue/">遊び方</a></div></div>
+</li>
+</ul>
+</div></section>
+
+<div class="sheet">
+<section>
+<h2>ツール</h2>
+<a class="row" href="/nickname/"><div><h3>ポケモンニックネームの種</h3><p>タイプや雰囲気から、ニックネームのヒントになる言葉を出します。</p></div><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a>
 </section>
-
-<section class="section wrap">
-    <div class="section-head">
-        <h2 class="sign"><span class="sign-icon" style="--c: var(--yellow)" data-img="/assets/img/icons/games.png"></span>ゲーム</h2>
-        <a class="link-more" href="/games/">すべて見る</a>
-    </div>
-    <div class="cards">
-        <a class="card c-puzzle" href="/games/puzzle-rogue/">
-            <div class="card-art" data-img="/assets/img/games/puzzle-rogue.webp"><span class="art-label">PUZZLE<br>ROGUE</span></div>
-            <div class="card-body">
-                <h3>Puzzle Rogue</h3>
-                <p>ドロップを動かしてコンボを組み、ショップで集めたトークンでビルドを育てるパズル×ローグライク。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">パズル</span><span class="tag">ローグライク</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-battle" href="/games/ggdemon/">
-            <div class="card-art" data-img="/assets/img/games/ggdemon.webp"><span class="art-label">BATTLE<br>CHARGE</span></div>
-            <div class="card-body">
-                <h3>たい焼きバトル</h3>
-                <p>チャージ・攻撃・防御を同時に出し合う読み合いバトル。たいやきタワーとオンライン対戦つき。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">対戦</span><span class="tag">読み合い</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-fishing" href="/games/fishing/">
-            <div class="card-art" data-img="/assets/img/games/fishing.webp"><span class="art-label">FISHING<br>EVOLUTION</span></div>
-            <div class="card-body">
-                <h3>フィッシング・エボリューション</h3>
-                <p>タップだけで遊べる成長型の釣りゲーム。魚のほかに妖怪やお宝まで釣れ、時間帯と天気で釣れるものが変わります。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">釣り</span><span class="tag">育成</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-swing" href="/games/swing-jump/">
-            <div class="card-art" data-img="/assets/img/games/swing-jump.webp"><span class="art-label">SWING<br>JUMP</span></div>
-            <div class="card-body">
-                <h3>スウィングジャンプ</h3>
-                <p>ブランコをこいで、ちょうどいい角度で飛び出して飛距離を競うカジュアルゲーム。公園から宇宙まで飛べるか。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">アクション</span><span class="tag">カジュアル</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-taiyaki" href="/games/taiyaki-slot/">
-            <div class="card-art" data-img="/assets/img/games/taiyaki-slot.webp"><span class="art-label">TAIYAKI<br>SLOT</span></div>
-            <div class="card-body">
-                <h3>たい焼きスロット</h3>
-                <p>たい焼きだらけの3リールスロット。焼き直しやもうひと焼きで、勝負するかどうかを自分で決められます。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">スロット</span><span class="tag">カジュアル</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-taiyaki2" href="/games/taiyaki-slot2/">
-            <div class="card-art" data-img="/assets/img/games/taiyaki-slot2.webp"><span class="art-label">TAIYAKI<br>SLOT 2</span></div>
-            <div class="card-body">
-                <h3>たい焼きスロット2</h3>
-                <p>たい焼きスロットの続編。ほかほかスロットとひえひえスロットで、リールの中身ががらりと変わります。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">スロット</span><span class="tag">カジュアル</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-taiyakislide" href="/games/taiyaki-slide/">
-            <div class="card-art" data-img="/assets/img/games/taiyaki-slide.webp"><span class="art-label">TAIYAKI<br>SLIDE</span></div>
-            <div class="card-body">
-                <h3>たい焼きすべり</h3>
-                <p>波の上をたい焼きが滑っていく距離チャレンジ。押すと重くなる操作だけで、どこまで行けるか。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">アクション</span><span class="tag">カジュアル</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-taiyakirun" href="/games/taiyaki-run/">
-            <div class="card-art" data-img="/assets/img/games/taiyaki-run.webp"><span class="art-label">TAIYAKI<br>RUN</span></div>
-            <div class="card-body">
-                <h3>たい焼きラン</h3>
-                <p>たい焼きが3本のレーンを走り続けるランゲーム。あんこ200個でフィーバー。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">アクション</span><span class="tag">カジュアル</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-        <a class="card c-taiyakimatch" href="/games/taiyaki-match/">
-            <div class="card-art" data-img="/assets/img/games/taiyaki-match.webp"><span class="art-label">TAIYAKI<br>MATCH</span></div>
-            <div class="card-body">
-                <h3>たい焼きならべ</h3>
-                <p>同じたい焼きを3つならべて消すパズル。90秒の記録をランキングで競えます。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">パズル</span><span class="tag">カジュアル</span></div><span class="card-play">PLAY</span></div>
-            </div>
-        </a>
-    </div>
-</section>
-
-<section class="section wrap">
-    <div class="section-head">
-        <h2 class="sign"><span class="sign-icon" style="--c: var(--cyan)" data-img="/assets/img/icons/tools.png"></span>ツール</h2>
-    </div>
-    <div class="cards">
-        <a class="card c-tool" href="/nickname/">
-            <div class="card-art" data-img="/assets/img/tools/nickname.webp"><span class="art-label">NICKNAME<br>SEED</span></div>
-            <div class="card-body">
-                <h3>ポケモンニックネームの種</h3>
-                <p>タイプや雰囲気を選ぶと、ニックネームのヒントになる言葉を外国語・和風・神話などから提案するツール。</p>
-                <div class="card-foot"><div class="tags"><span class="tag">ツール</span><span class="tag">名前づけ</span></div><span class="card-play">OPEN</span></div>
-            </div>
-        </a>
-    </div>
-</section>
-
-{{latest_posts}}
-
-<section class="section narrow prose">
-    <h2>このサイトについて</h2>
+{{latest_rows}}
+<section class="about">
+<h2>このサイトについて</h2>
+<p>yurand は、自分で企画して作ったブラウザゲームとツールを置いているサイトです。インストールも会員登録もいらず、課金要素もありません。スマートフォンでもパソコンでも遊べます。各ゲームには、遊び方やルールのくわしい解説ページを用意しています。</p>
     <p>yurand で公開しているゲームは、どれも「短い時間でも遊べて、続けるほど奥が深くなる」ことを目標に作っています。たとえば Puzzle Rogue は1回のパズル操作は数秒ですが、ショップでどのトークンを選ぶかで毎回ちがう展開になります。たい焼きバトルはルールこそ3つの行動を出し合うだけですが、キャラクターごとの数値の差で読み合いの中身が大きく変わります。</p>
     <p>ゲームはすべてブラウザ上で動き、セーブデータは遊んでいる端末のブラウザに保存されます。たい焼きバトルのオンライン対戦を除き、サーバーにプレイ内容を送ることはありません。</p>
     <p>各ゲームの紹介ページでは、基本ルール、操作方法、知っておくと有利になるポイント、作るときに工夫したところをまとめています。初めて遊ぶ前の確認や、行き詰まったときの参考にしてください。ゲームは更新を続けているため、内容が変わることがあります。</p>
 </section>
+</div>
