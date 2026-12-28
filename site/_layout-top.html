@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="{{canonical}}">
+    <meta property="og:type" content="{{og_type}}">
+    <meta property="og:url" content="{{canonical}}">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:site_name" content="yurand">
+    <meta property="og:image" content="{{og_image}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1d1730">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/top/top.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223576768449365" crossorigin="anonymous"></script>
+</head>
+<body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="top">
+        <a class="logo" href="/" aria-label="yurand トップ">yurand<b>.</b></a>
+        <nav aria-label="メインメニュー">
+            <a href="/games/">ゲーム</a>
+            <a href="/nickname/">ツール</a>
+            {{nav_blog_item}}
+            <a href="/about/">運営者情報</a>
+        </nav>
+    </header>
+
+    <main id="main">
+{{content}}
+    </main>
+
+    <footer>
+        <nav aria-label="サイト情報">
+            <a href="/games/">ゲーム一覧</a>
+            {{footer_blog_item}}
+            <a href="/about/">運営者情報</a>
+            <a href="/contact/">お問い合わせ</a>
+            <a href="/terms/">利用規約・免責事項</a>
+            <a href="/privacy/">プライバシーポリシー</a>
+        </nav>
+        <p>&copy; 2026 yurand</p>
+    </footer>
+    <script src="/assets/top/top.js"></script>
+</body>
+</html>

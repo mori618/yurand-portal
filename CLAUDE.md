@@ -6,6 +6,8 @@
 
 - デフォルトブランチ `gh-pages` が本番。ここにマージすると本番ビルドが走る
 - `site/pages/` 各ページの本文、`site/_layout.html` 共通のヘッダー・フッター、`site/assets/site.css` 共通スタイル
+- トップページだけは `site/_layout-top.html` と `site/assets/top/`（top.css、top.js、img/）を使う。横にすべらせても縦に送っても、たい焼きがゲームごとの世界を進む
+- ゲームを公開したらトップにも足す: `site/pages/index.html` に `<li>` を1つ、`site/assets/top/img/` に `ID.webp`（画面、640x960）と `i-ID.webp`（アイコン、112x112）。世界の絵は top.js の `WORLDS`（なければ行の色だけの世界になる）
 - `docs/blog-post-template.html` ブログ記事のひな形
 - ビルド: `python3 scripts/build.py`（ゲームも取得）、`python3 scripts/build.py --no-games`（ページだけ、確認用）。出力は `dist/`
 - ゲームは `scripts/build.py` の `GAMES` に並んだ各リポジトリ（puzzle-rogue、ggdemon、fishing、swing-jump、claude の taiyaki-slot・taiyaki-slot2・taiyaki-slide）を取得して `/games/<id>/play/` に置く。紹介ページは `site/pages/games/`

@@ -259,18 +259,22 @@ def blog_index(posts):
 """
 
 
-def latest_posts_section(posts):
+def latest_rows_section(posts):
+    """トップページの新着ブログ（1行ずつ）"""
     if not posts:
         return ""
-    cards = "\n".join(post_card(p) for p in posts[:3])
-    return f"""<section class="section wrap">
-    <div class="section-head">
-        <h2 class="sign"><span class="sign-icon" style="--c: var(--pink)" data-img="/assets/img/icons/blog.png"></span>新着ブログ</h2>
-        <a class="link-more" href="/blog/">すべて見る</a>
-    </div>
-    <div class="post-list">
-{cards}
-    </div>
+    arrow = '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>'
+    rows = "\n".join(
+        f'<li><a class="row" href="{p["path"]}"><div><time datetime="{p["date"]}">{p["date"].replace("-", ".")}</time>'
+        f'<h3>{esc(p["title"])}</h3></div>{arrow}</a></li>'
+        for p in posts[:3]
+    )
+    return f"""<section>
+<h2>新着ブログ</h2>
+<ul>
+{rows}
+</ul>
+<a class="more" href="/blog/">ブログをすべて見る</a>
 </section>"""
 
 
@@ -294,6 +298,7 @@ def render_pages():
     layout = (SITE / "_layout.html").read_text(encoding="utf-8")
     skin = '<link rel="stylesheet" href="/assets/skin.css">' if build_skin() else ""
     layout = layout.replace("{{skin_css}}", skin)
+    top_layout = (SITE / "_layout-top.html").read_text(encoding="utf-8")
     pages = []
     for src in sorted(PAGES.rglob("*.html")):
         text = src.read_text(encoding="utf-8")
@@ -314,11 +319,12 @@ def render_pages():
             posts.append(post)
     posts.sort(key=lambda p: p["date"], reverse=True)
 
-    if posts:
-        layout = layout.replace("{{nav_blog_item}}", '<a href="/blog/"{{nav_blog}}>ブログ</a>')
-        layout = layout.replace("{{footer_blog_item}}", '<a href="/blog/">ブログ</a>')
-    else:
-        layout = layout.replace("{{nav_blog_item}}", "").replace("{{footer_blog_item}}", "")
+    nav_blog = '<a href="/blog/"{{nav_blog}}>ブログ</a>' if posts else ""
+    footer_blog = '<a href="/blog/">ブログ</a>' if posts else ""
+    layout, top_layout = (
+        x.replace("{{nav_blog_item}}", nav_blog).replace("{{footer_blog_item}}", footer_blog)
+        for x in (layout, top_layout)
+    )
 
     urls = []
 
@@ -327,7 +333,7 @@ def render_pages():
         if path.endswith("/"):
             out = out / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(apply_slots(render(layout, meta, body, path)), encoding="utf-8")
+        out.write_text(apply_slots(render(top_layout if meta.get("layout") == "top" else layout, meta, body, path)), encoding="utf-8")
         if not meta.get("noindex"):
             urls.append((path, meta.get("priority", "0.6")))
 
@@ -342,7 +348,7 @@ def render_pages():
             newer = posts[i - 1] if i > 0 else None
             body = wrap_post(by_path[path], body, older, newer)
             meta = dict(meta, nav="blog", og_image=post_thumb(by_path[path]))
-        body = body.replace("{{latest_posts}}", latest_posts_section(posts))
+        body = body.replace("{{latest_rows}}", latest_rows_section(posts))
         emit(path, meta, body)
 
     if posts:
@@ -356,7 +362,7 @@ def render_pages():
 
 def copy_static():
     for item in SITE.iterdir():
-        if item.name in ("pages", "_layout.html"):
+        if item.name in ("pages", "_layout.html", "_layout-top.html"):
             continue
         dest = DIST / item.name
         if item.is_dir():
