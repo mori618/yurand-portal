@@ -1,0 +1,10 @@
+/* 案1 奥から飛んでくる */
+.p1.live .space{position:absolute;inset:0;perspective:900px;perspective-origin:50% 40%}
+.p1.live .world{position:absolute;inset:0;transform-style:preserve-3d}
+.p1.live .world>*{position:absolute;left:50%;top:var(--cy);will-change:transform,opacity}
+.p1.live .shot{width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2)}
+.p1.live .shot img{width:100%;height:100%;border-radius:30px;aspect-ratio:auto}
+.ch{font:400 40px/1 var(--disp);white-space:pre;pointer-events:none}
+.gate{width:170vw;height:150vh;margin:-75vh 0 0 -85vw;border:16px solid #fff;border-radius:80px;pointer-events:none}
+.fly{pointer-events:none}
+.p1.live .tx>div[aria-hidden]{visibility:hidden}

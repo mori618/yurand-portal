@@ -1,0 +1,21 @@
+/* 案2 メリーゴーラウンド */
+.p2.live .stage{height:calc(100svh + 32px);overflow:hidden}
+.p2.live .pin{height:100svh;position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.p2.live{--gap:0px!important}
+.p2.live .tx{bottom:82px}
+.p2 .ride{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p2.live .space{position:absolute;inset:0;perspective:1200px;perspective-origin:50% 30%}
+.p2.live .world{position:absolute;left:50%;top:var(--cy);transform-style:preserve-3d}
+.p2.live .world>*{position:absolute;will-change:transform}
+.p2.live .shot{width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);transform-style:preserve-3d;pointer-events:auto}
+.p2.live .shot img{width:100%;height:100%;aspect-ratio:auto;border-radius:22px;outline:5px solid #fff;outline-offset:-1px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.p2.live .shot::after{content:"";position:absolute;inset:-4px;border-radius:26px;background:var(--c);border:5px solid #fff;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rider{width:62px;margin:-52px 0 0 -31px;pointer-events:none}
+.p2 .word{overflow:hidden;padding:0 4px}
+.p2 .word span{transform:translateY(115%)}
+.p2 .on .word span{transform:none;transition:transform .5s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--k)*28ms)}
+.spin{position:absolute;z-index:6;left:50%;top:var(--sy);transform:translateX(-50%);height:44px;padding:0 20px;border:3px solid var(--ink);border-radius:24px;background:var(--yellow);color:var(--ink);font:900 15px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.spin:active{transform:translateX(-50%) scale(.95)}
+.p2 .word{padding:0 4px .12em}
+.p2.live .play{font-size:18px}
+@media(max-height:620px){.p2.live .tx p{display:none}.p2.live .go{margin-top:6px}.p2 .rider{width:48px;margin:-40px 0 0 -24px}}
