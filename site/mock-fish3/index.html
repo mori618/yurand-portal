@@ -58,7 +58,7 @@ function p1(){
     fish(400,250,330,70,0);fish(200,90,350,66,1);
     fish(100,300,450,90,1);fish(50,120,470,84,0);fish(100,210,545,92,0);
     add('<svg class="ov" viewBox="0 0 390 844"><path d="M195 600 Q 200 430 210 330" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" fill="none"/><ellipse cx="210" cy="330" rx="26" ry="9" fill="none" stroke="#fff" stroke-width="3"/></svg>');
-    add('<div class="a tag" style="left:242px;top:318px">25m</div>');
+    add('<div class="a tag" style="left:120px;top:318px">25m</div>');
     topBar(300); ctl(false,'投げる','長押しで遠くへ','離した所に落ちる。遠いほど大きい数字');
   }
   if(S===2){
@@ -97,14 +97,14 @@ function p2(){
   if(S===2){
     fish(800,110,230,76,0);fish(200,140,420,60,1);fish(50,110,520,46,0);
     add('<div class="a tf go2" style="left:268px;top:330px"><img src="'+IMG('t03')+'" style="width:92px;transform:rotate(20deg)"><b>2000</b></div>');
-    add('<svg class="ov" viewBox="0 0 390 844"><path d="M195 712 Q 220 500 262 338" stroke="#fff" stroke-width="3" fill="none"/><path d="M300 300 l 40 -30 m -40 30 l 10 -22 m -10 22 l 24 2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="268" cy="330" r="50" fill="none" stroke="#ffffff55" stroke-width="2"/></svg>');
+    add('<svg class="ov" viewBox="0 0 390 844"><path d="M195 712 Q 220 500 262 338" stroke="#fff" stroke-width="3" fill="none"/><path d="M318 300 L 352 272 M352 272 l -18 2 M352 272 l -4 17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="268" cy="330" r="50" fill="none" stroke="#ffffff55" stroke-width="2"/></svg>');
     add('<div class="a ctl"><div class="b" style="left:12px;top:14px;width:176px;height:72px;background:#4a2350;color:#fff;font-size:24px">◀ 左へ</div><div class="b" style="right:12px;top:14px;width:176px;height:72px;background:#ffb321;font-size:24px">右へ ▶</div><span class="how">あそびかた</span></div>');
     add('<div class="a hint" style="bottom:182px">逃げる向きと反対へ竿を倒す</div>');
     add('<div class="a" style="left:60px;right:60px;bottom:146px;height:14px;border-radius:7px;background:#3a2040;z-index:21"></div><div class="a" style="left:150px;width:90px;bottom:146px;height:14px;border-radius:7px;background:#7fe0a6;z-index:22"></div><div class="a" style="left:200px;width:6px;bottom:142px;height:22px;border-radius:3px;background:#ffd23f;z-index:23"></div>');
     topBar(300);
   }
   if(S===3){
-    fish(800,110,230,76,0);fish(200,140,420,60,1);
+    fish(800,110,230,76,0);
     add('<div class="a" style="left:50%;top:380px;transform:translateX(-50%);z-index:29"><img src="'+IMG('t03')+'" style="width:210px;filter:drop-shadow(0 6px 6px #0007)"></div>');
     add('<div class="a card" style="top:560px;padding:10px 12px 12px"><b>2000</b><small>岸に引き上げた</small><em>さいこう更新</em></div>');
     topBar(0);
@@ -122,7 +122,7 @@ function p3(){
   if(S===1){
     fish(50,90,300,110,0);fish(100,300,330,118,1);fish(800,170,210,74,0);fish(400,300,220,66,1);
     add('<svg class="ov" viewBox="0 0 390 844"><path d="M210 470 L 200 380" stroke="#fff" stroke-width="2"/><circle cx="200" cy="380" r="7" fill="#e8a060" stroke="#6d0a1e" stroke-width="2"/><path d="M150 380 l -18 0 m 0 0 l 8 -6 m -8 6 l 8 6 M250 380 l 18 0 m 0 0 l -8 -6 m 8 6 l -8 6" stroke="#fff" stroke-width="3" fill="none"/></svg>');
-    add('<div class="a ctl"><div class="b" style="left:12px;top:14px;width:100px;height:72px;background:#4a2350;color:#fff;font-size:22px">◀</div><div class="b go" style="left:122px;right:122px;top:14px;height:72px">待つ</div><div class="b" style="right:12px;top:14px;width:100px;height:72px;background:#4a2350;color:#fff;font-size:22px">▶</div><span class="how">あそびかた</span></div>');
+    add('<div class="a ctl"><div class="b add off" style="width:100px">+100<small>あんこ</small></div><div class="b" style="left:122px;top:14px;width:122px;height:72px;background:#ffb321;font-size:24px">◀ 誘う</div><div class="b" style="right:12px;top:14px;width:122px;height:72px;background:#ffb321;font-size:24px">誘う ▶</div><span class="how">あそびかた</span></div>');
     add('<div class="a hint">餌を左右に動かして、ほしい数字を寄せる</div>');
     topBar(300);
   }
@@ -138,7 +138,7 @@ function p3(){
   if(S===3){
     add('<div class="a" style="left:50%;top:210px;transform:translateX(-50%);z-index:29"><img src="'+IMG('t30')+'" style="width:250px;transform:rotate(-10deg);filter:drop-shadow(0 6px 6px #0007)"></div>');
     add('<div class="a card" style="top:470px"><b>800</b><small>図鑑に新しく登録</small><em>さいこう更新</em></div>');
-    add('<div class="a ctl"><div class="b" style="left:12px;top:14px;width:100px;height:72px;background:#4a2350;color:#fff;font-size:22px">◀</div><div class="b go" style="left:122px;right:122px;top:14px;height:72px">待つ</div><div class="b" style="right:12px;top:14px;width:100px;height:72px;background:#4a2350;color:#fff;font-size:22px">▶</div><span class="how">あそびかた</span></div>');
+    ctl(false,'投げる','','');
     topBar(0);
   }
 }
