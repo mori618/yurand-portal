@@ -27,19 +27,8 @@ BASE_URL = "https://yurand.com"
 # ゲームの取得元。type=vite は npm ci && npm run build して dist/ を使う。
 # type=static はリポジトリの中身をそのまま使う（exclude は公開しないもの）。
 GAMES = [
-    # puzzle-rogue は効果音のパスが "/sounds/..." の絶対パスなので、サブフォルダで動くよう置き換える
-    # （ゲーム側の src/constants/sounds.js を相対パスに直したら patch は不要）
-    {"id": "puzzle-rogue", "repo": "https://github.com/mori618/puzzle-rogue.git", "type": "vite",
-     "patch": {"glob": "assets/*.js", "replace": [['"/sounds/', '"./sounds/'], ["'/sounds/", "'./sounds/"], ["`/sounds/", "`./sounds/"]]}},
-    {"id": "ggdemon", "repo": "https://github.com/mori618/ggdemon.git", "type": "vite"},
-    {"id": "fishing", "repo": "https://github.com/mori618/fishing.git", "type": "static"},
-    {"id": "swing-jump", "repo": "https://github.com/mori618/swing-jump.git", "type": "static"},
-    # たい焼きスロットは mori618/claude リポジトリの taiyaki-slot フォルダにある（dir でフォルダを指定）
-    {"id": "taiyaki-slot", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot"},
-    {"id": "taiyaki-slot2", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slot2"},
-    {"id": "taiyaki-slide", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-slide"},
-    {"id": "taiyaki-run", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-run"},
-    {"id": "taiyaki-match", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "taiyaki-match"},
+    # 一時プレビュー（マージしない）: ハンムラビの試作（未公開）だけを入れる
+    {"id": "hammurabi", "repo": "https://github.com/mori618/claude.git", "type": "static", "dir": "hammurabi", "branch": "claude/hammurabi"},
 ]
 STATIC_EXCLUDE = {
     ".git", ".github", "node_modules", "tests", "tools", "game_data_csv",
@@ -392,7 +381,7 @@ def build_games():
         repo_dir = WORK / g["id"]
         if repo_dir.exists():
             shutil.rmtree(repo_dir)
-        run(["git", "clone", "--depth", "1", g["repo"], str(repo_dir)])
+        run(["git", "clone", "--depth", "1"] + (["--branch", g["branch"]] if g.get("branch") else []) + [g["repo"], str(repo_dir)])
         dest = DIST / "games" / g["id"] / "play"
         # dir があれば、リポジトリの中のそのフォルダをゲームとして使う
         src_dir = repo_dir / g["dir"] if g.get("dir") else repo_dir
