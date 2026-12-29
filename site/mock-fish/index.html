@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>釣り堀 案</title>
+<style>body{margin:0;background:#222;display:flex;justify-content:center;padding:8px}iframe{width:390px;height:844px;border:0;background:#000}</style></head>
+<body><iframe id="f"></iframe><script>
+/* 確認用（案の画像を撮るためだけ。マージしない）。?v=1 待つ / 2 釣り上げ中 / 3 釣れた */
+var q=new URLSearchParams(location.search),V=+q.get('v')||1,f=document.getElementById('f');
+f.src='/games/taiyaki-island/play/index.html?m=S41&anko=3000&v='+Date.now();
+f.onload=function(){var t=setInterval(function(){var d=f.contentDocument;var mc=d&&d.querySelector('.machine.s41 .pond');if(!mc)return;clearInterval(t);setTimeout(function(){apply(d)},400)},100)};
+var CSS=`
+.s41 .tf img{transform:scale(1.4)}.s41 .tf.r img{transform:scale(-1.4,1.4)}
+.s41 .tf b{margin-top:6px;font-size:16px;padding:1px 9px}
+.s41 .hud{justify-content:space-between;font-size:14px}
+.s41 .card{height:auto !important;display:flex;flex-direction:column;align-items:center;gap:2px}
+.s41 .card img{width:58%}
+.s41 .card b{font-size:34px;line-height:1.1}
+.s41 .card small{font-size:12px}
+.s41 .card em{font-style:normal;font-family:"Dela Gothic One";font-size:15px;color:#c0102e}
+.s41 .catchN{position:absolute;z-index:5;transform:translate(-50%,0);padding:1px 9px;border:2px solid #fff;border-radius:999px;font-family:"Dela Gothic One";font-size:16px;color:#fff;background:#1a3f7acc}
+`;
+function apply(d){
+  var w=f.contentWindow,st=d.createElement('style');st.textContent=CSS;d.head.appendChild(st);
+  var hud=d.querySelector('.s41 .hud');hud.innerHTML='<span>さいこう 800</span><span>図鑑 3 / 6</span>';
+  var pond=d.querySelector('.s41 .pond');
+  if(V===1) return;
+  /* 釣り上げ中と釣れたは、池の動きを止めて絵を置く */
+  w.cancelAnimationFrame && [].forEach.call(pond.querySelectorAll('.tf'),function(e,i){ if(i===2) e.style.visibility='hidden'; });
+  if(V===2){
+    var u=d.querySelector('.s41 [data-u]');u.className='uki';u.style.left='50%';u.style.top='44%';
+    pond.insertAdjacentHTML('beforeend','<img class="catch pull" src="img/t29.png" style="left:52%;top:58%;width:24cqmin"><span class="catchN" style="left:52%;top:64%">100</span>');
+    d.querySelector('.s41 [data-ln]').setAttribute('d','M50 110 Q 51 40 52 52');
+    var z=d.querySelector('.s41 .gauge .zone');z.style.left='35%';z.style.width='30%';
+    var b=d.querySelector('.s41 [data-b]');b.style.width='52%';b.className='bar';
+    d.querySelector('.s41 [data-t]').textContent='4.2秒';d.querySelector('.s41 [data-zt]').textContent='緑の中 1.1 / 2.5秒';
+    var m=d.querySelector('[data-msg]');if(m){m.textContent='押すと張る、離すとゆるむ。緑の中に2.5秒';m.classList.add('hl');}
+  }
+  if(V===3){
+    pond.insertAdjacentHTML('beforeend','<div class="card silver"><img src="img/t30.png"><b>800</b><small>図鑑に新しく登録</small><em>さいこう更新</em></div>');
+    var g=d.querySelector('.s41 .gauge');g.style.visibility='hidden';
+  }
+}
+</script></body></html>
